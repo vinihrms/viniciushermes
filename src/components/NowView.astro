@@ -73,9 +73,12 @@ const pageTitle = isArchiveView ? `${t.now.eyebrow} · ${current.entry.data.titl
 		}
 
 		<header class="mast">
-			<p class="kicker">
-				{t.now.eyebrow}
-				{current.entry.data.location ? ` · ${current.entry.data.location}` : ''}
+			<p class="kicker now-kicker">
+				{!isArchiveView && <span class="now-dot" aria-hidden="true"></span>}
+				<span>
+					{t.now.eyebrow}
+					{current.entry.data.location ? ` · ${current.entry.data.location}` : ''}
+				</span>
 			</p>
 			<h1 class="mast__title mast__title--section">
 				{isArchiveView ? current.entry.data.title : t.now.title}
@@ -115,7 +118,7 @@ const pageTitle = isArchiveView ? `${t.now.eyebrow} · ${current.entry.data.titl
 			current.entry.data.sections.length > 0 && (
 				<div class="desk">
 					{current.entry.data.sections.map((section, idx) => (
-						<section class="desk__box" aria-labelledby={`desk-sec-${idx}`}>
+						<section class="desk__box" aria-labelledby={`desk-sec-${idx}`} data-reveal>
 							{section.kicker && <p class="kicker">{section.kicker}</p>}
 							<h2 class="desk__heading" id={`desk-sec-${idx}`}>
 								{section.heading}
@@ -353,13 +356,35 @@ const pageTitle = isArchiveView ? `${t.now.eyebrow} · ${current.entry.data.titl
 		align-items: center;
 	}
 
+	.now-kicker {
+		display: inline-flex;
+		align-items: center;
+		gap: 7px;
+	}
+
+	.now-dot {
+		width: 7px;
+		height: 7px;
+		border-radius: 50%;
+		background: var(--color-ink);
+		animation: pulse-live 1.6s ease-in-out infinite;
+	}
+
 	.desk__book-cover {
 		width: 78px;
 		flex: none;
 		border: 1px solid var(--color-ink);
-		box-shadow: 3px 3px 0 var(--color-rule);
+		box-shadow: 3px 3px 0 var(--color-ink);
 		overflow: hidden;
-		background: var(--color-surface);
+		background: var(--color-bg);
+		transition:
+			transform var(--duration-fast) var(--ease-editorial),
+			box-shadow var(--duration-fast) var(--ease-editorial);
+	}
+
+	.desk__book-cover:hover {
+		transform: translate(-2px, -2px);
+		box-shadow: 5px 5px 0 var(--color-ink);
 	}
 
 	.desk__book-cover img {

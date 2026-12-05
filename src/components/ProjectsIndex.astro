@@ -48,11 +48,12 @@ const languages = Array.from(
 					</p>
 					<div class="featured-grid">
 						{featuredGithub.map((repo) => (
-							<article class="feature project-card">
+							<article class="feature project-card" data-reveal>
 								<div class="project-card__top">
 									<p class="kicker">
 										{repo.language ?? 'GitHub'} · {formatEditorialDate(repo.updatedAt, locale)}
 									</p>
+									<span class="tag tag--solid">{t.projects.featuredLabel}</span>
 								</div>
 								<h2 class="feature__title">{repo.displayName}</h2>
 								<p class="feature__text">{repo.description}</p>
@@ -224,6 +225,18 @@ const languages = Array.from(
 		margin-bottom: 0;
 		display: flex;
 		flex-direction: column;
+	}
+
+	.project-card__top {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 8px;
+		margin-bottom: 6px;
+	}
+
+	.project-card__top .kicker {
+		margin: 0;
 	}
 
 	.project-card__actions {

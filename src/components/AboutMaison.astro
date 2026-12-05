@@ -33,7 +33,11 @@ const about = t.about;
 			</div>
 		</section>
 
-		<section class="about-hats" aria-label={locale === 'pt-br' ? 'Seções do arquivo' : 'Archive sections'}>
+		<section
+			class="about-hats"
+			aria-label={locale === 'pt-br' ? 'Seções do arquivo' : 'Archive sections'}
+			data-reveal
+		>
 			{
 				about.columns.map((col) => (
 					<div class="about-hat">
@@ -55,22 +59,32 @@ const about = t.about;
 			}
 		</section>
 
-		<section class="about-colophon" aria-labelledby="colophon-heading">
-			<h2 id="colophon-heading">{about.colophonTitle}</h2>
-			<p>{about.colophonText}</p>
-			<div class="about-btns">
-				<a class="btn btn--primary" href={getSectionUrl(locale, 'now')}>
-					/now
-				</a>
-				<a class="btn" href={siteConfig.links.email}>
-					{siteConfig.email}
-				</a>
-				<a class="btn" href={siteConfig.links.github} target="_blank" rel="noreferrer">
-					GitHub
-				</a>
-				<a class="btn" href={siteConfig.links.linkedin} target="_blank" rel="noreferrer">
-					LinkedIn
-				</a>
+		<section class="about-colophon" aria-labelledby="colophon-heading" data-reveal>
+			<div class="about-colophon__grid">
+				<div>
+					<h2 id="colophon-heading">{about.colophonTitle}</h2>
+					<p>{about.colophonText}</p>
+					<div class="about-btns">
+						<a class="btn btn--primary" href={getSectionUrl(locale, 'now')}>
+							/now
+						</a>
+						<a class="btn" href={siteConfig.links.email}>
+							{siteConfig.email}
+						</a>
+						<a class="btn" href={siteConfig.links.github} target="_blank" rel="noreferrer">
+							GitHub
+						</a>
+						<a class="btn" href={siteConfig.links.linkedin} target="_blank" rel="noreferrer">
+							LinkedIn
+						</a>
+					</div>
+				</div>
+
+				<aside class="ex-libris" aria-hidden="true">
+					<span class="ex-libris__top">EX LIBRIS</span>
+					<span class="ex-libris__monogram">VH</span>
+					<span class="ex-libris__bottom">PRETO &amp; BRANCO</span>
+				</aside>
 			</div>
 		</section>
 	</article>
@@ -117,7 +131,53 @@ const about = t.about;
 	}
 
 	.about-colophon {
-		padding: 26px 0 10px;
+		padding: 28px 0 10px;
+	}
+
+	.about-colophon__grid {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) 144px;
+		gap: 24px 32px;
+		align-items: center;
+	}
+
+	.ex-libris {
+		width: 144px;
+		height: 144px;
+		border: 2px solid var(--color-ink);
+		outline: 1px solid var(--color-ink);
+		outline-offset: -6px;
+		background: rgba(255, 255, 255, 0.94);
+		box-shadow: 4px 4px 0 var(--color-ink);
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		gap: 4px;
+		transform: rotate(-2deg);
+		transition: transform 260ms var(--ease-editorial);
+	}
+
+	.ex-libris:hover {
+		transform: rotate(0deg) scale(1.03);
+	}
+
+	.ex-libris__top,
+	.ex-libris__bottom {
+		font-family: var(--font-mono);
+		font-size: 0.58rem;
+		letter-spacing: 0.16em;
+		color: var(--color-muted);
+	}
+
+	.ex-libris__monogram {
+		font-family: var(--font-display);
+		font-weight: 800;
+		font-style: italic;
+		font-size: 2.35rem;
+		line-height: 1;
+		letter-spacing: -0.04em;
+		color: var(--color-ink);
 	}
 
 	.about-colophon h2 {
@@ -141,8 +201,13 @@ const about = t.about;
 	}
 
 	@media (max-width: 720px) {
-		.about-hats {
+		.about-hats,
+		.about-colophon__grid {
 			grid-template-columns: 1fr;
+		}
+
+		.ex-libris {
+			margin-top: 8px;
 		}
 
 		.about-hat,

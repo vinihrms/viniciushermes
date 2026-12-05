@@ -33,16 +33,13 @@ const year = new Date().getFullYear();
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" href="/favicon.ico" />
-		<title>Nas Rotativas · Vinícius Hermes</title>
+		<title>Imprimindo... · Vinícius Hermes</title>
 		<meta
 			name="description"
 			content="Nova edição em impressão. O jornal pessoal de Vinícius Hermes volta às bancas em breve."
 		/>
 	</head>
 	<body class="press-body">
-		<!-- Textura sutil de papel jornal -->
-		<div class="paper-grain" aria-hidden="true"></div>
-
 		<!-- Dateline superior -->
 		<header class="dateline-bar">
 			<div class="dateline">
@@ -289,7 +286,7 @@ const year = new Date().getFullYear();
 			const copy = {
 				pt: {
 					htmlLang: 'pt-BR',
-					docTitle: 'Nas Rotativas · Vinícius Hermes',
+					docTitle: 'Imprimindo... · Vinícius Hermes',
 					dateLocale: 'pt-BR',
 					liveStatus: 'ROTATIVAS EM OPERAÇÃO',
 					ticker:
@@ -337,7 +334,7 @@ const year = new Date().getFullYear();
 							meta: 'Prova nº 03 · Clarice Lispector, Água Viva',
 						},
 						{
-							quote: '“Dá-me o meu Romeu; e, quando ele morrer, toma-o e recorta-o em pequenas estrelas, e ele tornará a face do céu tão bela que o mundo inteiro se apaixonará pela noite e não mais prestará culto ao sol espalhafatoso.”',
+							quote: '“Mas silêncio! Que luz atravessa aquela janela? É o oriente, e Julieta é o sol.”',
 							meta: 'Prova nº 04 · William Shakespeare, Romeu e Julieta',
 						},
 						{
@@ -396,7 +393,7 @@ const year = new Date().getFullYear();
 							meta: 'Proof No. 03 · Clarice Lispector, Água Viva',
 						},
 						{
-							quote: '“Give me my Romeo; and, when he shall die, take him and cut him out in little stars, and he will make the face of heaven so fine that all the world will be in love with night, and pay no worship to the garish sun.”',
+							quote: '“But soft! What light through yonder window breaks? It is the east, and Juliet is the sun.”',
 							meta: 'Proof No. 04 · William Shakespeare, Romeo and Juliet',
 						},
 						{
@@ -522,20 +519,8 @@ const year = new Date().getFullYear();
 		<style>
 			.press-body {
 				position: relative;
-				background: var(--color-bg);
 				color: var(--color-ink);
 				overflow-x: hidden;
-			}
-
-			/* Granulação sutil de papel impresso */
-			.paper-grain {
-				position: fixed;
-				inset: 0;
-				pointer-events: none;
-				z-index: 90;
-				opacity: 0.032;
-				background-image: radial-gradient(#0a0a0a 0.75px, transparent 0.75px);
-				background-size: 4px 4px;
 			}
 
 			.dateline-bar {

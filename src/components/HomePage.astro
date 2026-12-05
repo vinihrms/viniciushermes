@@ -66,31 +66,8 @@ const tickerText =
 
 	<div class="wrap">
 		<header class="mast front-mast">
-			<div class="front-mast__row">
-				<aside class="mast-ear mast-ear--left" aria-hidden="true">
-					<span class="mast-ear__kicker">
-						{locale === 'pt-br' ? 'Edição Contínua' : 'Ongoing Edition'}
-					</span>
-					<span class="mast-ear__text">
-						{locale === 'pt-br' ? 'Preto no branco. Sem ruído.' : 'Black on white. No noise.'}
-					</span>
-				</aside>
-
-				<div class="front-mast__center">
-					<p class="mast__meta">{t.home.mastheadMeta}</p>
-					<h1 class="mast__title">{t.siteTitle}</h1>
-				</div>
-
-				<a class="mast-ear mast-ear--right" href={getSectionUrl(locale, 'now')}>
-					<span class="mast-ear__kicker">
-						{locale === 'pt-br' ? 'Agora em /now' : 'Live on /now'}
-					</span>
-					<span class="mast-ear__text">
-						{latestNow ? latestNow.entry.data.title : 'Now'} →
-					</span>
-				</a>
-			</div>
-
+			<p class="mast__meta">{t.home.mastheadMeta}</p>
+			<h1 class="mast__title front-mast__title">{t.siteTitle}</h1>
 			<p class="mast__aka">{t.siteSubtitle}</p>
 			<p class="mast__lede">{t.siteLede}</p>
 		</header>
@@ -340,61 +317,14 @@ const tickerText =
 		padding-right: 12px;
 	}
 
-	/* Masthead com "orelhas" (ears) clássicas de primeira página do NYT */
-	.front-mast__row {
-		display: grid;
-		grid-template-columns: 158px minmax(0, 1fr) 158px;
-		align-items: center;
-		gap: 16px;
+	.front-mast__title {
+		font-size: clamp(2.3rem, 7.8vw, 5.6rem);
+		white-space: nowrap;
 	}
 
-	.front-mast__center {
-		min-width: 0;
-	}
-
-	.mast-ear {
-		border: 1px solid var(--color-ink);
-		background: rgba(255, 255, 255, 0.92);
-		padding: 10px 11px;
-		display: flex;
-		flex-direction: column;
-		gap: 4px;
-		text-align: center;
-		transition:
-			transform var(--duration-fast) var(--ease-editorial),
-			box-shadow var(--duration-fast) var(--ease-editorial);
-	}
-
-	.mast-ear--right:hover,
-	.mast-ear--right:focus-visible {
-		transform: translate(-2px, -2px);
-		box-shadow: 3px 3px 0 var(--color-ink);
-	}
-
-	.mast-ear__kicker {
-		font-family: var(--font-mono);
-		font-size: 0.62rem;
-		font-weight: 500;
-		letter-spacing: 0.12em;
-		text-transform: uppercase;
-		color: var(--color-muted);
-	}
-
-	.mast-ear__text {
-		font-family: var(--font-display);
-		font-style: italic;
-		font-size: 0.88rem;
-		line-height: 1.25;
-		color: var(--color-ink);
-	}
-
-	@media (max-width: 900px) {
-		.front-mast__row {
-			grid-template-columns: 1fr;
-		}
-
-		.mast-ear {
-			display: none;
+	@media (max-width: 420px) {
+		.front-mast__title {
+			white-space: normal;
 		}
 	}
 

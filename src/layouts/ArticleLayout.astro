@@ -77,9 +77,43 @@ const showCaption =
 	narrowFooter={true}
 >
 	<article class="wrap wrap--narrow article-page">
-		<nav class="article-back" aria-label={backLabel}>
-			<a href={backHref} class="article-back__link">← {backLabel}</a>
-		</nav>
+		<div class="article-topbar">
+			<nav class="article-back" aria-label={backLabel}>
+				<a href={backHref} class="article-back__link">← {backLabel}</a>
+			</nav>
+
+			<div
+				class="reading-tools"
+				role="toolbar"
+				aria-label={locale === 'pt-br' ? 'Ferramentas de leitura' : 'Reading tools'}
+			>
+				<button
+					type="button"
+					class="tool-btn"
+					data-font-step="-1"
+					title={locale === 'pt-br' ? 'Diminuir texto' : 'Decrease text size'}
+				>
+					A−
+				</button>
+				<button
+					type="button"
+					class="tool-btn"
+					data-font-step="1"
+					title={locale === 'pt-br' ? 'Aumentar texto' : 'Increase text size'}
+				>
+					A+
+				</button>
+				<button
+					type="button"
+					class="tool-btn"
+					data-copy-link
+					data-label-default={locale === 'pt-br' ? 'Copiar link' : 'Copy link'}
+					data-label-done={locale === 'pt-br' ? 'Copiado ✓' : 'Copied ✓'}
+				>
+					{locale === 'pt-br' ? 'Copiar link' : 'Copy link'}
+				</button>
+			</div>
+		</div>
 
 		{
 			isFallback && (
@@ -178,9 +212,11 @@ const showCaption =
 				)
 			}
 
-			<div class:list={['prose', { 'prose--dropcap': dropCap }]}>
+			<div class:list={['prose', { 'prose--dropcap': dropCap }]} data-article-prose>
 				<slot />
 			</div>
+
+			<div class="fleuron" aria-hidden="true">❖</div>
 
 			{
 				tags.length > 0 && (
@@ -216,6 +252,39 @@ const showCaption =
 			)
 		}
 	</article>
+
+	<script>
+		const proseEl = document.querySelector<HTMLElement>('[data-article-prose]');
+		const scales = [0.92, 1, 1.12, 1.24];
+		let scaleIdx = 1;
+
+		document.querySelectorAll<HTMLButtonElement>('[data-font-step]').forEach((btn) => {
+			btn.addEventListener('click', () => {
+				const step = Number(btn.dataset.fontStep || 0);
+				scaleIdx = Math.max(0, Math.min(scales.length - 1, scaleIdx + step));
+				if (proseEl) {
+					proseEl.style.setProperty('--prose-scale', String(scales[scaleIdx]));
+				}
+			});
+		});
+
+		const copyBtn = document.querySelector<HTMLButtonElement>('[data-copy-link]');
+		if (copyBtn) {
+			copyBtn.addEventListener('click', async () => {
+				try {
+					await navigator.clipboard.writeText(window.location.href);
+					copyBtn.textContent = copyBtn.dataset.labelDone ?? 'Copied ✓';
+					copyBtn.classList.add('is-copied');
+					window.setTimeout(() => {
+						copyBtn.textContent = copyBtn.dataset.labelDefault ?? 'Copy link';
+						copyBtn.classList.remove('is-copied');
+					}, 1800);
+				} catch {
+					// Fallback silencioso
+				}
+			});
+		}
+	</script>
 </BaseLayout>
 
 <style>
@@ -223,8 +292,45 @@ const showCaption =
 		padding-top: 20px;
 	}
 
-	.article-back {
+	.article-topbar {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 10px 18px;
 		margin-bottom: 18px;
+	}
+
+	.article-back {
+		margin-bottom: 0;
+	}
+
+	.reading-tools {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+	}
+
+	.tool-btn {
+		font-family: var(--font-mono);
+		font-size: 0.68rem;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		border: 1px solid var(--color-rule);
+		background: rgba(255, 255, 255, 0.9);
+		color: var(--color-ink-secondary);
+		padding: 3px 8px;
+		transition:
+			border-color var(--duration-fast) ease,
+			background-color var(--duration-fast) ease,
+			color var(--duration-fast) ease;
+	}
+
+	.tool-btn:hover,
+	.tool-btn.is-copied {
+		border-color: var(--color-ink);
+		background: var(--color-ink);
+		color: var(--color-bg);
 	}
 
 	.article-back__link {
