@@ -7,7 +7,7 @@ export const siteConfig = {
 	 * - `false`: libera o site normalmente
 	 * Dica: mesmo com `true`, acesse `/?preview=1` para navegar pelo site completo.
 	 */
-	maintenanceMode: true,
+	maintenanceMode: false,
 	maintenancePath: '/em-impressao',
 	links: {
 		github: 'https://github.com/vinihrms',
