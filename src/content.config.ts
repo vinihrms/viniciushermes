@@ -7,12 +7,16 @@ const posts = defineCollection({
 	schema: ({ image }) =>
 		z.object({
 			title: z.string(),
+			subtitle: z.string().optional(),
 			date: z.coerce.date(),
 			category: z.string(),
+			edition: z.string().optional(),
 			excerpt: z.string(),
-			cover: image(),
-			coverAlt: z.string(),
+			cover: image().optional(),
+			coverAlt: z.string().optional(),
+			coverCaption: z.string().optional(),
 			orientation: z.enum(['horizontal', 'vertical']).default('horizontal'),
+			featured: z.boolean().default(false),
 			tags: z.array(z.string()).default([]),
 			draft: z.boolean().default(false),
 		}),
@@ -52,8 +56,8 @@ const projects = defineCollection({
 			stack: z.array(z.string()).default([]),
 			repoUrl: z.string().url().optional(),
 			demoUrl: z.string().url().optional(),
-			cover: image(),
-			coverAlt: z.string(),
+			cover: image().optional(),
+			coverAlt: z.string().optional(),
 			orientation: z.enum(['horizontal', 'vertical']).default('horizontal'),
 			draft: z.boolean().default(false),
 		}),
@@ -75,9 +79,43 @@ const gallery = defineCollection({
 		}),
 });
 
+const now = defineCollection({
+	loader: glob({ pattern: '**/*.md', base: './src/content/now' }),
+	schema: z.object({
+		title: z.string(),
+		date: z.coerce.date(),
+		location: z.string().optional(),
+		summary: z.string(),
+		currentBook: z.string().optional(),
+		currentBookNote: z.string().optional(),
+		sections: z
+			.array(
+				z.object({
+					kicker: z.string().optional(),
+					heading: z.string(),
+					includeCurrentBook: z.boolean().default(false),
+					items: z
+						.array(
+							z.object({
+								kind: z.string().optional(),
+								title: z.string(),
+								url: z.string().optional(),
+								tag: z.string().optional(),
+								text: z.string().optional(),
+							})
+						)
+						.default([]),
+				})
+			)
+			.default([]),
+		draft: z.boolean().default(false),
+	}),
+});
+
 export const collections = {
 	posts,
 	books,
 	projects,
 	gallery,
+	now,
 };

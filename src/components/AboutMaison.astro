@@ -1,10 +1,8 @@
 ---
-import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { siteConfig } from '../data/site';
 import type { Locale } from '../i18n/ui';
-import { getTranslations } from '../i18n/utils';
-
+import { getSectionUrl, getTranslations } from '../i18n/utils';
 
 interface Props {
 	locale: Locale;
@@ -19,279 +17,142 @@ const about = t.about;
 	locale={locale}
 	activeSection="about"
 	title={t.nav.about}
-	description={about.manifesto}
+	description={about.aka}
+	narrowFooter={true}
 >
-	<article class="maison">
-		<div class="editorial-container">
-			<header class="maison-hero">
-				<span class="page-header__eyebrow">{about.eyebrow}</span>
-				<h1 class="maison-hero__title">{about.title}</h1>
-				<p class="maison-hero__manifesto">{about.manifesto}</p>
-			</header>
+	<article class="wrap wrap--narrow">
+		<header class="mast">
+			<p class="kicker">{about.eyebrow}</p>
+			<h1 class="mast__title mast__title--section">{about.title}</h1>
+			<p class="mast__aka">{about.aka}</p>
+		</header>
 
-			<figure class="maison-plate">
-										<!-- TODO: IMAGEM -->
-
-			</figure>
-
-			<section class="maison-chapter">
-				<div class="maison-chapter__label">
-					<span class="maison-chapter__num">{about.chapters[0].number}</span>
-					<h2 class="maison-chapter__heading">{about.chapters[0].heading}</h2>
-				</div>
-				<div class="maison-chapter__body">
-					{about.chapters[0].paragraphs.map((p) => <p>{p}</p>)}
-				</div>
-			</section>
-
-			<div class="editorial-grid editorial-grid--horizontal maison-diptych">
-				<figure class="maison-frame">
-					<div class="editorial-card__media editorial-card__media--horizontal">
-												<!-- TODO: IMAGEM -->
-
-					</div>
-				</figure>
-				<figure class="maison-frame">
-					<div class="editorial-card__media editorial-card__media--horizontal">
-						<!-- TODO: IMAGEM -->
-
-					</div>
-				</figure>
+		<section class="about-lede" aria-label={locale === 'pt-br' ? 'Apresentação' : 'Introduction'}>
+			<div class="prose prose--dropcap">
+				{about.ledeParagraphs.map((paragraph) => <p>{paragraph}</p>)}
 			</div>
+		</section>
 
-			<section class="maison-chapter">
-				<div class="maison-chapter__label">
-					<span class="maison-chapter__num">{about.chapters[1].number}</span>
-					<h2 class="maison-chapter__heading">{about.chapters[1].heading}</h2>
-				</div>
-				<div class="maison-chapter__body">
-					{about.chapters[1].paragraphs.map((p) => <p>{p}</p>)}
-				</div>
-			</section>
+		<section class="about-hats" aria-label={locale === 'pt-br' ? 'Seções do arquivo' : 'Archive sections'}>
+			{
+				about.columns.map((col) => (
+					<div class="about-hat">
+						<p class="kicker">{col.kicker}</p>
+						<h2>{col.heading}</h2>
+						<p>{col.text}</p>
+						<ul class="editorial-list">
+							{col.links.map((item) => (
+								<li>
+									<a href={getSectionUrl(locale, item.section)}>
+										<span class="t">{item.label}</span>
+										<span class="d">{item.desc}</span>
+									</a>
+								</li>
+							))}
+						</ul>
+					</div>
+				))
+			}
+		</section>
 
-
-			<section class="maison-colophon">
-				<div class="maison-colophon__col">
-					<span class="section-bar__title">{about.colophonTitle}</span>
-					<p class="maison-colophon__text">{about.colophonText}</p>
-				</div>
-				<div class="maison-colophon__col">
-					<span class="section-bar__title">{about.contactLabel}</span>
-					<ul class="maison-contact-list">
-						<li>
-							<a href={siteConfig.links.email}>{siteConfig.email} ↗</a>
-						</li>
-						<li>
-							<a href={siteConfig.links.github} target="_blank" rel="noreferrer">
-								GitHub ↗
-							</a>
-						</li>
-						<li>
-							<a href={siteConfig.links.linkedin} target="_blank" rel="noreferrer">
-								LinkedIn ↗
-							</a>
-						</li>
-					</ul>
-				</div>
-			</section>
-		</div>
+		<section class="about-colophon" aria-labelledby="colophon-heading">
+			<h2 id="colophon-heading">{about.colophonTitle}</h2>
+			<p>{about.colophonText}</p>
+			<div class="about-btns">
+				<a class="btn btn--primary" href={getSectionUrl(locale, 'now')}>
+					/now
+				</a>
+				<a class="btn" href={siteConfig.links.email}>
+					{siteConfig.email}
+				</a>
+				<a class="btn" href={siteConfig.links.github} target="_blank" rel="noreferrer">
+					GitHub
+				</a>
+				<a class="btn" href={siteConfig.links.linkedin} target="_blank" rel="noreferrer">
+					LinkedIn
+				</a>
+			</div>
+		</section>
 	</article>
 </BaseLayout>
 
 <style>
-	.maison {
-		padding-bottom: clamp(64px, 8vw, 112px);
+	.about-lede {
+		padding: 26px 0 22px;
+		border-bottom: 1px solid var(--color-ink);
 	}
 
-	.maison-hero {
-		padding-block: clamp(44px, 7vw, 96px) clamp(32px, 5vw, 56px);
-		text-align: center;
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		gap: 18px;
+	.about-lede .prose {
+		max-width: 68ch;
 	}
 
-	.maison-hero__title {
-		margin: 0;
-		font-family: var(--font-serif);
-		font-weight: 400;
-		font-size: clamp(2.8rem, 6.5vw, 5.2rem);
-		line-height: 0.98;
-		letter-spacing: 0.04em;
-		text-transform: uppercase;
-	}
-
-	.maison-hero__manifesto {
-		margin: 0;
-		max-width: 52ch;
-		font-family: var(--font-serif);
-		font-style: italic;
-		font-size: clamp(1.25rem, 2vw, 1.65rem);
-		line-height: 1.45;
-		color: var(--color-ink-secondary);
-	}
-
-	.maison-plate {
-		margin: 0 0 clamp(48px, 7vw, 88px);
-		aspect-ratio: 21 / 9;
-		overflow: hidden;
-		background-color: var(--color-surface);
-	}
-
-	.maison-plate img {
-		width: 100%;
-		height: 100%;
-		object-fit: cover;
-	}
-
-	.maison-chapter {
+	.about-hats {
 		display: grid;
-		grid-template-columns: minmax(200px, 340px) minmax(0, 1fr);
-		gap: clamp(20px, 4vw, 64px);
-		padding-block: clamp(32px, 5vw, 56px);
-		border-top: 1px solid var(--color-border);
+		grid-template-columns: 1fr 1fr;
+		border-bottom: 1px solid var(--color-ink);
 	}
 
-	.maison-chapter__label {
-		display: flex;
-		flex-direction: column;
-		gap: 10px;
+	.about-hat {
+		padding: 24px 24px 12px 0;
 	}
 
-	.maison-chapter__num {
-		font-family: var(--font-mono);
-		font-size: var(--text-xs);
-		letter-spacing: 0.16em;
-		color: var(--color-muted);
+	.about-hat + .about-hat {
+		padding: 24px 0 12px 24px;
+		border-left: 1px solid var(--color-ink);
 	}
 
-	.maison-chapter__heading {
-		margin: 0;
-		font-family: var(--font-serif);
-		font-weight: 400;
-		font-size: clamp(1.75rem, 2.8vw, 2.4rem);
+	.about-hat h2 {
+		font-family: var(--font-display);
+		font-weight: 800;
+		font-size: 1.65rem;
 		line-height: 1.1;
+		margin: 0 0 10px;
 	}
 
-	.maison-chapter__body {
-		max-width: 60ch;
-		display: flex;
-		flex-direction: column;
-		gap: 1.25rem;
-		font-size: var(--text-md);
-		line-height: 1.8;
+	.about-hat > p:not(.kicker) {
+		margin: 0 0 16px;
 		color: var(--color-ink-secondary);
+		font-size: 1.02rem;
+		line-height: 1.55;
 	}
 
-	.maison-chapter__body p {
-		margin: 0;
+	.about-colophon {
+		padding: 26px 0 10px;
 	}
 
-	.maison-diptych {
-		margin-block: clamp(16px, 3vw, 32px) clamp(40px, 6vw, 68px);
+	.about-colophon h2 {
+		font-family: var(--font-display);
+		font-weight: 800;
+		font-size: 1.7rem;
+		line-height: 1.1;
+		margin: 0 0 10px;
 	}
 
-	.maison-frame {
-		margin: 0;
-	}
-
-	.maison-timeline {
-		margin-top: clamp(32px, 5vw, 64px);
-	}
-
-	.timeline-list {
-		list-style: none;
-		margin: 0;
-		padding: 0;
-	}
-
-	.timeline-item {
-		display: grid;
-		grid-template-columns: minmax(120px, 220px) minmax(0, 1fr);
-		gap: 12px 32px;
-		padding-block: 22px;
-		border-bottom: 1px solid var(--color-border);
-	}
-
-	.timeline-item__period {
-		font-family: var(--font-mono);
-		font-size: var(--text-xs);
-		letter-spacing: 0.14em;
-		text-transform: uppercase;
-		color: var(--color-muted);
-		padding-top: 6px;
-	}
-
-	.timeline-item__title {
-		margin: 0;
-		font-family: var(--font-serif);
-		font-weight: 400;
-		font-size: 1.45rem;
-		line-height: 1.2;
-	}
-
-	.timeline-item__detail {
-		margin: 6px 0 0;
+	.about-colophon p {
+		margin: 0 0 18px;
 		max-width: 62ch;
-		font-size: var(--text-sm);
-		color: var(--color-ink-secondary);
-		line-height: 1.65;
-	}
-
-	.maison-colophon {
-		margin-top: clamp(48px, 6vw, 80px);
-		padding-top: 32px;
-		border-top: 1px solid var(--color-ink);
-		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: 32px 64px;
-	}
-
-	.maison-colophon__col {
-		display: flex;
-		flex-direction: column;
-		gap: 14px;
-	}
-
-	.maison-colophon__text {
-		margin: 0;
-		max-width: 48ch;
-		font-size: var(--text-sm);
-		line-height: 1.7;
 		color: var(--color-ink-secondary);
 	}
 
-	.maison-contact-list {
-		list-style: none;
-		margin: 0;
-		padding: 0;
+	.about-btns {
 		display: flex;
-		flex-direction: column;
+		flex-wrap: wrap;
 		gap: 10px;
-		font-family: var(--font-mono);
-		font-size: var(--text-xs);
-		letter-spacing: 0.1em;
-		text-transform: uppercase;
 	}
 
-	.maison-contact-list a {
-		transition: opacity var(--duration-fast) var(--ease-editorial);
-	}
-
-	.maison-contact-list a:hover {
-		opacity: 0.55;
-	}
-
-	@media (max-width: 767px) {
-		.maison-plate {
-			aspect-ratio: 4 / 3;
+	@media (max-width: 720px) {
+		.about-hats {
+			grid-template-columns: 1fr;
 		}
 
-		.maison-chapter,
-		.timeline-item,
-		.maison-colophon {
-			grid-template-columns: minmax(0, 1fr);
+		.about-hat,
+		.about-hat + .about-hat {
+			padding: 22px 0 10px;
+			border-left: 0;
+		}
+
+		.about-hat + .about-hat {
+			border-top: 1px solid var(--color-ink);
 		}
 	}
 </style>

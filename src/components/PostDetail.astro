@@ -1,25 +1,36 @@
 ---
 import { render } from 'astro:content';
 import ArticleLayout from '../layouts/ArticleLayout.astro';
+import { siteConfig } from '../data/site';
 import type { Locale } from '../i18n/ui';
 import {
 	estimateReadingTime,
-	formatEditorialDate,
+	formatLongDate,
+	getItemUrl,
 	getSectionUrl,
 	getTranslations,
 } from '../i18n/utils';
-import type { PostEntry } from '../lib/content';
+import type { LocalizedEntry, PostEntry } from '../lib/content';
 
 interface Props {
 	locale: Locale;
 	entry: PostEntry;
 	isFallback?: boolean;
+	olderPost?: LocalizedEntry<PostEntry>;
+	newerPost?: LocalizedEntry<PostEntry>;
 }
 
-const { locale, entry, isFallback = false } = Astro.props;
+const { locale, entry, isFallback = false, olderPost, newerPost } = Astro.props;
 const t = getTranslations(locale);
 const { Content } = await render(entry);
 const minutes = estimateReadingTime(entry.body);
+
+const eyebrowParts = [
+	entry.data.edition,
+	entry.data.category,
+].filter(Boolean);
+
+const byline = `${t.posts.bylinePrefix} ${siteConfig.name} · ${formatLongDate(entry.data.date, locale)} · ${minutes} ${t.posts.readingTime}`;
 ---
 
 <ArticleLayout
@@ -27,13 +38,31 @@ const minutes = estimateReadingTime(entry.body);
 	activeSection="posts"
 	backHref={getSectionUrl(locale, 'posts')}
 	backLabel={t.posts.backToList}
-	eyebrow={`${entry.data.category} · ${formatEditorialDate(entry.data.date, locale)} · ${minutes} ${t.posts.readingTime}`}
+	eyebrow={eyebrowParts.join(' · ')}
 	title={entry.data.title}
-	lead={entry.data.excerpt}
+	lead={entry.data.subtitle ?? entry.data.excerpt}
+	byline={byline}
 	cover={entry.data.cover}
 	coverAlt={entry.data.coverAlt}
+	coverCaption={entry.data.coverCaption}
+	coverVariant="newspaper"
+	dropCap={true}
 	tags={entry.data.tags}
 	isFallback={isFallback}
+	prevLink={olderPost
+		? {
+				label: t.posts.previousPost,
+				title: olderPost.entry.data.title,
+				href: getItemUrl(locale, 'posts', olderPost.slug),
+			}
+		: undefined}
+	nextLink={newerPost
+		? {
+				label: t.posts.nextPost,
+				title: newerPost.entry.data.title,
+				href: getItemUrl(locale, 'posts', newerPost.slug),
+			}
+		: undefined}
 >
 	<Content />
 </ArticleLayout>

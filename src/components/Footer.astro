@@ -1,98 +1,141 @@
 ---
 import { siteConfig } from '../data/site';
 import type { Locale } from '../i18n/ui';
-import { getSwitchLocaleUrl, getTranslations } from '../i18n/utils';
+import { getSectionUrl, getSwitchLocaleUrl, getTranslations } from '../i18n/utils';
 
 interface Props {
 	locale: Locale;
 	currentPath: string;
+	showElsewhere?: boolean;
+	narrow?: boolean;
 }
 
-const { locale, currentPath } = Astro.props;
+const { locale, currentPath, showElsewhere = false, narrow = false } = Astro.props;
 const t = getTranslations(locale);
 const year = new Date().getFullYear();
 const switchUrl = getSwitchLocaleUrl(currentPath, locale);
 ---
 
-<footer class="site-footer">
-	<div class="editorial-container site-footer__inner">
-		<div class="site-footer__brand">
-			<span class="site-footer__name">© {year} {t.footer.rights}</span>
-			<span class="site-footer__note">{t.footer.note}</span>
-		</div>
+<footer class:list={['site-footer-wrap', { 'site-footer-wrap--narrow': narrow }]}>
+	{
+		showElsewhere && (
+			<nav class="elsewhere" aria-label={t.home.elsewhereLabel}>
+				<span class="elsewhere__label">{t.home.elsewhereLabel}</span>
+				<a class="btn btn--primary" href={getSectionUrl(locale, 'now')}>
+					/now
+				</a>
+				<a class="btn" href={siteConfig.links.github} target="_blank" rel="noreferrer">
+					GitHub
+				</a>
+				<a class="btn" href={siteConfig.links.linkedin} target="_blank" rel="noreferrer">
+					LinkedIn
+				</a>
+				<a class="btn" href={siteConfig.links.email}>
+					Email
+				</a>
+				<a class="btn" href={switchUrl}>
+					{locale === 'pt-br' ? 'English' : 'Português'}
+				</a>
+			</nav>
+		)
+	}
 
-		<ul class="site-footer__links">
-			<li>
-				<a href={siteConfig.links.github} target="_blank" rel="noreferrer">GitHub</a>
-			</li>
-			<li>
-				<a href={siteConfig.links.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
-			</li>
-			<li>
-				<a href={siteConfig.links.email}>Email</a>
-			</li>
-			<li>
-				<a href={switchUrl}>{locale === 'pt-br' ? 'English' : 'Português'}</a>
-			</li>
-		</ul>
+	<div class:list={['colophon-bar', { 'colophon-bar--ruled': !showElsewhere }]}>
+		<span>© {year} {t.footer.rights} · {t.footer.note}</span>
+		{
+			!showElsewhere && (
+				<span class="colophon-bar__links">
+					<a href={getSectionUrl(locale, 'home')}>{t.nav.home}</a>
+					<span aria-hidden="true">·</span>
+					<a href={getSectionUrl(locale, 'now')}>Now</a>
+					<span aria-hidden="true">·</span>
+					<a href={siteConfig.links.github} target="_blank" rel="noreferrer">
+						GitHub
+					</a>
+					<span aria-hidden="true">·</span>
+					<a href={switchUrl}>{locale === 'pt-br' ? 'English' : 'Português'}</a>
+				</span>
+			)
+		}
 	</div>
 </footer>
 
 <style>
-	.site-footer {
-		border-top: 1px solid var(--color-border);
-		padding-block: 28px 36px;
-		background-color: var(--color-bg);
+	.site-footer-wrap {
+		width: 100%;
+		max-width: var(--wrap-wide);
+		margin: 0 auto;
+		padding: 0 var(--page-gutter) 44px;
 	}
 
-	.site-footer__inner {
+	.site-footer-wrap--narrow {
+		max-width: var(--wrap-narrow);
+	}
+
+	.elsewhere {
+		border-top: 3px double var(--color-ink);
+		padding: 22px 0 4px;
 		display: flex;
 		flex-wrap: wrap;
-		align-items: baseline;
-		justify-content: space-between;
-		gap: 16px 32px;
+		gap: 10px;
+		align-items: center;
+		justify-content: center;
 	}
 
-	.site-footer__brand {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: baseline;
-		gap: 8px 18px;
-	}
-
-	.site-footer__name {
-		font-family: var(--font-serif);
-		font-size: 0.95rem;
-		letter-spacing: 0.16em;
-		text-transform: uppercase;
-	}
-
-	.site-footer__note {
+	.elsewhere__label {
 		font-family: var(--font-mono);
-		font-size: var(--text-xs);
-		letter-spacing: 0.08em;
-		color: var(--color-muted);
-	}
-
-	.site-footer__links {
-		list-style: none;
-		margin: 0;
-		padding: 0;
-		display: flex;
-		flex-wrap: wrap;
-		gap: 12px 22px;
-		font-family: var(--font-mono);
-		font-size: var(--text-xs);
-		letter-spacing: 0.12em;
+		font-size: 0.74rem;
+		font-weight: 500;
+		letter-spacing: 0.11em;
 		text-transform: uppercase;
-		color: var(--color-ink-secondary);
-	}
-
-	.site-footer__links a {
-		transition: color var(--duration-fast) var(--ease-editorial);
-	}
-
-	.site-footer__links a:hover {
 		color: var(--color-ink);
+		margin-right: 8px;
+	}
+
+	.colophon-bar {
+		text-align: center;
+		color: var(--color-muted);
+		font-family: var(--font-serif);
+		font-size: 0.9rem;
+		margin-top: 26px;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: center;
+		gap: 6px 18px;
+	}
+
+	.colophon-bar--ruled {
+		border-top: 3px double var(--color-ink);
+		padding-top: 18px;
+		margin-top: 10px;
+		justify-content: space-between;
+	}
+
+	.colophon-bar__links {
+		display: inline-flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 8px;
+		font-family: var(--font-mono);
+		font-size: 0.72rem;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+	}
+
+	.colophon-bar__links a:hover {
+		color: var(--color-ink);
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+
+	@media (max-width: 760px) {
+		.site-footer-wrap {
+			padding: 0 16px 36px;
+		}
+
+		.colophon-bar--ruled {
+			justify-content: center;
+		}
 	}
 </style>

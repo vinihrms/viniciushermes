@@ -1,181 +1,185 @@
-/* Sistema de faixas editoriais com espaçamento fino */
-.editorial-stack {
-	display: flex;
-	flex-direction: column;
-	gap: clamp(32px, 4.5vw, 56px);
-	padding-bottom: clamp(56px, 7vw, 96px);
-}
+/* Grids estruturais de jornal (baseados em romanserius.com) */
 
-.editorial-stack--tight {
-	gap: var(--grid-gap);
-}
-
-.editorial-grid {
+/* Faixa dupla de destaque / frentes */
+.frentes {
 	display: grid;
-	column-gap: var(--grid-gap);
-	row-gap: var(--grid-row-gap);
+	grid-template-columns: 1fr 1fr;
+	border-bottom: 1px solid var(--color-ink);
 }
 
-/* Blocos horizontais: 2 lado a lado */
-.editorial-grid--horizontal {
-	grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-/* Blocos verticais: 3 lado a lado */
-.editorial-grid--vertical {
-	grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-/* Destaque único de largura total */
-.editorial-grid--hero {
-	grid-template-columns: minmax(0, 1fr);
-}
-
-/* Variante densa para faixas puras de galeria */
-.editorial-grid--tight {
-	row-gap: var(--grid-gap);
-}
-
-/* Cartão editorial */
-.editorial-card {
-	display: flex;
-	flex-direction: column;
-	min-width: 0;
-}
-
-.editorial-card__link {
-	display: flex;
-	flex-direction: column;
-	height: 100%;
-}
-
-.editorial-card__media {
-	position: relative;
-	width: 100%;
-	overflow: hidden;
-	background-color: var(--color-surface);
-}
-
-.editorial-card__media--horizontal {
-	aspect-ratio: 3 / 2;
-}
-
-.editorial-card__media--vertical {
-	aspect-ratio: 3 / 4;
-}
-
-.editorial-card__media--book {
-	aspect-ratio: 2 / 3;
-	border: 1px solid var(--color-border);
-}
-
-.editorial-card__media--book img,
-.editorial-card__media--bw img {
-	filter: grayscale(100%) contrast(1.06);
-}
-
-.editorial-card__media--hero {
-	aspect-ratio: 21 / 9;
-}
-
-.editorial-card__media img {
-	width: 100%;
-	height: 100%;
-	object-fit: cover;
-	transition: transform var(--duration-slow) var(--ease-editorial);
-}
-
-.editorial-card__link:hover .editorial-card__media img,
-.editorial-card__trigger:hover .editorial-card__media img {
-	transform: scale(1.018);
-}
-
-.editorial-card__body {
-	padding-top: 12px;
+.frente {
+	padding: 20px 22px;
 	display: flex;
 	flex-direction: column;
 	gap: 4px;
 }
 
-.editorial-card__meta {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	justify-content: space-between;
-	gap: 6px 12px;
-	font-family: var(--font-mono);
-	font-size: var(--text-xs);
-	letter-spacing: 0.1em;
-	text-transform: uppercase;
-	color: var(--color-muted);
+.frente:first-child {
+	padding-left: 0;
 }
 
-.editorial-card__title {
+.frente:last-child {
+	padding-right: 0;
+}
+
+.frente + .frente {
+	border-left: 1px solid var(--color-ink);
+}
+
+.frente h2 {
+	font-family: var(--font-display);
+	font-weight: 700;
+	font-size: 1.45rem;
+	line-height: 1.15;
+	margin: 0;
+}
+
+.frente p {
 	margin: 2px 0 0;
-	font-family: var(--font-serif);
-	font-weight: 400;
-	font-size: clamp(1.2rem, 1.55vw, 1.5rem);
-	line-height: 1.18;
-	letter-spacing: -0.005em;
-	color: var(--color-ink);
-}
-
-.editorial-card__title-text {
-	background-image: linear-gradient(currentColor, currentColor);
-	background-position: 0 100%;
-	background-repeat: no-repeat;
-	background-size: 0% 1px;
-	transition: background-size var(--duration-fast) var(--ease-editorial);
-}
-
-.editorial-card__link:hover .editorial-card__title-text {
-	background-size: 100% 1px;
-}
-
-.editorial-card__subtitle {
-	margin: 2px 0 0;
-	font-size: var(--text-sm);
 	color: var(--color-ink-secondary);
-	line-height: 1.5;
+	font-size: 0.98rem;
+	line-height: 1.48;
 }
 
-.editorial-card__tags {
-	margin-top: 6px;
-	display: flex;
-	flex-wrap: wrap;
-	gap: 6px 10px;
-	font-family: var(--font-mono);
-	font-size: 0.6875rem;
+/* Corpo principal em 2 colunas com filete vertical central */
+.cols {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 0;
+}
+
+.col {
+	padding: 26px 24px 12px 0;
+	min-width: 0;
+}
+
+.col + .col {
+	padding: 26px 0 12px 24px;
+	border-left: 1px solid var(--color-ink);
+}
+
+.col__title {
+	font-family: var(--font-display);
+	font-weight: 800;
+	font-size: clamp(1.7rem, 2.8vw, 2.05rem);
+	line-height: 1.05;
+	letter-spacing: -0.015em;
+	margin: 0 0 6px;
+}
+
+.col__sub {
+	margin: 0 0 20px;
 	color: var(--color-muted);
+	font-style: italic;
+	font-size: 0.98rem;
 }
 
-/* Responsividade preservando espaçamento fino */
-@media (max-width: 1023px) {
-	.editorial-grid--vertical {
+.col__sub a {
+	color: var(--color-ink);
+	font-style: normal;
+	font-family: var(--font-mono);
+	font-size: 0.76rem;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+/* Grade .desk 2x2 da página /now (exata estrutura de romanserius.com/now/) */
+.desk {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	border-bottom: 1px solid var(--color-ink);
+}
+
+.desk__box {
+	padding: 22px 24px 16px 0;
+	min-width: 0;
+}
+
+.desk__box:nth-child(2n) {
+	padding: 22px 0 16px 24px;
+	border-left: 1px solid var(--color-ink);
+}
+
+.desk__box:nth-child(n + 3) {
+	border-top: 1px solid var(--color-ink);
+}
+
+.desk__box:last-child:nth-child(odd) {
+	grid-column: 1 / -1;
+	padding-right: 0;
+}
+
+.desk__heading {
+	font-family: var(--font-display);
+	font-weight: 800;
+	font-size: 1.65rem;
+	line-height: 1.1;
+	margin: 0 0 12px;
+}
+
+/* Grades de biblioteca e galeria */
+.books-grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 28px 22px;
+}
+
+.gallery-grid {
+	display: grid;
+	gap: 24px;
+	align-items: start;
+}
+
+.gallery-grid--horizontal {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.gallery-grid--vertical {
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 820px) {
+	.books-grid,
+	.gallery-grid--vertical {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
+}
 
-	.editorial-card__media--hero {
-		aspect-ratio: 16 / 9;
+@media (max-width: 760px) {
+	.frentes,
+	.cols,
+	.desk {
+		grid-template-columns: 1fr;
+	}
+
+	.frente,
+	.frente:first-child,
+	.frente:last-child,
+	.col,
+	.col + .col,
+	.desk__box,
+	.desk__box:nth-child(2n) {
+		padding-left: 0;
+		padding-right: 0;
+		border-left: 0;
+	}
+
+	.frente + .frente,
+	.col + .col,
+	.desk__box + .desk__box {
+		border-top: 1px solid var(--color-ink);
 	}
 }
 
-@media (max-width: 639px) {
-	.editorial-grid--horizontal {
-		grid-template-columns: minmax(0, 1fr);
-	}
-
-	.editorial-grid--vertical {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-	}
-
-	.editorial-card__media--hero {
-		aspect-ratio: 4 / 3;
+@media (max-width: 600px) {
+	.gallery-grid--horizontal {
+		grid-template-columns: 1fr;
 	}
 }
 
-@media (max-width: 420px) {
-	.editorial-grid--vertical {
-		grid-template-columns: minmax(0, 1fr);
+@media (max-width: 440px) {
+	.books-grid,
+	.gallery-grid--vertical {
+		grid-template-columns: 1fr;
 	}
 }

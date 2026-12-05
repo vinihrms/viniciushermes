@@ -1,10 +1,21 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import EditorialGrid from './EditorialGrid.astro';
-import EditorialCard from './EditorialCard.astro';
+import { homeConfig } from '../data/home';
 import type { Locale } from '../i18n/ui';
-import { getTranslations } from '../i18n/utils';
-import { resolveHomeSections } from '../lib/content';
+import {
+	formatEditorialDate,
+	formatLongDate,
+	getItemUrl,
+	getSectionUrl,
+	getTranslations,
+} from '../i18n/utils';
+import {
+	getGalleryItems,
+	getLatestNow,
+	getLocalizedBooks,
+	getLocalizedPosts,
+} from '../lib/content';
+import { getGitHubProjects } from '../lib/github';
 
 interface Props {
 	locale: Locale;
@@ -12,63 +23,390 @@ interface Props {
 
 const { locale } = Astro.props;
 const t = getTranslations(locale);
-const sections = await resolveHomeSections(locale);
+
+const [posts, books, latestNow, gallery, githubProjects] = await Promise.all([
+	getLocalizedPosts(locale),
+	getLocalizedBooks(locale),
+	getLatestNow(locale),
+	getGalleryItems(),
+	getGitHubProjects(locale),
+]);
+
+const leadPost =
+	(homeConfig.pinnedPostSlug
+		? posts.find((p) => p.slug === homeConfig.pinnedPostSlug)
+		: undefined) ??
+	posts.find((p) => p.entry.data.featured) ??
+	posts[0];
+
+const otherPosts = posts
+	.filter((p) => p.slug !== leadPost?.slug)
+	.slice(0, homeConfig.maxRecentPosts);
+
+const categories = Array.from(new Set(posts.map((p) => p.entry.data.category)));
+const recentBooks = books.slice(0, homeConfig.maxRecentBooks);
+const featuredProjects = githubProjects.slice(0, homeConfig.maxProjects);
+const recentGallery = gallery.slice(0, homeConfig.maxGalleryItems);
+
+const tickerText =
+	locale === 'pt-br'
+		? `${books.length} LIVROS CATALOGADOS · ${posts.length} ${posts.length === 1 ? 'EDIÇÃO' : 'EDIÇÕES'} NO ARQUIVO · ${githubProjects.length} PROJETOS NO GITHUB · PÁGINA /NOW COM HISTÓRICO PERMANENTE · PRETO & BRANCO · `
+		: `${books.length} CATALOGUED BOOKS · ${posts.length} ${posts.length === 1 ? 'EDITION' : 'EDITIONS'} IN ARCHIVE · ${githubProjects.length} GITHUB PROJECTS · PERMANENT /NOW TIMELINE · BLACK & WHITE · `;
 ---
 
-<BaseLayout locale={locale} activeSection="home">
-	<div class="editorial-container home-wrapper">
-		<div class="home-masthead">
-			<span class="home-masthead__eyebrow">{t.home.eyebrow}</span>
-			<span class="home-masthead__tagline">{t.siteTagline}</span>
+<BaseLayout locale={locale} activeSection="home" showElsewhere={true}>
+	<div class="front-ticker" aria-hidden="true">
+		<div class="front-ticker__inner">
+			<div class="front-ticker__track">
+				<span>{tickerText}</span>
+				<span>{tickerText}</span>
+			</div>
 		</div>
+	</div>
 
-		<div class="editorial-stack">
+	<div class="wrap">
+		<header class="mast front-mast">
+			<div class="front-mast__row">
+				<aside class="mast-ear mast-ear--left" aria-hidden="true">
+					<span class="mast-ear__kicker">
+						{locale === 'pt-br' ? 'Edição Contínua' : 'Ongoing Edition'}
+					</span>
+					<span class="mast-ear__text">
+						{locale === 'pt-br' ? 'Preto no branco. Sem ruído.' : 'Black on white. No noise.'}
+					</span>
+				</aside>
+
+				<div class="front-mast__center">
+					<p class="mast__meta">{t.home.mastheadMeta}</p>
+					<h1 class="mast__title">{t.siteTitle}</h1>
+				</div>
+
+				<a class="mast-ear mast-ear--right" href={getSectionUrl(locale, 'now')}>
+					<span class="mast-ear__kicker">
+						{locale === 'pt-br' ? 'Agora em /now' : 'Live on /now'}
+					</span>
+					<span class="mast-ear__text">
+						{latestNow ? latestNow.entry.data.title : 'Now'} →
+					</span>
+				</a>
+			</div>
+
+			<p class="mast__aka">{t.siteSubtitle}</p>
+			<p class="mast__lede">{t.siteLede}</p>
+		</header>
+
+		<section
+			class="frentes"
+			aria-label={locale === 'pt-br' ? 'Frentes editoriais' : 'Editorial scope'}
+			data-reveal
+		>
 			{
-				sections.map((section) => (
-					<EditorialGrid
-						layout={section.layout}
-						label={section.label}
-						moreHref={section.moreHref}
-						moreLabel={t.home.viewAll}
-					>
-						{section.cards.map((card) => (
-							<EditorialCard card={card} />
-						))}
-					</EditorialGrid>
+				t.home.frentes.map((frente) => (
+					<div class="frente">
+						<p class="kicker">{frente.kicker}</p>
+						<h2>{frente.title}</h2>
+						<p>{frente.text}</p>
+					</div>
 				))
 			}
+		</section>
+
+		<div class="cols">
+			<!-- Coluna Esquerda: Edições (O Jornal) & Galeria -->
+			<section class="col" aria-labelledby="col-editions" data-reveal>
+				<h3 class="col__title" id="col-editions">{t.home.leftCol.title}</h3>
+				<p class="col__sub">
+					{t.home.leftCol.sub} ·{' '}
+					<a href={getSectionUrl(locale, 'posts')}>{t.home.leftCol.seeAll}</a>
+				</p>
+
+				{
+					leadPost ? (
+						<a class="feature" href={getItemUrl(locale, 'posts', leadPost.slug)}>
+							<p class="kicker">
+								{leadPost.entry.data.edition
+									? `${leadPost.entry.data.edition} · `
+									: ''}
+								{leadPost.entry.data.category} ·{' '}
+								{formatEditorialDate(leadPost.entry.data.date, locale)}
+							</p>
+							<h4 class="feature__title">{leadPost.entry.data.title}</h4>
+							<p class="feature__text">
+								{leadPost.entry.data.subtitle ?? leadPost.entry.data.excerpt}
+							</p>
+							<span class="feature__go">{t.home.leftCol.readMore}</span>
+						</a>
+					) : (
+						<div class="feature">
+							<p class="kicker">{t.posts.emptyEyebrow}</p>
+							<h4 class="feature__title">{t.posts.title}</h4>
+							<p class="feature__text">{t.posts.empty}</p>
+						</div>
+					)
+				}
+
+				{
+					otherPosts.length > 0 && (
+						<>
+							<p class="label">
+								<span>{t.home.leftCol.recentLabel}</span>
+								<a href={getSectionUrl(locale, 'posts')}>{t.home.leftCol.seeAll}</a>
+							</p>
+							<ul class="editorial-list">
+								{otherPosts.map(({ entry, slug }) => (
+									<li>
+										<a href={getItemUrl(locale, 'posts', slug)}>
+											<span class="t">{entry.data.title}</span>
+											<span class="d">
+												{entry.data.category} ·{' '}
+												{formatEditorialDate(entry.data.date, locale)}
+											</span>
+										</a>
+									</li>
+								))}
+							</ul>
+						</>
+					)
+				}
+
+				{
+					categories.length > 0 && (
+						<>
+							<p class="label">
+								<span>{t.home.leftCol.sectionsLabel}</span>
+							</p>
+							<ul class="editorial-list">
+								{categories.map((cat) => {
+									const count = posts.filter((p) => p.entry.data.category === cat).length;
+									return (
+										<li>
+											<a
+												href={`${getSectionUrl(locale, 'posts')}?caderno=${encodeURIComponent(cat)}`}
+											>
+												<span class="t">{cat}</span>
+												<span class="d">
+													{count}{' '}
+													{locale === 'pt-br'
+														? count === 1
+															? 'edição'
+															: 'edições'
+														: count === 1
+															? 'edition'
+															: 'editions'}
+												</span>
+											</a>
+										</li>
+									);
+								})}
+							</ul>
+						</>
+					)
+				}
+
+				<p class="label">
+					<span>{t.home.leftCol.galleryLabel}</span>
+					<a href={getSectionUrl(locale, 'gallery')}>{t.home.leftCol.seeGallery}</a>
+				</p>
+				{
+					recentGallery.length > 0 ? (
+						<ul class="editorial-list">
+							{recentGallery.map((item) => {
+								const title = locale === 'pt-br' ? item.data.titlePt : item.data.titleEn;
+								const loc = locale === 'pt-br' ? item.data.locationPt : item.data.locationEn;
+								return (
+									<li>
+										<a href={`${getSectionUrl(locale, 'gallery')}#${item.data.id}`}>
+											<span class="t">{title}</span>
+											<span class="d">{loc ? `${loc} · ${item.data.date}` : item.data.date}</span>
+										</a>
+									</li>
+								);
+							})}
+						</ul>
+					) : (
+						<ul class="editorial-list">
+							<li>
+								<a href={getSectionUrl(locale, 'gallery')}>
+									<span class="t">{t.gallery.title}</span>
+									<span class="d">{t.home.leftCol.galleryEmpty}</span>
+								</a>
+							</li>
+						</ul>
+					)
+				}
+			</section>
+
+			<!-- Coluna Direita: Now, Biblioteca & Projetos (GitHub) -->
+			<section class="col" aria-labelledby="col-archive" data-reveal data-reveal-delay="80">
+				<h3 class="col__title" id="col-archive">{t.home.rightCol.title}</h3>
+				<p class="col__sub">
+					{t.home.rightCol.sub} ·{' '}
+					<a href={getSectionUrl(locale, 'now')}>{t.home.rightCol.seeNow}</a>
+				</p>
+
+				{
+					latestNow && (
+						<a class="feature" href={getSectionUrl(locale, 'now')}>
+							<p class="kicker">
+								{t.home.rightCol.nowKickerPrefix}{' '}
+								{formatLongDate(latestNow.entry.data.date, locale)}
+							</p>
+							<h4 class="feature__title">{latestNow.entry.data.title}</h4>
+							<p class="feature__text">{latestNow.entry.data.summary}</p>
+							<span class="feature__go">{t.home.rightCol.readNow}</span>
+						</a>
+					)
+				}
+
+				<p class="label">
+					<span>{t.home.rightCol.booksLabel}</span>
+					<a href={getSectionUrl(locale, 'books')}>{t.home.rightCol.seeBooks}</a>
+				</p>
+				<ul class="editorial-list">
+					{
+						recentBooks.map(({ entry, slug }) => (
+							<li>
+								<a href={getItemUrl(locale, 'books', slug)}>
+									<span class="t">{entry.data.title}</span>
+									<span class="d">
+										{entry.data.author}
+										{entry.data.rating ? ` · ${entry.data.rating}` : ''}
+									</span>
+								</a>
+							</li>
+						))
+					}
+				</ul>
+
+				<p class="label">
+					<span>{t.home.rightCol.projectsLabel}</span>
+					<a href={getSectionUrl(locale, 'projects')}>{t.home.rightCol.seeProjects}</a>
+				</p>
+				<ul class="editorial-list">
+					{
+						featuredProjects.map((project) => (
+							<li>
+								<a href={project.repoUrl} target="_blank" rel="noreferrer">
+									<span class="t">{project.displayName}</span>
+									<span class="d">
+										{project.language ? `${project.language} · ` : ''}
+										{project.description.length > 46
+											? `${project.description.slice(0, 46).trim()}…`
+											: project.description}
+									</span>
+								</a>
+							</li>
+						))
+					}
+				</ul>
+			</section>
 		</div>
+
+		<div class="fleuron" aria-hidden="true">❖</div>
 	</div>
 </BaseLayout>
 
 <style>
-	.home-wrapper {
-		padding-top: clamp(16px, 2vw, 24px);
+	.front-ticker {
+		width: 100%;
+		max-width: var(--wrap-wide);
+		margin: 0 auto;
+		padding: 0 var(--page-gutter);
 	}
 
-	.home-masthead {
+	.front-ticker__inner {
+		overflow: hidden;
+		border-bottom: 1px solid var(--color-rule);
+	}
+
+	.front-ticker__track {
 		display: flex;
-		flex-wrap: wrap;
-		align-items: baseline;
-		justify-content: space-between;
-		gap: 8px 24px;
-		padding-bottom: 14px;
-		margin-bottom: clamp(24px, 3vw, 40px);
-		border-bottom: 1px solid var(--color-border);
+		width: max-content;
+		padding: 5px 0;
+		font-family: var(--font-mono);
+		font-size: 0.67rem;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+		color: var(--color-muted);
+		animation: ticker-marquee 34s linear infinite;
 	}
 
-	.home-masthead__eyebrow {
+	.front-ticker:hover .front-ticker__track {
+		animation-play-state: paused;
+	}
+
+	.front-ticker__track span {
+		white-space: nowrap;
+		padding-right: 12px;
+	}
+
+	/* Masthead com "orelhas" (ears) clássicas de primeira página do NYT */
+	.front-mast__row {
+		display: grid;
+		grid-template-columns: 158px minmax(0, 1fr) 158px;
+		align-items: center;
+		gap: 16px;
+	}
+
+	.front-mast__center {
+		min-width: 0;
+	}
+
+	.mast-ear {
+		border: 1px solid var(--color-ink);
+		background: rgba(255, 255, 255, 0.92);
+		padding: 10px 11px;
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+		text-align: center;
+		transition:
+			transform var(--duration-fast) var(--ease-editorial),
+			box-shadow var(--duration-fast) var(--ease-editorial);
+	}
+
+	.mast-ear--right:hover,
+	.mast-ear--right:focus-visible {
+		transform: translate(-2px, -2px);
+		box-shadow: 3px 3px 0 var(--color-ink);
+	}
+
+	.mast-ear__kicker {
 		font-family: var(--font-mono);
-		font-size: var(--text-xs);
-		letter-spacing: 0.14em;
+		font-size: 0.62rem;
+		font-weight: 500;
+		letter-spacing: 0.12em;
 		text-transform: uppercase;
 		color: var(--color-muted);
 	}
 
-	.home-masthead__tagline {
-		font-family: var(--font-serif);
+	.mast-ear__text {
+		font-family: var(--font-display);
 		font-style: italic;
-		font-size: 1.05rem;
-		color: var(--color-ink-secondary);
+		font-size: 0.88rem;
+		line-height: 1.25;
+		color: var(--color-ink);
+	}
+
+	@media (max-width: 900px) {
+		.front-mast__row {
+			grid-template-columns: 1fr;
+		}
+
+		.mast-ear {
+			display: none;
+		}
+	}
+
+	@media (max-width: 760px) {
+		.front-ticker {
+			padding: 0 16px;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.front-ticker__track {
+			animation: none;
+		}
 	}
 </style>

@@ -4,13 +4,24 @@ import { getLocalizedPosts } from '../../../lib/content';
 
 export async function getStaticPaths() {
 	const items = await getLocalizedPosts('en');
-	return items.map(({ slug, entry, isFallback }) => ({
-		params: { slug },
-		props: { entry, isFallback },
+	return items.map((item, idx) => ({
+		params: { slug: item.slug },
+		props: {
+			entry: item.entry,
+			isFallback: item.isFallback,
+			newerPost: idx > 0 ? items[idx - 1] : undefined,
+			olderPost: idx < items.length - 1 ? items[idx + 1] : undefined,
+		},
 	}));
 }
 
-const { entry, isFallback } = Astro.props;
+const { entry, isFallback, olderPost, newerPost } = Astro.props;
 ---
 
-<PostDetail locale="en" entry={entry} isFallback={isFallback} />
+<PostDetail
+	locale="en"
+	entry={entry}
+	isFallback={isFallback}
+	olderPost={olderPost}
+	newerPost={newerPost}
+/>

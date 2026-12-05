@@ -11,6 +11,12 @@ interface MetaPair {
 	href?: string;
 }
 
+interface NavLink {
+	label: string;
+	title: string;
+	href: string;
+}
+
 interface Props {
 	locale: Locale;
 	activeSection: SectionKey;
@@ -19,13 +25,18 @@ interface Props {
 	eyebrow: string;
 	title: string;
 	lead?: string;
+	byline?: string;
 	cover?: ImageMetadata;
 	coverAlt?: string;
-	coverVariant?: 'horizontal' | 'book';
+	coverCaption?: string;
+	coverVariant?: 'newspaper' | 'book' | 'horizontal';
+	dropCap?: boolean;
 	meta?: MetaPair[];
 	tags?: string[];
 	quote?: string;
 	isFallback?: boolean;
+	prevLink?: NavLink;
+	nextLink?: NavLink;
 }
 
 const {
@@ -36,289 +47,338 @@ const {
 	eyebrow,
 	title,
 	lead,
+	byline,
 	cover,
 	coverAlt = title,
-	coverVariant = 'horizontal',
+	coverCaption,
+	coverVariant = 'newspaper',
+	dropCap = false,
 	meta = [],
 	tags = [],
 	quote,
 	isFallback = false,
+	prevLink,
+	nextLink,
 } = Astro.props;
 
 const t = getTranslations(locale);
+const showCaption =
+	coverCaption ||
+	(coverAlt && coverAlt.trim().toLowerCase() !== 'no cover' && coverAlt.trim() !== title.trim()
+		? coverAlt
+		: undefined);
 ---
 
-<BaseLayout locale={locale} activeSection={activeSection} title={title} description={lead}>
-	<article class="article-page">
-		<div class="editorial-container">
-			<nav class="article-back" aria-label={backLabel}>
-				<a href={backHref} class="article-back__link">← {backLabel}</a>
-			</nav>
+<BaseLayout
+	locale={locale}
+	activeSection={activeSection}
+	title={title}
+	description={lead}
+	narrowFooter={true}
+>
+	<article class="wrap wrap--narrow article-page">
+		<nav class="article-back" aria-label={backLabel}>
+			<a href={backHref} class="article-back__link">← {backLabel}</a>
+		</nav>
 
+		{
+			isFallback && (
+				<p class="article-fallback" role="note">
+					{t.fallbackNotice}
+				</p>
+			)
+		}
+
+		{
+			coverVariant === 'book' && cover ? (
+				<header class="book-header">
+					<div class="book-header__cover">
+						<Image
+							src={cover}
+							alt={coverAlt}
+							widths={[320, 480, 640]}
+							sizes="(max-width: 720px) 60vw, 260px"
+						/>
+					</div>
+					<div class="book-header__info">
+						<p class="kicker">{eyebrow}</p>
+						<h1 class="article-title article-title--left">{title}</h1>
+						{lead && <p class="article-deck article-deck--left">{lead}</p>}
+						{meta.length > 0 && (
+							<dl class="book-meta">
+								{meta.map((item) => (
+									<div class="book-meta__item">
+										<dt>{item.label}</dt>
+										<dd>
+											{item.href ? (
+												<a href={item.href} target="_blank" rel="noreferrer">
+													{item.value} ↗
+												</a>
+											) : (
+												item.value
+											)}
+										</dd>
+									</div>
+								))}
+							</dl>
+						)}
+					</div>
+				</header>
+			) : (
+				<header class="news-header">
+					<p class="kicker">{eyebrow}</p>
+					<h1 class="article-title">{title}</h1>
+					{lead && <p class="article-deck">{lead}</p>}
+					{byline && <p class="article-byline">{byline}</p>}
+
+					{meta.length > 0 && (
+						<dl class="news-meta">
+							{meta.map((item) => (
+								<div class="news-meta__item">
+									<dt>{item.label}</dt>
+									<dd>
+										{item.href ? (
+											<a href={item.href} target="_blank" rel="noreferrer">
+												{item.value} ↗
+											</a>
+										) : (
+											item.value
+										)}
+									</dd>
+								</div>
+							))}
+						</dl>
+					)}
+				</header>
+			)
+		}
+
+		{
+			cover && coverVariant !== 'book' && (
+				<figure class="news-figure">
+					<div class="news-figure__frame">
+						<Image
+							src={cover}
+							alt={coverAlt}
+							widths={[640, 960, 1280]}
+							sizes="(max-width: 900px) 100vw, 840px"
+						/>
+					</div>
+					{showCaption && <figcaption class="news-figure__caption">{showCaption}</figcaption>}
+				</figure>
+			)
+		}
+
+		<div class="reading-container article-body">
 			{
-				isFallback && (
-					<p class="article-fallback" role="note">
-						{t.fallbackNotice}
-					</p>
+				quote && (
+					<blockquote class="article-epigraph">
+						<p>“{quote}”</p>
+					</blockquote>
 				)
 			}
 
-			{
-				coverVariant === 'book' && cover ? (
-					<header class="book-header">
-						<div class="book-header__cover">
-							<Image
-								src={cover}
-								alt={coverAlt}
-								widths={[360, 560, 760]}
-								sizes="(max-width: 767px) 70vw, 340px"
-							/>
-						</div>
-						<div class="book-header__info">
-							<span class="article-eyebrow">{eyebrow}</span>
-							<h1 class="article-title">{title}</h1>
-							{lead && <p class="article-lead">{lead}</p>}
-							{meta.length > 0 && (
-								<dl class="article-meta-grid">
-									{meta.map((item) => (
-										<div class="article-meta-item">
-											<dt>{item.label}</dt>
-											<dd>
-												{item.href ? (
-													<a href={item.href} target="_blank" rel="noreferrer">
-														{item.value} ↗
-													</a>
-												) : (
-													item.value
-												)}
-											</dd>
-										</div>
-									))}
-								</dl>
-							)}
-						</div>
-					</header>
-				) : (
-					<header class="article-header">
-						<span class="article-eyebrow">{eyebrow}</span>
-						<h1 class="article-title">{title}</h1>
-						{lead && <p class="article-lead">{lead}</p>}
-
-						{(meta.length > 0 || tags.length > 0) && (
-							<div class="article-meta-bar">
-								{meta.length > 0 && (
-									<dl class="article-meta-inline">
-										{meta.map((item) => (
-											<div class="article-meta-item">
-												<dt>{item.label}</dt>
-												<dd>
-													{item.href ? (
-														<a href={item.href} target="_blank" rel="noreferrer">
-															{item.value} ↗
-														</a>
-													) : (
-														item.value
-													)}
-												</dd>
-											</div>
-										))}
-									</dl>
-								)}
-								{tags.length > 0 && (
-									<ul class="article-tags">
-										{tags.map((tag) => (
-											<li>{tag}</li>
-										))}
-									</ul>
-								)}
-							</div>
-						)}
-
-						{cover && (
-							<figure class="article-cover">
-								<Image
-									src={cover}
-									alt={coverAlt}
-									widths={[640, 1024, 1440]}
-									sizes="(max-width: 1024px) 100vw, 1280px"
-								/>
-							</figure>
-						)}
-					</header>
-				)
-			}
-
-			<div class="article-content reading-container">
-				{
-					quote && (
-						<blockquote class="article-epigraph">
-							<p>“{quote}”</p>
-						</blockquote>
-					)
-				}
-				<div class="prose">
-					<slot />
-				</div>
+			<div class:list={['prose', { 'prose--dropcap': dropCap }]}>
+				<slot />
 			</div>
+
+			{
+				tags.length > 0 && (
+					<ul class="article-tags" aria-label="Tags">
+						{tags.map((tag) => (
+							<li class="tag">#{tag}</li>
+						))}
+					</ul>
+				)
+			}
 		</div>
+
+		{
+			(prevLink || nextLink) && (
+				<nav class="article-pager" aria-label={locale === 'pt-br' ? 'Outras edições' : 'More editions'}>
+					<div class="article-pager__slot">
+						{prevLink && (
+							<a href={prevLink.href}>
+								<span class="article-pager__label">{prevLink.label}</span>
+								<span class="article-pager__title">{prevLink.title}</span>
+							</a>
+						)}
+					</div>
+					<div class="article-pager__slot article-pager__slot--right">
+						{nextLink && (
+							<a href={nextLink.href}>
+								<span class="article-pager__label">{nextLink.label}</span>
+								<span class="article-pager__title">{nextLink.title}</span>
+							</a>
+						)}
+					</div>
+				</nav>
+			)
+		}
 	</article>
 </BaseLayout>
 
 <style>
 	.article-page {
-		padding-block: clamp(24px, 3vw, 40px) clamp(64px, 8vw, 112px);
+		padding-top: 20px;
 	}
 
 	.article-back {
-		margin-bottom: clamp(24px, 4vw, 44px);
+		margin-bottom: 18px;
 	}
 
 	.article-back__link {
 		font-family: var(--font-mono);
 		font-size: var(--text-xs);
-		letter-spacing: 0.14em;
+		letter-spacing: 0.1em;
 		text-transform: uppercase;
 		color: var(--color-muted);
-		transition: color var(--duration-fast) var(--ease-editorial);
 	}
 
 	.article-back__link:hover {
 		color: var(--color-ink);
-	}
-
-	.article-fallback {
-		margin: 0 0 24px;
-		padding: 10px 14px;
-		border: 1px solid var(--color-border);
-		font-family: var(--font-mono);
-		font-size: var(--text-xs);
-		color: var(--color-ink-secondary);
-	}
-
-	.article-header {
-		margin-bottom: clamp(32px, 5vw, 56px);
-	}
-
-	.article-eyebrow {
-		display: block;
-		font-family: var(--font-mono);
-		font-size: var(--text-xs);
-		letter-spacing: 0.14em;
-		text-transform: uppercase;
-		color: var(--color-muted);
-		margin-bottom: 14px;
-	}
-
-	.article-title {
-		margin: 0;
-		font-family: var(--font-serif);
-		font-weight: 400;
-		font-size: var(--text-display);
-		line-height: 1.04;
-		letter-spacing: -0.015em;
-		max-width: 22ch;
-	}
-
-	.article-lead {
-		margin: 18px 0 0;
-		max-width: 60ch;
-		font-size: var(--text-md);
-		color: var(--color-ink-secondary);
-		line-height: 1.65;
-	}
-
-	.article-meta-bar {
-		margin-top: 28px;
-		padding-block: 16px;
-		border-top: 1px solid var(--color-border);
-		border-bottom: 1px solid var(--color-border);
-		display: flex;
-		flex-wrap: wrap;
-		align-items: flex-start;
-		justify-content: space-between;
-		gap: 16px 32px;
-	}
-
-	.article-meta-inline,
-	.article-meta-grid {
-		margin: 0;
-		display: flex;
-		flex-wrap: wrap;
-		gap: 16px 36px;
-	}
-
-	.article-meta-grid {
-		margin-top: 28px;
-		padding-top: 20px;
-		border-top: 1px solid var(--color-border);
-	}
-
-	.article-meta-item dt {
-		font-family: var(--font-mono);
-		font-size: var(--text-xs);
-		letter-spacing: 0.12em;
-		text-transform: uppercase;
-		color: var(--color-muted);
-		margin-bottom: 4px;
-	}
-
-	.article-meta-item dd {
-		margin: 0;
-		font-size: var(--text-sm);
-		color: var(--color-ink);
-	}
-
-	.article-meta-item dd a {
 		text-decoration: underline;
 		text-underline-offset: 3px;
 	}
 
-	.article-tags {
-		list-style: none;
-		margin: 0;
-		padding: 0;
-		display: flex;
-		flex-wrap: wrap;
-		gap: 8px;
-	}
-
-	.article-tags li {
+	.article-fallback {
+		margin: 0 0 20px;
+		padding: 10px 14px;
+		border: 1px solid var(--color-ink);
+		background: var(--color-surface);
 		font-family: var(--font-mono);
 		font-size: var(--text-xs);
-		letter-spacing: 0.08em;
-		padding: 4px 10px;
-		border: 1px solid var(--color-border);
 		color: var(--color-ink-secondary);
 	}
 
-	.article-cover {
-		margin: 28px 0 0;
-		background-color: var(--color-surface);
-		aspect-ratio: 16 / 9;
+	/* Cabeçalho de matéria de jornal (estilo NYT) */
+	.news-header {
+		text-align: center;
+		padding: 10px 0 22px;
+		border-bottom: 3px double var(--color-ink);
+		margin-bottom: 28px;
+	}
+
+	.article-title {
+		margin: 4px auto 0;
+		max-width: 20ch;
+		font-family: var(--font-display);
+		font-weight: 800;
+		font-size: clamp(2.15rem, 5.4vw, 3.6rem);
+		line-height: 1.04;
+		letter-spacing: -0.02em;
+		color: var(--color-ink);
+	}
+
+	.article-title--left {
+		margin: 4px 0 0;
+		max-width: none;
+		font-size: clamp(2rem, 4.5vw, 3.1rem);
+	}
+
+	.article-deck {
+		margin: 14px auto 0;
+		max-width: 58ch;
+		font-family: var(--font-serif);
+		font-style: italic;
+		font-size: clamp(1.12rem, 2vw, 1.35rem);
+		line-height: 1.48;
+		color: var(--color-ink-secondary);
+	}
+
+	.article-deck--left {
+		margin: 12px 0 0;
+		max-width: 52ch;
+	}
+
+	.article-byline {
+		margin: 18px auto 0;
+		padding-top: 12px;
+		max-width: 480px;
+		border-top: 1px solid var(--color-rule);
+		font-family: var(--font-mono);
+		font-size: var(--text-xs);
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--color-muted);
+	}
+
+	.news-meta {
+		margin: 18px 0 0;
+		padding-top: 14px;
+		border-top: 1px solid var(--color-rule);
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 14px 32px;
+	}
+
+	.news-meta__item dt,
+	.book-meta__item dt {
+		font-family: var(--font-mono);
+		font-size: 0.68rem;
+		letter-spacing: 0.11em;
+		text-transform: uppercase;
+		color: var(--color-muted);
+		margin-bottom: 2px;
+	}
+
+	.news-meta__item dd,
+	.book-meta__item dd {
+		margin: 0;
+		font-size: 0.96rem;
+		color: var(--color-ink);
+	}
+
+	.news-meta__item dd a,
+	.book-meta__item dd a {
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+
+	/* Fotografia jornalística */
+	.news-figure {
+		margin: 0 0 30px;
+	}
+
+	.news-figure__frame {
+		border: 1px solid var(--color-ink);
+		background: var(--color-surface);
 		overflow: hidden;
 	}
 
-	.article-cover img {
+	.news-figure__frame img {
 		width: 100%;
-		height: 100%;
+		max-height: 520px;
 		object-fit: cover;
 	}
 
-	/* Layout específico de livro (capa 2:3 + ficha editorial) */
+	.news-figure__caption {
+		margin-top: 8px;
+		padding-bottom: 10px;
+		border-bottom: 1px solid var(--color-rule);
+		font-family: var(--font-serif);
+		font-style: italic;
+		font-size: 0.92rem;
+		color: var(--color-muted);
+	}
+
+	/* Cabeçalho de resenha literária (estilo NYT Book Review) */
 	.book-header {
 		display: grid;
-		grid-template-columns: minmax(220px, 320px) minmax(0, 1fr);
-		gap: clamp(24px, 4vw, 56px);
+		grid-template-columns: minmax(190px, 250px) minmax(0, 1fr);
+		gap: 28px 36px;
 		align-items: end;
-		padding-bottom: clamp(32px, 5vw, 56px);
-		margin-bottom: clamp(32px, 5vw, 56px);
-		border-bottom: 1px solid var(--color-border);
+		padding-bottom: 26px;
+		margin-bottom: 30px;
+		border-bottom: 3px double var(--color-ink);
 	}
 
 	.book-header__cover {
 		aspect-ratio: 2 / 3;
-		background-color: var(--color-surface);
-		border: 1px solid var(--color-border);
+		background: var(--color-surface);
+		border: 1px solid var(--color-ink);
+		box-shadow: 5px 5px 0 var(--color-rule);
 		overflow: hidden;
 	}
 
@@ -329,14 +389,28 @@ const t = getTranslations(locale);
 		filter: grayscale(100%) contrast(1.06);
 	}
 
+	.book-meta {
+		margin: 20px 0 0;
+		padding-top: 14px;
+		border-top: 1px solid var(--color-rule);
+		display: flex;
+		flex-wrap: wrap;
+		gap: 14px 28px;
+	}
+
+	/* Corpo da leitura */
+	.article-body {
+		padding-bottom: 14px;
+	}
+
 	.article-epigraph {
-		margin: 0 0 2.5rem;
-		padding: 0 0 2rem;
-		border-bottom: 1px solid var(--color-border);
-		font-family: var(--font-serif);
+		margin: 0 0 2rem;
+		padding: 0 0 1.6rem;
+		border-bottom: 1px solid var(--color-rule);
+		font-family: var(--font-display);
 		font-style: italic;
-		font-size: clamp(1.35rem, 2.2vw, 1.75rem);
-		line-height: 1.45;
+		font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+		line-height: 1.48;
 		color: var(--color-ink);
 	}
 
@@ -344,13 +418,71 @@ const t = getTranslations(locale);
 		margin: 0;
 	}
 
-	@media (max-width: 767px) {
+	.article-tags {
+		list-style: none;
+		margin: 34px 0 0;
+		padding: 18px 0 0;
+		border-top: 1px solid var(--color-rule);
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+	}
+
+	/* Paginação entre edições */
+	.article-pager {
+		margin-top: 36px;
+		padding-top: 20px;
+		border-top: 1px solid var(--color-ink);
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 20px;
+	}
+
+	.article-pager__slot a {
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+	}
+
+	.article-pager__slot--right {
+		text-align: right;
+	}
+
+	.article-pager__label {
+		font-family: var(--font-mono);
+		font-size: var(--text-xs);
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+		color: var(--color-muted);
+	}
+
+	.article-pager__title {
+		font-family: var(--font-display);
+		font-weight: 700;
+		font-size: 1.15rem;
+		line-height: 1.25;
+	}
+
+	.article-pager__slot a:hover .article-pager__title {
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+
+	@media (max-width: 720px) {
 		.book-header {
-			grid-template-columns: minmax(0, 1fr);
+			grid-template-columns: 1fr;
 		}
 
 		.book-header__cover {
-			max-width: 260px;
+			max-width: 220px;
+		}
+
+		.article-pager {
+			grid-template-columns: 1fr;
+		}
+
+		.article-pager__slot--right {
+			text-align: left;
 		}
 	}
 </style>

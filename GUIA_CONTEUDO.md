@@ -1,74 +1,76 @@
 # Guia de Conteúdo — Vinícius Hermes
 
-Este guia explica passo a passo como adicionar novas **postagens**, **livros/resenhas**, **projetos**, **fotografias da galeria** e como editar exatamente o que aparece na **página inicial (`/`)**.
+Este guia explica passo a passo como publicar novas **Edições (Jornal)**, atualizar e arquivar a página **`/now`**, adicionar **Livros/Resenhas**, configurar **Projetos do GitHub** e publicar fotos na **Galeria**.
 
-> **Modelos prontos no repositório**: a pasta [`modelos/`](./modelos) contém arquivos prontos para copiar e colar (`post.exemplo.md`, `projeto.exemplo.md`, `livro.exemplo.md` e `galeria.exemplo.json`).
+> **Modelos prontos no repositório**: a pasta [`modelos/`](./modelos) contém arquivos prontos para copiar e colar (`post.exemplo.md`, `now.exemplo.md`, `livro.exemplo.md`, `projeto.exemplo.md` e `galeria.exemplo.json`).
 >
-> **Nota sobre imagens**: fotos de postagens, projetos e galeria são exibidas exatamente como você as editar; capas de livros recebem automaticamente o filtro editorial preto e branco. Formatos suportados: `.jpg`, `.jpeg`, `.png`, `.webp`, `.avif` e `.svg`.
+> **Nota sobre imagens**: fotos de Edições e da Galeria preservam exatamente as cores que você editar; capas de livros recebem automaticamente o filtro editorial preto e branco.
 
 ---
 
-## 1. Como editar o que aparece na Capa (`/` e `/en`)
+## 1. Como publicar uma nova Edição (`/posts`)
 
-Abra o arquivo **`src/data/home.ts`**. Nele você monta a página inicial faixa por faixa:
-
-- `layout: 'horizontal-2'` → **2 blocos horizontais** lado a lado.
-- `layout: 'vertical-3'` → **3 blocos verticais** lado a lado.
-- `layout: 'hero'` → **1 bloco largo** de largura total.
-
-```ts
-export const homeSections: HomeSectionConfig[] = [
-  {
-    id: 'destaques',
-    layout: 'horizontal-2',
-    labelKey: 'featured',   // opcional: 'featured' | 'readings' | 'projects' | 'gallery' | 'notes'
-    moreSection: 'projects', // opcional: link "Ver tudo →"
-    items: [
-      { collection: 'projects', slug: 'compilador-minilang' },
-      { collection: 'posts', slug: 'arquitetura-e-silencio' },
-    ],
-  },
-  {
-    id: 'leituras',
-    layout: 'vertical-3',
-    labelKey: 'readings',
-    moreSection: 'books',
-    items: [
-      { collection: 'books', slug: 'o-estrangeiro' },
-      { collection: 'books', slug: 'sicp' },
-      { collection: 'books', slug: 'cidades-invisiveis' },
-    ],
-  },
-];
-```
-
-- O `slug` é o nome do arquivo `.md` **sem extensão** (ou o `id` no caso da galeria).
-- Para **reordenar** blocos ou faixas, basta mover as linhas em `homeSections`.
-- O mesmo `src/data/home.ts` controla `/` (PT-BR) e `/en` (Inglês) automaticamente.
-
----
-
-## 2. Como adicionar uma Postagem (`/posts`)
-
-1. Salve a imagem de capa editada em `src/assets/posts/` (ex.: `meu-post.jpg`).
-2. Crie um arquivo Markdown em `src/content/posts/pt-br/meu-post.md`:
+1. Crie um arquivo Markdown em `src/content/posts/pt-br/minha-edicao.md` (copiando `modelos/post.exemplo.md`):
 
 ```markdown
 ---
-title: "Título da Postagem"
-date: 2026-11-21
-category: "Ciência da Computação"
-excerpt: "Resumo curto exibido abaixo do bloco."
-cover: "../../../assets/posts/meu-post.jpg"
-coverAlt: "Descrição breve da imagem"
-orientation: "horizontal"
-tags: ["algoritmos", "notas"]
+title: "Manchete da Edição"
+subtitle: "Linha-fina opcional exibida abaixo da manchete."
+date: 2026-12-05
+category: "Ensaios"
+edition: "Ed. 02"
+excerpt: "Resumo curto exibido na Primeira Página."
+# cover: "../../../assets/posts/minha-foto.jpg"   # opcional!
+# coverAlt: "Descrição da imagem"                 # opcional!
+# coverCaption: "Legenda jornalística da foto."   # opcional!
+featured: false
+tags: ["notas"]
 ---
 
-Escreva o conteúdo da postagem aqui em Markdown.
+Escreva sua matéria aqui em Markdown. O primeiro parágrafo recebe capitular automática.
 ```
 
-3. *(Opcional — versão em Inglês)*: crie `src/content/posts/en/meu-post.md` com o **mesmo nome de arquivo** (`meu-post.md`) traduzido. Se você ainda não traduzir, o site faz *fallback* automático para a versão em PT-BR com um aviso discreto.
+2. A imagem de capa é **opcional**: se omitida, a matéria é composta como coluna puramente tipográfica.
+3. *(Opcional — versão em Inglês)*: crie `src/content/posts/en/minha-edicao.md` com o **mesmo nome de arquivo**. Sem tradução, o site usa automaticamente a versão em PT-BR com um aviso discreto.
+
+---
+
+## 2. Como atualizar o `/now` mantendo o histórico permanente
+
+Cada atualização do `/now` é um arquivo Markdown próprio em **`src/content/now/pt-br/`** — você **nunca sobrescreve** o arquivo anterior!
+
+1. Crie um novo arquivo datado, por exemplo `src/content/now/pt-br/2027-01.md` (copiando `modelos/now.exemplo.md`):
+
+```markdown
+---
+title: "Janeiro de 2027"
+date: 2027-01-05
+location: "Brasil"
+summary: "Resumo curto desta fase."
+currentBook: "o-estrangeiro"    # opcional: puxa capa P&B e link direto de src/content/books/
+currentBookNote: "Anotação curta sobre o livro."
+sections:
+  - kicker: "Construindo"
+    heading: "Fazendo"
+    items:
+      - title: "Algo em que estou trabalhando"
+        tag: "em andamento"
+        text: "Descrição breve."
+  - kicker: "Fora das telas"
+    heading: "Lendo & Ouvindo"
+    includeCurrentBook: true
+    items:
+      - kind: "Ouvindo"
+        title: "Nome do disco ou podcast"
+---
+
+Texto introdutório opcional em Markdown livre.
+```
+
+2. O que acontece automaticamente no build:
+   - **`/now`** passa a exibir o arquivo com a `date` mais recente.
+   - O arquivo antigo (ex.: `2026-12.md`) continua acessível permanentemente em **`/now/2026-12`** e aparece na seção **Edições anteriores do Now** no rodapé da página `/now`.
+   - A **Primeira Página (`/`)** atualiza sozinha o cartão de destaque do `/now`.
 
 ---
 
@@ -82,8 +84,12 @@ Escreva o conteúdo da postagem aqui em Markdown.
 title: "Dom Casmurro"
 author: "Machado de Assis"
 yearRead: 2026
+completedDate: 2026-12-05
 status: "lido"        # "lido" ou "lendo"
-rating: "5 / 5"       # opcional
+category: "Romance"
+pages: 256
+favorite: true
+rating: "★★★★★"
 excerpt: "Uma linha sobre o livro."
 cover: "../../../assets/books/dom-casmurro.jpg"
 coverAlt: "Capa de Dom Casmurro"
@@ -95,35 +101,22 @@ Sua resenha e anotações de leitura aqui...
 
 ---
 
-## 4. Como adicionar um Projeto de CC (`/projetos`)
+## 4. Como configurar Projetos puxados do GitHub (`/projetos`)
 
-1. Salve a imagem horizontal (`3:2`) em `src/assets/projects/` (ex.: `meu-projeto.png`).
-2. Crie `src/content/projects/pt-br/meu-projeto.md` (e opcionalmente `en/meu-projeto.md`):
+Os projetos são buscados automaticamente de **`github.com/vinihrms`** durante o build.
 
-```markdown
----
-title: "Nome do Projeto"
-date: 2026-11-21
-year: 2026
-category: "Sistemas"
-excerpt: "Descrição curta do problema que o projeto resolve."
-stack: ["Rust", "TypeScript", "SQLite"]
-repoUrl: "https://github.com/seu-usuario/seu-repo"
-demoUrl: "https://exemplo.com" # opcional
-cover: "../../../assets/projects/meu-projeto.png"
-coverAlt: "Preview do projeto"
-orientation: "horizontal"
----
-
-Contexto, arquitetura, decisões técnicas e resultados...
-```
+- Para **ocultar repositórios**, **destacar favoritos no topo** ou **personalizar descrições**, edite **`src/data/projects.ts`**:
+  - `excludeRepos`: lista de nomes de repositórios que não devem aparecer.
+  - `featuredRepos`: repositórios destacados em cards no topo de `/projetos` e priorizados na Primeira Página.
+  - `customDescriptions`: descrições em PT/EN para repositórios sem descrição no GitHub.
+- *(Opcional)* Se quiser escrever um estudo de caso completo sobre um projeto específico, você ainda pode criar um `.md` em `src/content/projects/pt-br/`.
 
 ---
 
 ## 5. Como adicionar Fotos na Galeria (`/galeria`)
 
-1. Coloque a foto já editada em `src/assets/gallery/` (ex.: `rua-04.jpg`).
-2. Adicione um objeto no array em **`src/content/gallery/items.json`**:
+1. Coloque a foto editada em `src/assets/gallery/` (ex.: `rua-04.jpg`).
+2. Adicione um item em **`src/content/gallery/items.json`**:
 
 ```json
 {
@@ -132,29 +125,25 @@ Contexto, arquitetura, decisões técnicas e resultados...
   "orientation": "vertical",
   "titlePt": "Título em Português",
   "titleEn": "Title in English",
-  "locationPt": "Porto Alegre",
-  "locationEn": "Porto Alegre",
+  "locationPt": "Cascavel",
+  "locationEn": "Cascavel",
   "date": "2026",
   "camera": "35mm"
 }
 ```
 
-- Fotos consecutivas com `"orientation": "horizontal"` formam automaticamente uma faixa de **2 colunas**.
-- Fotos consecutivas com `"orientation": "vertical"` formam automaticamente uma faixa de **3 colunas**.
-- Para destacar uma foto da galeria na Capa (`/`), use `{ collection: 'gallery', slug: 'rua-04' }` em `src/data/home.ts`.
-
 ---
 
-## 6. Como editar a página Sobre (`/sobre`) e Links de Contato
+## 6. Curadoria da Primeira Página (`/`), Sobre (`/sobre`) e Links
 
-- **Links (GitHub, LinkedIn, E-mail)**: edite `src/data/site.ts`.
-- **Textos da página Sobre (PT-BR e EN)**: edite a chave `about` dentro de `src/i18n/ui.ts`.
-- **Imagens da página Sobre**: substitua os arquivos em `src/assets/about/` (ou atualize os imports no topo de `src/components/AboutMaison.astro`).
+- **Limites ou manchete fixada na Primeira Página**: edite `src/data/home.ts`.
+- **Links de contato (GitHub, LinkedIn, E-mail)**: edite `src/data/site.ts`.
+- **Textos da página Sobre e da interface (PT-BR e EN)**: edite `src/i18n/ui.ts`.
 
 ---
 
 ## 7. Comandos úteis
 
-- Iniciar servidor local em background: `npx astro dev --background`
-- Checar status / logs / parar servidor: `npx astro dev status`, `npx astro dev logs`, `npx astro dev stop`
+- Servidor local em background: `npx astro dev --background`
+- Status / logs / parar servidor: `npx astro dev status`, `npx astro dev logs`, `npx astro dev stop`
 - Gerar build de produção: `npm run build`

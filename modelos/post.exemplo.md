@@ -1,34 +1,23 @@
 ---
-# MODELO DE POSTAGEM (Blog)
-# Copie este arquivo para:
-#   src/content/posts/pt-br/nome-do-post.md
-#   src/content/posts/en/nome-do-post.md (opcional, para versão em inglês)
-#
-# Salve a imagem de capa em: src/assets/posts/sua-imagem.jpg
-# (o caminho abaixo assume que o arquivo final estará em src/content/posts/pt-br/)
-
-title: "Título da Postagem"
-date: 2026-11-21
-category: "Ciência da Computação"
-excerpt: "Resumo curto de uma ou duas linhas exibido abaixo do bloco na listagem."
-cover: "../../../assets/posts/sua-imagem.jpg"
-coverAlt: "Descrição acessível da imagem de capa"
-orientation: "horizontal" # "horizontal" ou "vertical"
-tags: ["algoritmos", "sistemas", "notas"]
-draft: false # mude para true se quiser ocultar do site enquanto escreve
+title: "Manchete da Edição"
+subtitle: "Linha-fina opcional exibida em itálico logo abaixo da manchete."
+date: 2026-12-05
+category: "Ensaios"
+edition: "Ed. 02"                # opcional
+excerpt: "Resumo curto exibido na Primeira Página e no índice de Edições."
+# Imagem de capa é OPCIONAL — remova as 3 linhas abaixo para publicar uma coluna só de texto:
+# cover: "../../../assets/posts/minha-edicao.jpg"
+# coverAlt: "Descrição da fotografia"
+# coverCaption: "Legenda jornalística exibida abaixo da foto."
+featured: false                  # marque true para fixar como manchete principal
+tags: ["literatura", "notas"]
+draft: false
 ---
 
-Parágrafo de abertura da sua postagem. Você pode usar **negrito**, *itálico* e [links](https://exemplo.com).
+Primeiro parágrafo da matéria — recebe automaticamente a letra capitular estilo jornal.
 
 ## Subtítulo de seção
 
-Desenvolva o argumento ou anotação técnica aqui.
+Continue escrevendo normalmente em Markdown.
 
-```ts
-// Blocos de código são estilizados automaticamente em preto e branco
-function exemplo(n: number): number {
-	return n * 2;
-}
-```
-
-> Citações em destaque seguem a tipografia serifada editorial.
+> Citações ganham filete preto lateral e itálico editorial.

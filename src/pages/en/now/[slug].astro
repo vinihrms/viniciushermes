@@ -1,0 +1,17 @@
+---
+import NowView from '../../../components/NowView.astro';
+import { getLocalizedNows } from '../../../lib/content';
+
+export async function getStaticPaths() {
+	const allNows = await getLocalizedNows('en');
+	return allNows.map((item) => ({
+		params: { slug: item.slug },
+		props: { current: item, allNows },
+	}));
+}
+
+const { current, allNows } = Astro.props;
+const isLatest = allNows[0]?.slug === current.slug;
+---
+
+<NowView locale="en" current={current} allNows={allNows} isArchiveView={!isLatest} />

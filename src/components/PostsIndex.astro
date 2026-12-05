@@ -1,8 +1,15 @@
 ---
+import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import EditorialCard from './EditorialCard.astro';
+import { siteConfig } from '../data/site';
 import type { Locale } from '../i18n/ui';
-import { formatEditorialDate, getItemUrl, getTranslations } from '../i18n/utils';
+import {
+	estimateReadingTime,
+	formatEditorialDate,
+	formatLongDate,
+	getItemUrl,
+	getTranslations,
+} from '../i18n/utils';
 import { getLocalizedPosts } from '../lib/content';
 
 interface Props {
@@ -14,21 +21,33 @@ const t = getTranslations(locale);
 const posts = await getLocalizedPosts(locale);
 
 const categories = Array.from(new Set(posts.map((p) => p.entry.data.category)));
+const leadPost = posts.find((p) => p.entry.data.featured) ?? posts[0];
+const restPosts = posts.filter((p) => p.slug !== leadPost?.slug);
 ---
 
-<BaseLayout locale={locale} activeSection="posts" title={t.posts.title} description={t.posts.lead}>
-	<div class="editorial-container">
-		<header class="page-header">
-			<span class="page-header__eyebrow">{t.posts.eyebrow}</span>
-			<h1 class="page-header__title">{t.posts.title}</h1>
-			<p class="page-header__lead">{t.posts.lead}</p>
+<BaseLayout
+	locale={locale}
+	activeSection="posts"
+	title={t.posts.title}
+	description={t.posts.lead}
+>
+	<div class="wrap">
+		<header class="mast">
+			<p class="kicker">{t.posts.eyebrow}</p>
+			<h1 class="mast__title mast__title--section">{t.posts.title}</h1>
+			<p class="mast__aka">{t.posts.aka}</p>
 		</header>
 
 		{
 			categories.length > 1 && (
-				<div class="filter-bar" role="group" aria-label={t.posts.title} data-filter-group="posts">
+				<div
+					class="filter-bar"
+					role="group"
+					aria-label={t.posts.title}
+					data-filter-group="posts"
+				>
 					<button type="button" class="filter-btn" aria-pressed="true" data-filter="all">
-						{t.posts.allFilter}
+						{t.posts.allFilter} ({posts.length})
 					</button>
 					{categories.map((cat) => (
 						<button type="button" class="filter-btn" aria-pressed="false" data-filter={cat}>
@@ -39,34 +58,79 @@ const categories = Array.from(new Set(posts.map((p) => p.entry.data.category)));
 			)
 		}
 
-		<div class="editorial-stack">
-			{
-				posts.length === 0 ? (
-					<div class="empty-state">
-						<span class="empty-state__eyebrow">{t.posts.emptyEyebrow}</span>
-						<p class="empty-state__text">{t.posts.empty}</p>
-					</div>
-				) : (
-					<div class="editorial-grid editorial-grid--horizontal" data-filter-grid="posts">
-						{posts.map(({ entry, slug }) => (
-							<EditorialCard
-								filterValue={entry.data.category}
-								card={{
-									href: getItemUrl(locale, 'posts', slug),
-									image: entry.data.cover,
-									imageAlt: entry.data.coverAlt,
-									kicker: entry.data.category,
-									metaRight: formatEditorialDate(entry.data.date, locale),
-									title: entry.data.title,
-									subtitle: entry.data.excerpt,
-									mediaVariant: 'horizontal',
-								}}
-							/>
-						))}
-					</div>
-				)
-			}
-		</div>
+		{
+			posts.length === 0 ? (
+				<div class="empty-state">
+					<span class="kicker kicker--muted">{t.posts.emptyEyebrow}</span>
+					<p class="empty-state__text">{t.posts.empty}</p>
+				</div>
+			) : (
+				<div data-filter-grid="posts">
+					{leadPost && (
+						<article
+							class:list={[
+								'lead-story',
+								{ 'lead-story--with-photo': Boolean(leadPost.entry.data.cover) },
+							]}
+							data-filter-item={leadPost.entry.data.category}
+						>
+							<a class="lead-story__link" href={getItemUrl(locale, 'posts', leadPost.slug)}>
+								<div class="lead-story__copy">
+									<p class="kicker">
+										{t.posts.leadBadge} · {leadPost.entry.data.category}
+										{leadPost.entry.data.edition ? ` · ${leadPost.entry.data.edition}` : ''}
+									</p>
+									<h2 class="lead-story__title">{leadPost.entry.data.title}</h2>
+									<p class="lead-story__deck">
+										{leadPost.entry.data.subtitle ?? leadPost.entry.data.excerpt}
+									</p>
+									<p class="lead-story__meta">
+										{t.posts.bylinePrefix} {siteConfig.name} ·{' '}
+										{formatLongDate(leadPost.entry.data.date, locale)} ·{' '}
+										{estimateReadingTime(leadPost.entry.body)} {t.posts.readingTime}
+									</p>
+									<span class="feature__go">{t.home.leftCol.readMore}</span>
+								</div>
+
+								{leadPost.entry.data.cover && (
+									<div class="lead-story__media">
+										<Image
+											src={leadPost.entry.data.cover}
+											alt={leadPost.entry.data.coverAlt ?? leadPost.entry.data.title}
+											widths={[480, 760, 1080]}
+											sizes="(max-width: 760px) 100vw, 480px"
+										/>
+									</div>
+								)}
+							</a>
+						</article>
+					)}
+
+					{restPosts.length > 0 && (
+						<div class="paper-columns">
+							{restPosts.map(({ entry, slug }) => (
+								<article class="paper-item" data-filter-item={entry.data.category}>
+									<a class="paper-item__link" href={getItemUrl(locale, 'posts', slug)}>
+										<p class="kicker">
+											{entry.data.category}
+											{entry.data.edition ? ` · ${entry.data.edition}` : ''} ·{' '}
+											{formatEditorialDate(entry.data.date, locale)}
+										</p>
+										<h3 class="paper-item__title">{entry.data.title}</h3>
+										<p class="paper-item__excerpt">
+											{entry.data.subtitle ?? entry.data.excerpt}
+										</p>
+										<span class="paper-item__meta">
+											{estimateReadingTime(entry.body)} {t.posts.readingTime}
+										</span>
+									</a>
+								</article>
+							))}
+						</div>
+					)}
+				</div>
+			)
+		}
 	</div>
 </BaseLayout>
 
@@ -76,15 +140,169 @@ const categories = Array.from(new Set(posts.map((p) => p.entry.data.category)));
 	if (group && grid) {
 		const buttons = group.querySelectorAll<HTMLButtonElement>('[data-filter]');
 		const items = grid.querySelectorAll<HTMLElement>('[data-filter-item]');
+
+		const applyFilter = (selected: string) => {
+			buttons.forEach((b) =>
+				b.setAttribute('aria-pressed', String((b.dataset.filter ?? 'all') === selected))
+			);
+			items.forEach((item) => {
+				const val = item.dataset.filterItem ?? '';
+				item.hidden = selected !== 'all' && val !== selected;
+			});
+		};
+
 		buttons.forEach((btn) => {
 			btn.addEventListener('click', () => {
-				const selected = btn.dataset.filter ?? 'all';
-				buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-				items.forEach((item) => {
-					const val = item.dataset.filterItem ?? '';
-					item.hidden = selected !== 'all' && val !== selected;
-				});
+				applyFilter(btn.dataset.filter ?? 'all');
 			});
 		});
+
+		const params = new URLSearchParams(window.location.search);
+		const initialCaderno = params.get('caderno');
+		if (initialCaderno) {
+			const match = Array.from(buttons).find((b) => b.dataset.filter === initialCaderno);
+			if (match) applyFilter(initialCaderno);
+		}
 	}
 </script>
+
+<style>
+	.lead-story {
+		padding: 28px 0 30px;
+		border-bottom: 1px solid var(--color-ink);
+	}
+
+	.lead-story__link {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: 24px 32px;
+		align-items: center;
+	}
+
+	.lead-story--with-photo .lead-story__link {
+		grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+	}
+
+	.lead-story__title {
+		margin: 4px 0 12px;
+		font-family: var(--font-display);
+		font-weight: 800;
+		font-size: clamp(1.95rem, 4.2vw, 3rem);
+		line-height: 1.05;
+		letter-spacing: -0.02em;
+	}
+
+	.lead-story__link:hover .lead-story__title {
+		text-decoration: underline;
+		text-decoration-thickness: 2px;
+		text-underline-offset: 4px;
+	}
+
+	.lead-story__deck {
+		margin: 0 0 14px;
+		font-family: var(--font-serif);
+		font-style: italic;
+		font-size: 1.2rem;
+		line-height: 1.48;
+		color: var(--color-ink-secondary);
+	}
+
+	.lead-story__meta {
+		margin: 0;
+		font-family: var(--font-mono);
+		font-size: var(--text-xs);
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--color-muted);
+	}
+
+	.lead-story__media {
+		border: 1px solid var(--color-ink);
+		background: var(--color-surface);
+		overflow: hidden;
+		aspect-ratio: 4 / 3;
+		transition: transform var(--duration-fast) ease, box-shadow var(--duration-fast) ease;
+	}
+
+	.lead-story__link:hover .lead-story__media {
+		transform: translate(-2px, -2px);
+		box-shadow: 4px 4px 0 var(--color-ink);
+	}
+
+	.lead-story__media img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	.paper-columns {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		border-bottom: 1px solid var(--color-ink);
+	}
+
+	.paper-item {
+		padding: 22px 24px 20px 0;
+		border-top: 1px solid var(--color-rule);
+	}
+
+	.paper-item:nth-child(1),
+	.paper-item:nth-child(2) {
+		border-top: 0;
+	}
+
+	.paper-item:nth-child(2n) {
+		padding: 22px 0 20px 24px;
+		border-left: 1px solid var(--color-ink);
+	}
+
+	.paper-item__link {
+		display: block;
+	}
+
+	.paper-item__title {
+		margin: 4px 0 8px;
+		font-family: var(--font-display);
+		font-weight: 700;
+		font-size: 1.45rem;
+		line-height: 1.15;
+	}
+
+	.paper-item__link:hover .paper-item__title {
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+
+	.paper-item__excerpt {
+		margin: 0 0 10px;
+		color: var(--color-ink-secondary);
+		font-size: 1rem;
+		line-height: 1.5;
+	}
+
+	.paper-item__meta {
+		font-family: var(--font-mono);
+		font-size: var(--text-xs);
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--color-muted);
+	}
+
+	@media (max-width: 760px) {
+		.lead-story--with-photo .lead-story__link,
+		.paper-columns {
+			grid-template-columns: 1fr;
+		}
+
+		.paper-item,
+		.paper-item:nth-child(2n) {
+			padding: 20px 0;
+			border-left: 0;
+			border-top: 1px solid var(--color-rule);
+		}
+
+		.paper-item:first-child {
+			border-top: 0;
+		}
+	}
+</style>

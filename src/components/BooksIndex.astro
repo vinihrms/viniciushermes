@@ -1,6 +1,6 @@
 ---
+import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import EditorialCard from './EditorialCard.astro';
 import type { Locale } from '../i18n/ui';
 import { getItemUrl, getTranslations } from '../i18n/utils';
 import { getLocalizedBooks } from '../lib/content';
@@ -15,12 +15,17 @@ const books = await getLocalizedBooks(locale);
 const years = Array.from(new Set(books.map((b) => b.entry.data.yearRead))).sort((a, b) => b - a);
 ---
 
-<BaseLayout locale={locale} activeSection="books" title={t.books.title} description={t.books.lead}>
-	<div class="editorial-container">
-		<header class="page-header">
-			<span class="page-header__eyebrow">{t.books.eyebrow} · {books.length}</span>
-			<h1 class="page-header__title">{t.books.title}</h1>
-			<p class="page-header__lead">{t.books.lead}</p>
+<BaseLayout
+	locale={locale}
+	activeSection="books"
+	title={t.books.title}
+	description={t.books.lead}
+>
+	<div class="wrap">
+		<header class="mast">
+			<p class="kicker">{t.books.eyebrow} · {books.length}</p>
+			<h1 class="mast__title mast__title--section">{t.books.title}</h1>
+			<p class="mast__aka">{t.books.aka}</p>
 		</header>
 
 		<div class="filter-bar" role="group" aria-label={t.books.title} data-filter-group="books">
@@ -39,46 +44,53 @@ const years = Array.from(new Set(books.map((b) => b.entry.data.yearRead))).sort(
 			}
 		</div>
 
-		<div class="editorial-stack">
-			<div class="editorial-grid editorial-grid--vertical" data-filter-grid="books">
-				{
-					books.map(({ entry, slug }) => {
-						const filterTokens = [
-							`year-${entry.data.yearRead}`,
-							entry.data.favorite ? 'favorite' : '',
-						]
-							.filter(Boolean)
-							.join(' ');
+		<div class="books-grid" data-filter-grid="books">
+			{
+				books.map(({ entry, slug }) => {
+					const filterTokens = [
+						`year-${entry.data.yearRead}`,
+						entry.data.favorite ? 'favorite' : '',
+					]
+						.filter(Boolean)
+						.join(' ');
 
-						const kickerParts = [
-							entry.data.category ??
-								(entry.data.status === 'lendo'
-									? t.books.statusReading
-									: t.books.statusRead),
-							entry.data.favorite ? t.books.favoriteBadge : '',
-						].filter(Boolean);
+					const statusLabel =
+						entry.data.status === 'lendo' ? t.books.statusReading : t.books.statusRead;
 
-						return (
-							<EditorialCard
-								filterValue={filterTokens}
-								card={{
-									href: getItemUrl(locale, 'books', slug),
-									image: entry.data.cover,
-									imageAlt: entry.data.coverAlt,
-									kicker: kickerParts.join(' · '),
-									metaRight: entry.data.rating
-										? `${entry.data.rating} · ${entry.data.yearRead}`
-										: String(entry.data.yearRead),
-									title: entry.data.title,
-									subtitle: entry.data.author,
-									mediaVariant: 'book',
-									monochrome: true,
-								}}
-							/>
-						);
-					})
-				}
-			</div>
+					return (
+						<article class="book-card" data-filter-item={filterTokens}>
+							<a class="book-card__link" href={getItemUrl(locale, 'books', slug)}>
+								<div class="book-card__frame">
+									<div class="book-card__media">
+										<Image
+											src={entry.data.cover}
+											alt={entry.data.coverAlt}
+											widths={[280, 440]}
+											sizes="(max-width: 440px) 100vw, (max-width: 820px) 50vw, 310px"
+											loading="lazy"
+											decoding="async"
+										/>
+									</div>
+								</div>
+
+								<div class="book-card__body">
+									<div class="book-card__meta">
+										<span>
+											{entry.data.category ?? statusLabel}
+											{entry.data.favorite ? ` · ${t.books.favoriteBadge}` : ''}
+										</span>
+										<span>{entry.data.rating ?? entry.data.yearRead}</span>
+									</div>
+									<h2 class="book-card__title">{entry.data.title}</h2>
+									<p class="book-card__author">
+										{entry.data.author} · {entry.data.yearRead}
+									</p>
+								</div>
+							</a>
+						</article>
+					);
+				})
+			}
 		</div>
 	</div>
 </BaseLayout>
@@ -101,3 +113,90 @@ const years = Array.from(new Set(books.map((b) => b.entry.data.yearRead))).sort(
 		});
 	}
 </script>
+
+<style>
+	.book-card {
+		display: flex;
+		flex-direction: column;
+	}
+
+	.book-card__link {
+		display: flex;
+		flex-direction: column;
+		height: 100%;
+	}
+
+	.book-card__frame {
+		background: var(--color-surface);
+		border: 1px solid var(--color-ink);
+		padding: 12px;
+		transition: transform var(--duration-fast) ease, box-shadow var(--duration-fast) ease;
+	}
+
+	.book-card__link:hover .book-card__frame,
+	.book-card__link:focus-visible .book-card__frame {
+		transform: translate(-2px, -2px);
+		box-shadow: 4px 4px 0 var(--color-ink);
+	}
+
+	.book-card__media {
+		aspect-ratio: 2 / 3;
+		overflow: hidden;
+		border: 1px solid var(--color-rule);
+		background: var(--color-bg);
+	}
+
+	.book-card__media img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		filter: grayscale(100%) contrast(1.06);
+	}
+
+	.book-card__body {
+		padding-top: 12px;
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+	}
+
+	.book-card__meta {
+		display: flex;
+		justify-content: space-between;
+		align-items: baseline;
+		gap: 8px;
+		font-family: var(--font-mono);
+		font-size: 0.69rem;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--color-muted);
+	}
+
+	.book-card__title {
+		margin: 2px 0 0;
+		font-family: var(--font-display);
+		font-weight: 700;
+		font-size: 1.24rem;
+		line-height: 1.18;
+		color: var(--color-ink);
+	}
+
+	.book-card__link:hover .book-card__title {
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+
+	.book-card__author {
+		margin: 0;
+		font-family: var(--font-serif);
+		font-style: italic;
+		font-size: 0.95rem;
+		color: var(--color-ink-secondary);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.book-card__frame {
+			transition: none;
+		}
+	}
+</style>

@@ -1,0 +1,316 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {
+	formatEditorialDate,
+	getItemUrl,
+	getSectionUrl,
+} from '../i18n/utils';
+import { getLatestNow, getLocalizedBooks, getLocalizedPosts } from '../lib/content';
+
+const [posts, books, latestNow] = await Promise.all([
+	getLocalizedPosts('pt-br'),
+	getLocalizedBooks('pt-br'),
+	getLatestNow('pt-br'),
+]);
+
+const leadPost = posts.find((p) => p.entry.data.featured) ?? posts[0];
+const bookCount = books.length;
+---
+
+<BaseLayout
+	locale="pt-br"
+	title="404 — Edição não encontrada"
+	description="Esta página não consta nos arquivos desta edição."
+	narrowFooter={false}
+>
+	<div class="wrap">
+		<header class="mast errata-mast">
+			<p class="mast__meta" data-i18n-kicker>
+				ERRATA DE IMPRENSA · EDIÇÃO EXTRAVIADA · CÓDIGO 404
+			</p>
+
+			<div class="errata-number" aria-hidden="true">
+				<span class="errata-number__rule"></span>
+				<span class="errata-number__code">404</span>
+				<span class="errata-number__rule"></span>
+			</div>
+
+			<h1 class="mast__title mast__title--section errata-title" data-i18n-title>
+				Esta edição nunca chegou às bancas.
+			</h1>
+			<p class="mast__aka" data-i18n-aka>
+				Nota da Redação — endereço não localizado nos arquivos do jornal.
+			</p>
+		</header>
+
+		<div class="cols errata-cols">
+			<!-- Coluna Esquerda: Nota da redação + carimbo do endereço -->
+			<section class="col" aria-labelledby="errata-note-heading">
+				<p class="kicker" data-i18n-col1-kicker>Nota da Redação</p>
+				<h2 class="col__title errata-heading" id="errata-note-heading" data-i18n-col1-title>
+					Recorte fora de circulação
+				</h2>
+
+				<div class="prose prose--dropcap errata-copy">
+					<p data-i18n-p1>
+						Os tipógrafos procuraram nas estantes, nos cadernos antigos e nas provas de
+						impressão, mas a página solicitada parece ter sido cortada antes da tiragem
+						final — ou talvez jamais tenha sido escrita.
+					</p>
+					<p data-i18n-p2>
+						Se você chegou aqui por um link antigo, vale conferir a Primeira Página ou
+						explorar o índice de cadernos ao lado.
+					</p>
+				</div>
+
+				<div class="errata-stamp" role="status">
+					<div class="errata-stamp__row">
+						<span class="errata-stamp__label" data-i18n-stamp-path>Endereço solicitado</span>
+						<code class="errata-stamp__value" id="missing-path">/404</code>
+					</div>
+					<div class="errata-stamp__row">
+						<span class="errata-stamp__label" data-i18n-stamp-status>Situação</span>
+						<span class="errata-stamp__value" data-i18n-stamp-status-val>
+							TIRAGEM 0 / FORA DE CATALOGAÇÃO
+						</span>
+					</div>
+				</div>
+
+				<div class="errata-actions">
+					<a class="btn btn--primary" href={getSectionUrl('pt-br', 'home')} data-i18n-home-btn>
+						← Voltar à Primeira Página
+					</a>
+					<a class="btn" href={getSectionUrl('pt-br', 'now')} data-i18n-now-btn>
+						Ler o /now atual
+					</a>
+				</div>
+			</section>
+
+			<!-- Coluna Direita: Enquanto isso, leia também -->
+			<section class="col" aria-labelledby="errata-guide-heading">
+				<p class="kicker" data-i18n-col2-kicker>Índice de emergência</p>
+				<h2 class="col__title errata-heading" id="errata-guide-heading" data-i18n-col2-title>
+					Enquanto a redação investiga
+				</h2>
+
+				{
+					leadPost && (
+						<a class="feature" href={getItemUrl('pt-br', 'posts', leadPost.slug)}>
+							<p class="kicker">
+								{leadPost.entry.data.category} ·{' '}
+								{formatEditorialDate(leadPost.entry.data.date, 'pt-br')}
+							</p>
+							<h3 class="feature__title">{leadPost.entry.data.title}</h3>
+							<p class="feature__text">
+								{leadPost.entry.data.subtitle ?? leadPost.entry.data.excerpt}
+							</p>
+							<span class="feature__go" data-i18n-read-edition>
+								Ler edição →
+							</span>
+						</a>
+					)
+				}
+
+				<p class="label">
+					<span data-i18n-sections-label>Cadernos disponíveis</span>
+				</p>
+				<ul class="editorial-list">
+					<li>
+						<a href={getSectionUrl('pt-br', 'posts')} data-link-pt="/posts" data-link-en="/en/posts">
+							<span class="t" data-i18n-nav-posts>Edições</span>
+							<span class="d" data-i18n-desc-posts>Publicações em formato de jornal</span>
+						</a>
+					</li>
+					<li>
+						<a href={getSectionUrl('pt-br', 'books')} data-link-pt="/livros" data-link-en="/en/books">
+							<span class="t" data-i18n-nav-books>Livros</span>
+							<span class="d" data-i18n-desc-books>
+								{bookCount} obras lidas e resenhas
+							</span>
+						</a>
+					</li>
+					<li>
+						<a href={getSectionUrl('pt-br', 'now')} data-link-pt="/now" data-link-en="/en/now">
+							<span class="t">Now</span>
+							<span class="d" data-i18n-desc-now>
+								{latestNow ? latestNow.entry.data.title : 'O que estou fazendo agora'}
+							</span>
+						</a>
+					</li>
+					<li>
+						<a href={getSectionUrl('pt-br', 'projects')} data-link-pt="/projetos" data-link-en="/en/projects">
+							<span class="t" data-i18n-nav-projects>Projetos</span>
+							<span class="d" data-i18n-desc-projects>Repositórios selecionados do GitHub</span>
+						</a>
+					</li>
+					<li>
+						<a href={getSectionUrl('pt-br', 'gallery')} data-link-pt="/galeria" data-link-en="/en/gallery">
+							<span class="t" data-i18n-nav-gallery>Galeria</span>
+							<span class="d" data-i18n-desc-gallery>Caderno visual de fotografias</span>
+						</a>
+					</li>
+					<li>
+						<a href={getSectionUrl('pt-br', 'about')} data-link-pt="/sobre" data-link-en="/en/about">
+							<span class="t" data-i18n-nav-about>Sobre</span>
+							<span class="d" data-i18n-desc-about>Colofon, contato e história do arquivo</span>
+						</a>
+					</li>
+				</ul>
+			</section>
+		</div>
+	</div>
+</BaseLayout>
+
+<script>
+	const pathEl = document.getElementById('missing-path');
+	const pathname = window.location.pathname || '/404';
+	if (pathEl) {
+		pathEl.textContent = pathname;
+	}
+
+	// Adapta a 404 automaticamente para inglês se a URL começar com /en
+	if (pathname === '/en' || pathname.startsWith('/en/')) {
+		document.documentElement.lang = 'en';
+		document.title = '404 — Edition not found · Vinícius Hermes';
+
+		const map: Record<string, string> = {
+			'[data-i18n-kicker]': 'PRESS ERRATA · MISSING EDITION · CODE 404',
+			'[data-i18n-title]': 'This page never went to press.',
+			'[data-i18n-aka]': "Editor's note — requested address not found in the archive.",
+			'[data-i18n-col1-kicker]': "Editor's Note",
+			'[data-i18n-col1-title]': 'Clipping out of circulation',
+			'[data-i18n-p1]':
+				'The typesetters searched the shelves, back issues, and proof sheets, but the requested page seems to have been cut before the final print run — or perhaps it was never written.',
+			'[data-i18n-p2]':
+				'If you followed an old link, try heading back to the Front Page or browsing the available sections on the right.',
+			'[data-i18n-stamp-path]': 'Requested address',
+			'[data-i18n-stamp-status]': 'Status',
+			'[data-i18n-stamp-status-val]': 'PRINT RUN 0 / UNCATALOGUED',
+			'[data-i18n-home-btn]': '← Return to Front Page',
+			'[data-i18n-now-btn]': 'Read current /now',
+			'[data-i18n-col2-kicker]': 'Emergency index',
+			'[data-i18n-col2-title]': 'While the newsroom investigates',
+			'[data-i18n-read-edition]': 'Read edition →',
+			'[data-i18n-sections-label]': 'Available sections',
+			'[data-i18n-nav-posts]': 'Editions',
+			'[data-i18n-desc-posts]': 'Newspaper-style essays and notes',
+			'[data-i18n-nav-books]': 'Books',
+			'[data-i18n-desc-books]': 'Books read and reading notes',
+			'[data-i18n-nav-projects]': 'Projects',
+			'[data-i18n-desc-projects]': 'Curated GitHub repositories',
+			'[data-i18n-nav-gallery]': 'Gallery',
+			'[data-i18n-desc-gallery]': 'Photographic visual notebook',
+			'[data-i18n-nav-about]': 'About',
+			'[data-i18n-desc-about]': 'Colophon, contact, and archive story',
+		};
+
+		for (const [selector, text] of Object.entries(map)) {
+			const el = document.querySelector(selector);
+			if (el) el.textContent = text;
+		}
+
+		const homeBtn = document.querySelector<HTMLAnchorElement>('[data-i18n-home-btn]');
+		if (homeBtn) homeBtn.href = '/en';
+		const nowBtn = document.querySelector<HTMLAnchorElement>('[data-i18n-now-btn]');
+		if (nowBtn) nowBtn.href = '/en/now';
+
+		document.querySelectorAll<HTMLAnchorElement>('[data-link-en]').forEach((a) => {
+			if (a.dataset.linkEn) a.href = a.dataset.linkEn;
+		});
+	}
+</script>
+
+<style>
+	.errata-mast {
+		padding: 28px 0 24px;
+	}
+
+	.errata-number {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 18px;
+		margin: 6px auto 10px;
+		max-width: 440px;
+	}
+
+	.errata-number__rule {
+		flex: 1 1 auto;
+		height: 3px;
+		border-top: 1px solid var(--color-ink);
+		border-bottom: 1px solid var(--color-ink);
+	}
+
+	.errata-number__code {
+		font-family: var(--font-display);
+		font-weight: 800;
+		font-style: italic;
+		font-size: clamp(3.6rem, 11vw, 6.4rem);
+		line-height: 0.88;
+		letter-spacing: -0.04em;
+		color: var(--color-ink);
+	}
+
+	.errata-title {
+		font-size: clamp(1.9rem, 4.4vw, 3.1rem);
+		max-width: 22ch;
+		margin-inline: auto;
+	}
+
+	.errata-heading {
+		font-size: clamp(1.45rem, 2.5vw, 1.8rem);
+		margin-bottom: 14px;
+	}
+
+	.errata-copy {
+		margin-bottom: 22px;
+	}
+
+	.errata-stamp {
+		border: 1px solid var(--color-ink);
+		background: var(--color-surface);
+		padding: 14px 16px;
+		margin-bottom: 22px;
+		box-shadow: 4px 4px 0 var(--color-rule);
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+	}
+
+	.errata-stamp__row {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		align-items: baseline;
+		gap: 4px 14px;
+		padding-bottom: 8px;
+		border-bottom: 1px solid var(--color-rule);
+	}
+
+	.errata-stamp__row:last-child {
+		padding-bottom: 0;
+		border-bottom: 0;
+	}
+
+	.errata-stamp__label {
+		font-family: var(--font-mono);
+		font-size: 0.69rem;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+		color: var(--color-muted);
+	}
+
+	.errata-stamp__value {
+		font-family: var(--font-mono);
+		font-size: 0.78rem;
+		font-weight: 500;
+		color: var(--color-ink);
+		word-break: break-all;
+	}
+
+	.errata-actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 10px;
+	}
+</style>

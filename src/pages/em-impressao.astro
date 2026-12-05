@@ -1,0 +1,1023 @@
+---
+import '@fontsource/playfair-display/400.css';
+import '@fontsource/playfair-display/400-italic.css';
+import '@fontsource/playfair-display/600.css';
+import '@fontsource/playfair-display/700.css';
+import '@fontsource/playfair-display/700-italic.css';
+import '@fontsource/playfair-display/800.css';
+import '@fontsource/newsreader/400.css';
+import '@fontsource/newsreader/400-italic.css';
+import '@fontsource/newsreader/600.css';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/500.css';
+
+import '../styles/tokens.css';
+import '../styles/global.css';
+
+import { siteConfig } from '../data/site';
+
+const initialDatePt = new Intl.DateTimeFormat('pt-BR', {
+	weekday: 'long',
+	day: 'numeric',
+	month: 'long',
+	year: 'numeric',
+}).format(new Date());
+
+const year = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang="pt-BR">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<title>Nas Rotativas · Vinícius Hermes</title>
+		<meta
+			name="description"
+			content="Nova edição em impressão. O jornal pessoal de Vinícius Hermes volta às bancas em breve."
+		/>
+	</head>
+	<body class="press-body">
+		<!-- Textura sutil de papel jornal -->
+		<div class="paper-grain" aria-hidden="true"></div>
+
+		<!-- Dateline superior -->
+		<header class="dateline-bar">
+			<div class="dateline">
+				<span class="press-live">
+					<span class="press-dot" aria-hidden="true"></span>
+					<span data-i18n="liveStatus">ROTATIVAS EM OPERAÇÃO</span>
+				</span>
+				<span class="press-date" id="press-date">{initialDatePt}</span>
+				<div class="lang-toggle" role="group" aria-label="Idioma / Language">
+					<button type="button" class="lang-btn is-active" data-set-lang="pt">PT</button>
+					<span aria-hidden="true">/</span>
+					<button type="button" class="lang-btn" data-set-lang="en">EN</button>
+				</div>
+			</div>
+		</header>
+
+		<!-- Faixa rolante (Ticker de gráfica) -->
+		<div class="ticker" aria-hidden="true">
+			<div class="ticker__track">
+				<span data-i18n="ticker">
+					EDIÇÃO EM IMPRESSÃO · TINTA FRESCA · AJUSTANDO FILETES · COMPONDO MANCHETES · REVISANDO PROVAS · SECANDO O PAPEL · VOLTAMOS EM BREVE ·
+				</span>
+				<span data-i18n="ticker">
+					EDIÇÃO EM IMPRESSÃO · TINTA FRESCA · AJUSTANDO FILETES · COMPONDO MANCHETES · REVISANDO PROVAS · SECANDO O PAPEL · VOLTAMOS EM BREVE ·
+				</span>
+			</div>
+		</div>
+
+		<main class="wrap press-wrap">
+			<!-- Masthead -->
+			<header class="mast press-mast">
+				<p class="mast__meta" data-i18n="mastMeta">
+					EDIÇÃO ESPECIAL · OFICINA TIPOGRÁFICA · PRETO &amp; BRANCO
+				</p>
+				<h1 class="mast__title">{siteConfig.name}</h1>
+				<p class="mast__aka press-headline" data-i18n="headline">
+					O jornal está sendo impresso.
+				</p>
+			</header>
+
+			<!-- Palco principal: Rotativa animada + Painel da gráfica -->
+			<section class="press-stage" aria-label="Estado da impressão">
+				<!-- Coluna esquerda: Ilustração animada da rotativa + nota -->
+				<div class="press-col press-col--visual">
+					<figure class="rotary-box">
+						<div class="rotary-box__header">
+							<span class="kicker" data-i18n="pressLabel">PRENSA ROTATIVA Nº 01</span>
+							<span class="rotary-rpm" id="press-rpm">60 RPM</span>
+						</div>
+
+						<!-- SVG editorial P&B animado de uma prensa de jornal -->
+						<svg
+							class="rotary-svg"
+							viewBox="0 0 420 230"
+							fill="none"
+							xmlns="http://www.w3.org/2000/svg"
+							role="img"
+							aria-label="Ilustração animada de uma prensa imprimindo folhas de jornal"
+						>
+							<!-- Base da prensa -->
+							<line x1="20" y1="208" x2="400" y2="208" stroke="#0A0A0A" stroke-width="2" />
+							<rect x="44" y="42" width="332" height="166" stroke="#0A0A0A" stroke-width="1.5" fill="#FFFFFF" />
+							<line x1="44" y1="62" x2="376" y2="62" stroke="#0A0A0A" stroke-width="1" />
+
+							<!-- Marcas de registro (crop marks de gráfica) -->
+							<path d="M26 42 H36 M31 37 V47" stroke="#0A0A0A" stroke-width="1" />
+							<path d="M384 42 H394 M389 37 V47" stroke="#0A0A0A" stroke-width="1" />
+							<path d="M26 208 H36 M31 203 V213" stroke="#0A0A0A" stroke-width="1" />
+							<path d="M384 208 H394 M389 203 V213" stroke="#0A0A0A" stroke-width="1" />
+
+							<!-- Folha de jornal correndo continuamente sob o cilindro -->
+							<clipPath id="sheet-window">
+								<rect x="132" y="64" width="156" height="142" />
+							</clipPath>
+							<g clip-path="url(#sheet-window)">
+								<g class="paper-feed">
+									<!-- Página 1 -->
+									<rect x="142" y="0" width="136" height="128" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.2" />
+									<line x1="152" y1="16" x2="268" y2="16" stroke="#0A0A0A" stroke-width="2.5" />
+									<line x1="152" y1="24" x2="268" y2="24" stroke="#0A0A0A" stroke-width="1" />
+									<rect x="152" y="34" width="116" height="12" fill="#0A0A0A" />
+									<line x1="152" y1="56" x2="204" y2="56" stroke="#0A0A0A" stroke-width="1.4" />
+									<line x1="152" y1="64" x2="204" y2="64" stroke="#666666" stroke-width="1" />
+									<line x1="152" y1="71" x2="196" y2="71" stroke="#666666" stroke-width="1" />
+									<line x1="152" y1="78" x2="204" y2="78" stroke="#666666" stroke-width="1" />
+									<line x1="152" y1="85" x2="190" y2="85" stroke="#666666" stroke-width="1" />
+									<line x1="210" y1="54" x2="210" y2="112" stroke="#0A0A0A" stroke-width="1" />
+									<rect x="218" y="55" width="50" height="32" fill="#F5F5F5" stroke="#0A0A0A" stroke-width="1" />
+									<line x1="218" y1="96" x2="268" y2="96" stroke="#666666" stroke-width="1" />
+									<line x1="218" y1="103" x2="258" y2="103" stroke="#666666" stroke-width="1" />
+									<line x1="152" y1="96" x2="204" y2="96" stroke="#666666" stroke-width="1" />
+									<line x1="152" y1="103" x2="204" y2="103" stroke="#666666" stroke-width="1" />
+									<line x1="152" y1="110" x2="188" y2="110" stroke="#666666" stroke-width="1" />
+
+									<!-- Página 2 (duplicada para loop infinito perfeito) -->
+									<rect x="142" y="138" width="136" height="128" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.2" />
+									<line x1="152" y1="154" x2="268" y2="154" stroke="#0A0A0A" stroke-width="2.5" />
+									<line x1="152" y1="162" x2="268" y2="162" stroke="#0A0A0A" stroke-width="1" />
+									<rect x="152" y="172" width="116" height="12" fill="#0A0A0A" />
+									<line x1="152" y1="194" x2="204" y2="194" stroke="#0A0A0A" stroke-width="1.4" />
+									<line x1="152" y1="202" x2="204" y2="202" stroke="#666666" stroke-width="1" />
+									<line x1="152" y1="209" x2="196" y2="209" stroke="#666666" stroke-width="1" />
+									<line x1="152" y1="216" x2="204" y2="216" stroke="#666666" stroke-width="1" />
+									<line x1="152" y1="223" x2="190" y2="223" stroke="#666666" stroke-width="1" />
+									<line x1="210" y1="192" x2="210" y2="250" stroke="#0A0A0A" stroke-width="1" />
+									<rect x="218" y="193" width="50" height="32" fill="#F5F5F5" stroke="#0A0A0A" stroke-width="1" />
+									<line x1="218" y1="234" x2="268" y2="234" stroke="#666666" stroke-width="1" />
+									<line x1="218" y1="241" x2="258" y2="241" stroke="#666666" stroke-width="1" />
+									<line x1="152" y1="234" x2="204" y2="234" stroke="#666666" stroke-width="1" />
+									<line x1="152" y1="241" x2="204" y2="241" stroke="#666666" stroke-width="1" />
+									<line x1="152" y1="248" x2="188" y2="248" stroke="#666666" stroke-width="1" />
+								</g>
+							</g>
+
+							<!-- Barra horizontal do rolo compressor -->
+							<g class="press-bar">
+								<rect x="122" y="120" width="176" height="14" fill="#0A0A0A" />
+								<line x1="128" y1="127" x2="292" y2="127" stroke="#FFFFFF" stroke-width="1" stroke-dasharray="6 4" />
+							</g>
+
+							<!-- Rolo / Engrenagem Esquerda -->
+							<g class="roller roller--left" transform-origin="88 135">
+								<circle cx="88" cy="135" r="32" fill="#F5F5F5" stroke="#0A0A0A" stroke-width="1.6" />
+								<circle cx="88" cy="135" r="22" stroke="#0A0A0A" stroke-width="1" stroke-dasharray="4 4" />
+								<circle cx="88" cy="135" r="6" fill="#0A0A0A" />
+								<line x1="88" y1="103" x2="88" y2="167" stroke="#0A0A0A" stroke-width="1.2" />
+								<line x1="56" y1="135" x2="120" y2="135" stroke="#0A0A0A" stroke-width="1.2" />
+							</g>
+
+							<!-- Rolo / Engrenagem Direita -->
+							<g class="roller roller--right" transform-origin="332 135">
+								<circle cx="332" cy="135" r="32" fill="#F5F5F5" stroke="#0A0A0A" stroke-width="1.6" />
+								<circle cx="332" cy="135" r="22" stroke="#0A0A0A" stroke-width="1" stroke-dasharray="4 4" />
+								<circle cx="332" cy="135" r="6" fill="#0A0A0A" />
+								<line x1="332" y1="103" x2="332" y2="167" stroke="#0A0A0A" stroke-width="1.2" />
+								<line x1="300" y1="135" x2="364" y2="135" stroke="#0A0A0A" stroke-width="1.2" />
+							</g>
+
+							<!-- Rótulos técnicos da prensa -->
+							<text x="54" y="55" font-family="IBM Plex Mono, monospace" font-size="9" fill="#0A0A0A" letter-spacing="1.4">
+								LINOTYPE · PRETO PURO 100%
+							</text>
+							<text x="366" y="55" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="9" fill="#666666" letter-spacing="1.2">
+								ED. NOVA
+							</text>
+						</svg>
+
+						<figcaption class="rotary-box__caption">
+							<span class="typewriter-line" id="press-log" aria-live="polite">
+								Compondo manchetes em Playfair Display...
+							</span>
+							<span class="cursor" aria-hidden="true">█</span>
+						</figcaption>
+					</figure>
+
+					<div class="prose prose--dropcap press-letter">
+						<p data-i18n="letterP1">
+							Estamos finalizando os últimos ajustes na gráfica: compondo as novas
+							Edições, organizando a biblioteca de livros, revisando o arquivo histórico
+							do /now e secando a tinta antes de colocar a nova edição nas bancas.
+						</p>
+						<p data-i18n="letterP2">
+							Assim que as rotativas pararem, todo o arquivo voltará ao ar no mesmo
+							endereço.
+						</p>
+					</div>
+				</div>
+
+				<!-- Coluna direita: Telemetria da impressão + Prova de tipografia interativa -->
+				<div class="press-col press-col--desk">
+					<div class="telemetry-card">
+						<p class="kicker" data-i18n="telemetryKicker">Boletim da Oficina</p>
+						<h2 class="telemetry-card__title" data-i18n="telemetryTitle">
+							Tiragem em andamento
+						</h2>
+
+						<div class="press-progress" aria-hidden="true">
+							<div class="press-progress__bar"></div>
+						</div>
+
+						<dl class="telemetry-grid">
+							<div>
+								<dt data-i18n="copiesLabel">Exemplares impressos</dt>
+								<dd class="odometer" id="press-copies">00142</dd>
+							</div>
+							<div>
+								<dt data-i18n="inkLabel">Tinta</dt>
+								<dd data-i18n="inkValue">Preto 100%</dd>
+							</div>
+							<div>
+								<dt data-i18n="typefaceLabel">Tipografia</dt>
+								<dd>Playfair &amp; Newsreader</dd>
+							</div>
+							<div>
+								<dt data-i18n="statusLabel">Previsão</dt>
+								<dd data-i18n="statusValue">Em breve nas bancas</dd>
+							</div>
+						</dl>
+					</div>
+
+					<!-- Cartão interativo: Puxar uma prova de impressão -->
+					<div class="proof-card" id="proof-card">
+						<div class="proof-card__top">
+							<span class="kicker" data-i18n="proofKicker">PROVA DE TIPOGRAFIA</span>
+							<span class="proof-stamp" id="proof-stamp" data-i18n="proofStamp">
+								TINTA FRESCA
+							</span>
+						</div>
+						<blockquote class="proof-card__quote" id="proof-quote">
+							“Na planície avermelhada os juazeiros alargavam duas manchas verdes. Os infelizes tinham caminhado o dia inteiro, estavam cansados e famintos.”
+						</blockquote>
+						<p class="proof-card__meta" id="proof-meta">
+							Prova nº 01 · Graciliano Ramos, Vidas Secas
+						</p>
+						<button type="button" class="btn btn--primary proof-btn" id="pull-proof-btn" data-i18n="proofBtn">
+							Puxar outra prova da prensa →
+						</button>
+					</div>
+
+					<p class="label">
+						<span data-i18n="contactLabel">Enquanto o jornal imprime</span>
+					</p>
+					<div class="press-links">
+						<a class="btn" href={siteConfig.links.github} target="_blank" rel="noreferrer">
+							GitHub ↗
+						</a>
+						<a class="btn" href={siteConfig.links.linkedin} target="_blank" rel="noreferrer">
+							LinkedIn ↗
+						</a>
+						<a class="btn" href={siteConfig.links.email}>
+							Email ↗
+						</a>
+					</div>
+				</div>
+			</section>
+
+			<footer class="press-footer">
+				<span>© {year} {siteConfig.name}</span>
+				<span data-i18n="footerNote">Oficina Editorial · Preto &amp; Branco</span>
+			</footer>
+		</main>
+
+		<script>
+			const copy = {
+				pt: {
+					htmlLang: 'pt-BR',
+					docTitle: 'Nas Rotativas · Vinícius Hermes',
+					dateLocale: 'pt-BR',
+					liveStatus: 'ROTATIVAS EM OPERAÇÃO',
+					ticker:
+						'EDIÇÃO EM IMPRESSÃO · TINTA FRESCA · AJUSTANDO FILETES · COMPONDO MANCHETES · REVISANDO PROVAS · SECANDO O PAPEL · VOLTAMOS EM BREVE · ',
+					mastMeta: 'EDIÇÃO ESPECIAL · OFICINA TIPOGRÁFICA · PRETO & BRANCO',
+					headline: 'O jornal está sendo impresso.',
+					pressLabel: 'PRENSA ROTATIVA Nº 01',
+					letterP1:
+						'Estamos finalizando os últimos ajustes na gráfica: compondo as novas Edições, organizando a biblioteca de livros, revisando o arquivo histórico do /now e secando a tinta antes de colocar a nova edição nas bancas.',
+					letterP2:
+						'Assim que as rotativas pararem, todo o arquivo voltará ao ar no mesmo endereço.',
+					telemetryKicker: 'Boletim da Oficina',
+					telemetryTitle: 'Tiragem em andamento',
+					copiesLabel: 'Exemplares impressos',
+					inkLabel: 'Tinta',
+					inkValue: 'Preto 100%',
+					typefaceLabel: 'Tipografia',
+					statusLabel: 'Previsão',
+					statusValue: 'Em breve nas bancas',
+					proofKicker: 'PROVA DE TIPOGRAFIA',
+					proofStamp: 'TINTA FRESCA',
+					proofHint: 'Caderno de provas · clique abaixo para puxar outra folha da prensa',
+					proofBtn: 'Puxar outra prova da prensa →',
+					contactLabel: 'Enquanto o jornal imprime',
+					footerNote: 'Oficina Editorial · Preto & Branco',
+					logs: [
+						'Compondo manchetes em Playfair Display...',
+						'Alinhando filetes duplos na Primeira Página...',
+						'Catalogando 19 livros na biblioteca P&B...',
+						'Arquivando edições permanentes do /now...',
+						'Sincronizando repositórios selecionados do GitHub...',
+						'Secando a tinta antes de ir às bancas...',
+					],
+					proofs: [
+						{
+							quote: '“Na planície avermelhada os juazeiros alargavam duas manchas verdes. Os infelizes tinham caminhado o dia inteiro, estavam cansados e famintos.”',
+							meta: 'Prova nº 01 · Graciliano Ramos, Vidas Secas',
+						},
+						{
+							quote: '“Para que tudo seja consumado, para que eu me sinta menos só, falta-me apenas desejar que haja muitos espectadores no dia da minha execução e que me recebam com gritos de ódio.”',
+							meta: 'Prova nº 02 · Albert Camus, O Estrangeiro',
+						},
+						{
+							quote: '“Porque ninguém me prende mais. Continuo com capacidade de raciocínio — já estudei matemática que é a loucura do raciocínio — mas agora quero o plasma — quero me alimentar diretamente da placenta.”',
+							meta: 'Prova nº 03 · Clarice Lispector, Água Viva',
+						},
+						{
+							quote: '“Dá-me o meu Romeu; e, quando ele morrer, toma-o e recorta-o em pequenas estrelas, e ele tornará a face do céu tão bela que o mundo inteiro se apaixonará pela noite e não mais prestará culto ao sol espalhafatoso.”',
+							meta: 'Prova nº 04 · William Shakespeare, Romeu e Julieta',
+						},
+						{
+							quote: '“Juro-lhes, senhores, que ter consciência em demasia é uma doença — uma doença verdadeira, completa.”',
+							meta: 'Prova nº 05 · Fiódor Dostoiévski, Memórias do Subsolo',
+						},
+					],
+				},
+				en: {
+					htmlLang: 'en',
+					docTitle: 'On the Press · Vinícius Hermes',
+					dateLocale: 'en-US',
+					liveStatus: 'PRESSES RUNNING LIVE',
+					ticker:
+						'EDITION PRINTING · FRESH INK · ALIGNING RULES · SETTING HEADLINES · CHECKING PROOFS · DRYING NEWSPRINT · BACK SHORTLY · ',
+					mastMeta: 'SPECIAL EDITION · PRINT SHOP · BLACK & WHITE',
+					headline: 'The newspaper is being printed.',
+					pressLabel: 'ROTARY PRESS NO. 01',
+					letterP1:
+						'We are finishing the final adjustments in the print shop: typesetting the new Editions, organizing the book library, archiving the /now timeline, and letting the ink dry before the new issue hits the stands.',
+					letterP2:
+						'As soon as the rotary presses stop, the entire archive will be back online at this very address.',
+					telemetryKicker: 'Print Shop Bulletin',
+					telemetryTitle: 'Press run in progress',
+					copiesLabel: 'Copies printed',
+					inkLabel: 'Ink',
+					inkValue: '100% Black',
+					typefaceLabel: 'Typefaces',
+					statusLabel: 'Release',
+					statusValue: 'On stands shortly',
+					proofKicker: 'PRESS PROOF SHEET',
+					proofStamp: 'FRESH INK',
+					proofHint: 'Proof desk · click below to pull another sheet off the press',
+					proofBtn: 'Pull another proof sheet →',
+					contactLabel: 'While the paper prints',
+					footerNote: 'Editorial Print Shop · Black & White',
+					logs: [
+						'Typesetting headlines in Playfair Display...',
+						'Aligning double rules on the Front Page...',
+						'Cataloguing 19 books in the B&W library...',
+						'Archiving permanent /now editions...',
+						'Syncing curated GitHub repositories...',
+						'Letting the ink dry before hitting the stands...',
+					],
+					proofs: [
+						{
+							quote: '“Across the reddish plain, two juazeiro trees spread two green patches. The wretched travelers had walked all day; they were tired and hungry.”',
+							meta: 'Proof No. 01 · Graciliano Ramos, Barren Lives',
+						},
+						{
+							quote: '“For everything to be consummated, for me to feel less alone, I had only to wish that there be a large crowd of spectators the day of my execution and that they greet me with cries of hate.”',
+							meta: 'Proof No. 02 · Albert Camus, The Stranger',
+						},
+						{
+							quote: '“Because no one holds me back anymore. I still have the capacity for reasoning — I have already studied mathematics, which is the madness of reasoning — but now I want the plasma — I want to feed directly from the placenta.”',
+							meta: 'Proof No. 03 · Clarice Lispector, Água Viva',
+						},
+						{
+							quote: '“Give me my Romeo; and, when he shall die, take him and cut him out in little stars, and he will make the face of heaven so fine that all the world will be in love with night, and pay no worship to the garish sun.”',
+							meta: 'Proof No. 04 · William Shakespeare, Romeo and Juliet',
+						},
+						{
+							quote: '“I swear to you, gentlemen, that to be overly conscious is a sickness — a real, thoroughgoing sickness.”',
+							meta: 'Proof No. 05 · Fyodor Dostoevsky, Notes from Underground',
+						},
+					],
+				},
+			};
+
+			const params = new URLSearchParams(window.location.search);
+			let lang: 'pt' | 'en' = params.get('lang') === 'en' ? 'en' : 'pt';
+			let logIndex = 0;
+			let proofIndex = 0;
+			let copies = 142 + Math.floor(Math.random() * 180);
+
+			const dateEl = document.getElementById('press-date');
+			const logEl = document.getElementById('press-log');
+			const copiesEl = document.getElementById('press-copies');
+			const rpmEl = document.getElementById('press-rpm');
+			const proofCard = document.getElementById('proof-card');
+			const proofQuote = document.getElementById('proof-quote');
+			const proofMeta = document.getElementById('proof-meta');
+			const pullBtn = document.getElementById('pull-proof-btn');
+			const langButtons = document.querySelectorAll<HTMLButtonElement>('[data-set-lang]');
+
+			const renderDate = () => {
+				if (!dateEl) return;
+				dateEl.textContent = new Date().toLocaleDateString(copy[lang].dateLocale, {
+					weekday: 'long',
+					day: 'numeric',
+					month: 'long',
+					year: 'numeric',
+				});
+			};
+
+			const renderProof = (animate = false) => {
+				const list = copy[lang].proofs;
+				const item = list[proofIndex % list.length];
+				if (proofQuote) proofQuote.textContent = item.quote;
+				if (proofMeta) proofMeta.textContent = item.meta;
+				if (animate && proofCard) {
+					proofCard.classList.remove('is-stamped');
+					void proofCard.offsetWidth;
+					proofCard.classList.add('is-stamped');
+				}
+			};
+
+			const applyLang = (nextLang: 'pt' | 'en') => {
+				lang = nextLang;
+				const dict = copy[lang];
+				document.documentElement.lang = dict.htmlLang;
+				document.title = dict.docTitle;
+
+				document.querySelectorAll<HTMLElement>('[data-i18n]').forEach((el) => {
+					const key = el.dataset.i18n as keyof typeof dict;
+					const val = dict[key];
+					if (typeof val === 'string') {
+						el.textContent = val;
+					}
+				});
+
+				langButtons.forEach((btn) => {
+					btn.classList.toggle('is-active', btn.dataset.setLang === lang);
+				});
+
+				renderDate();
+				renderProof(false);
+				if (logEl) logEl.textContent = dict.logs[logIndex % dict.logs.length];
+			};
+
+			langButtons.forEach((btn) => {
+				btn.addEventListener('click', () => {
+					const next = btn.dataset.setLang === 'en' ? 'en' : 'pt';
+					applyLang(next);
+				});
+			});
+
+			pullBtn?.addEventListener('click', () => {
+				proofIndex = (proofIndex + 1) % copy[lang].proofs.length;
+				copies += 1;
+				if (copiesEl) copiesEl.textContent = String(copies).padStart(5, '0');
+				renderProof(true);
+			});
+
+			// Inicializa textos e contador
+			applyLang(lang);
+			if (copiesEl) copiesEl.textContent = String(copies).padStart(5, '0');
+
+			const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+			if (!prefersReducedMotion) {
+				// Rotação das mensagens da linotipo
+				let typingTimer: number | undefined;
+				const typeMessage = (text: string) => {
+					if (!logEl) return;
+					window.clearInterval(typingTimer);
+					let i = 0;
+					logEl.textContent = '';
+					typingTimer = window.setInterval(() => {
+						i += 1;
+						if (logEl) logEl.textContent = text.slice(0, i);
+						if (i >= text.length) window.clearInterval(typingTimer);
+					}, 28);
+				};
+
+				window.setInterval(() => {
+					logIndex = (logIndex + 1) % copy[lang].logs.length;
+					typeMessage(copy[lang].logs[logIndex]);
+				}, 4200);
+
+				// Contador de tiragem + leve oscilação do RPM da rotativa
+				window.setInterval(() => {
+					copies += 1;
+					if (copiesEl) copiesEl.textContent = String(copies).padStart(5, '0');
+					if (rpmEl) {
+						const rpm = 58 + (copies % 5);
+						rpmEl.textContent = `${rpm} RPM`;
+					}
+				}, 1350);
+			}
+		</script>
+
+		<style>
+			.press-body {
+				position: relative;
+				background: var(--color-bg);
+				color: var(--color-ink);
+				overflow-x: hidden;
+			}
+
+			/* Granulação sutil de papel impresso */
+			.paper-grain {
+				position: fixed;
+				inset: 0;
+				pointer-events: none;
+				z-index: 90;
+				opacity: 0.032;
+				background-image: radial-gradient(#0a0a0a 0.75px, transparent 0.75px);
+				background-size: 4px 4px;
+			}
+
+			.dateline-bar {
+				width: 100%;
+				max-width: var(--wrap-wide);
+				margin: 0 auto;
+				padding: 18px var(--page-gutter) 0;
+			}
+
+			.dateline {
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				gap: 8px 16px;
+				flex-wrap: wrap;
+				font-family: var(--font-mono);
+				font-size: 0.73rem;
+				letter-spacing: 0.09em;
+				text-transform: uppercase;
+				color: var(--color-muted);
+				border-top: 3px solid var(--color-ink);
+				border-bottom: 1px solid var(--color-ink);
+				padding: 7px 0;
+			}
+
+			.press-live {
+				display: inline-flex;
+				align-items: center;
+				gap: 8px;
+				color: var(--color-ink);
+				font-weight: 500;
+			}
+
+			.press-dot {
+				width: 8px;
+				height: 8px;
+				border-radius: 50%;
+				background: var(--color-ink);
+				animation: pulse-ink 1.4s ease-in-out infinite;
+			}
+
+			.lang-toggle {
+				display: inline-flex;
+				align-items: center;
+				gap: 6px;
+			}
+
+			.lang-btn {
+				font-family: var(--font-mono);
+				font-size: inherit;
+				letter-spacing: inherit;
+				color: var(--color-muted);
+			}
+
+			.lang-btn.is-active,
+			.lang-btn:hover {
+				color: var(--color-ink);
+				font-weight: 500;
+				text-decoration: underline;
+				text-underline-offset: 3px;
+			}
+
+			/* Ticker contínuo */
+			.ticker {
+				max-width: var(--wrap-wide);
+				margin: 0 auto;
+				padding: 0 var(--page-gutter);
+				overflow: hidden;
+			}
+
+			.ticker__track {
+				display: flex;
+				width: max-content;
+				border-bottom: 1px solid var(--color-rule);
+				padding: 6px 0;
+				font-family: var(--font-mono);
+				font-size: 0.68rem;
+				letter-spacing: 0.14em;
+				text-transform: uppercase;
+				color: var(--color-muted);
+				animation: ticker-scroll 28s linear infinite;
+			}
+
+			.ticker__track span {
+				white-space: nowrap;
+				padding-right: 12px;
+			}
+
+			.press-wrap {
+				padding-bottom: 44px;
+			}
+
+			.press-mast {
+				padding: 26px 0 22px;
+			}
+
+			.press-headline {
+				font-size: clamp(1.35rem, 3.2vw, 1.95rem);
+				color: var(--color-ink);
+				margin-top: 12px;
+			}
+
+			/* Palco em 2 colunas */
+			.press-stage {
+				display: grid;
+				grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+				border-bottom: 3px double var(--color-ink);
+			}
+
+			.press-col {
+				padding: 26px 26px 28px 0;
+			}
+
+			.press-col--desk {
+				padding: 26px 0 28px 26px;
+				border-left: 1px solid var(--color-ink);
+				display: flex;
+				flex-direction: column;
+				gap: 20px;
+			}
+
+			/* Caixa da rotativa */
+			.rotary-box {
+				margin: 0 0 24px;
+				border: 1px solid var(--color-ink);
+				background: var(--color-surface);
+				padding: 14px 16px;
+				box-shadow: 5px 5px 0 var(--color-ink);
+			}
+
+			.rotary-box__header {
+				display: flex;
+				justify-content: space-between;
+				align-items: baseline;
+				margin-bottom: 8px;
+			}
+
+			.rotary-box__header .kicker {
+				margin: 0;
+			}
+
+			.rotary-rpm {
+				font-family: var(--font-mono);
+				font-size: 0.72rem;
+				letter-spacing: 0.08em;
+				color: var(--color-muted);
+			}
+
+			.rotary-svg {
+				width: 100%;
+				height: auto;
+				display: block;
+				background: var(--color-bg);
+				border: 1px solid var(--color-ink);
+			}
+
+			.rotary-box__caption {
+				margin-top: 10px;
+				padding-top: 10px;
+				border-top: 1px solid var(--color-rule);
+				font-family: var(--font-mono);
+				font-size: 0.78rem;
+				color: var(--color-ink);
+				min-height: 1.8em;
+				display: flex;
+				align-items: center;
+				gap: 4px;
+			}
+
+			.cursor {
+				display: inline-block;
+				animation: blink 0.9s steps(1) infinite;
+			}
+
+			/* Animações da prensa SVG */
+			.roller {
+				transform-box: fill-box;
+				transform-origin: center;
+			}
+
+			.roller--left {
+				animation: spin-cw 3.6s linear infinite;
+			}
+
+			.roller--right {
+				animation: spin-ccw 3.6s linear infinite;
+			}
+
+			.paper-feed {
+				animation: feed-paper 4.8s linear infinite;
+			}
+
+			.press-bar {
+				animation: stamp-press 1.2s ease-in-out infinite;
+			}
+
+			/* Telemetria */
+			.telemetry-card {
+				border: 1px solid var(--color-ink);
+				background: var(--color-surface);
+				padding: 18px 18px 16px;
+			}
+
+			.telemetry-card__title {
+				font-family: var(--font-display);
+				font-weight: 800;
+				font-size: 1.55rem;
+				line-height: 1.1;
+				margin: 0 0 14px;
+			}
+
+			.press-progress {
+				position: relative;
+				height: 8px;
+				border: 1px solid var(--color-ink);
+				background: var(--color-bg);
+				overflow: hidden;
+				margin-bottom: 16px;
+			}
+
+			.press-progress__bar {
+				position: absolute;
+				inset: 0;
+				width: 45%;
+				background: repeating-linear-gradient(
+					-45deg,
+					#0a0a0a,
+					#0a0a0a 6px,
+					#ffffff 6px,
+					#ffffff 10px
+				);
+				animation: slide-bar 2.6s ease-in-out infinite;
+			}
+
+			.telemetry-grid {
+				display: grid;
+				grid-template-columns: 1fr 1fr;
+				gap: 12px 16px;
+				margin: 0;
+			}
+
+			.telemetry-grid dt {
+				font-family: var(--font-mono);
+				font-size: 0.66rem;
+				letter-spacing: 0.1em;
+				text-transform: uppercase;
+				color: var(--color-muted);
+				margin-bottom: 2px;
+			}
+
+			.telemetry-grid dd {
+				margin: 0;
+				font-family: var(--font-mono);
+				font-size: 0.88rem;
+				font-weight: 500;
+				color: var(--color-ink);
+			}
+
+			.odometer {
+				font-size: 1.1rem !important;
+				letter-spacing: 0.14em;
+			}
+
+			/* Prova de tipografia interativa */
+			.proof-card {
+				border: 1px solid var(--color-ink);
+				background: var(--color-bg);
+				padding: 18px;
+				transition: transform 180ms ease, box-shadow 180ms ease;
+			}
+
+			.proof-card.is-stamped {
+				animation: ink-stamp 360ms cubic-bezier(0.22, 1, 0.36, 1);
+			}
+
+			.proof-card__top {
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+				gap: 10px;
+				margin-bottom: 12px;
+			}
+
+			.proof-card__top .kicker {
+				margin: 0;
+			}
+
+			.proof-stamp {
+				font-family: var(--font-mono);
+				font-size: 0.64rem;
+				font-weight: 500;
+				letter-spacing: 0.12em;
+				text-transform: uppercase;
+				border: 1.5px solid var(--color-ink);
+				padding: 2px 6px;
+				transform: rotate(-2deg);
+			}
+
+			.proof-card__quote {
+				margin: 0 0 10px;
+				font-family: var(--font-display);
+				font-style: italic;
+				font-size: 1.24rem;
+				line-height: 1.42;
+				color: var(--color-ink);
+			}
+
+			.proof-card__meta {
+				margin: 0 0 14px;
+				font-family: var(--font-mono);
+				font-size: 0.7rem;
+				color: var(--color-muted);
+			}
+
+			.proof-btn {
+				width: 100%;
+				justify-content: center;
+			}
+
+			.press-links {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 10px;
+			}
+
+			.press-footer {
+				margin-top: 22px;
+				display: flex;
+				flex-wrap: wrap;
+				justify-content: space-between;
+				gap: 8px 16px;
+				font-family: var(--font-mono);
+				font-size: 0.72rem;
+				letter-spacing: 0.08em;
+				text-transform: uppercase;
+				color: var(--color-muted);
+			}
+
+			@keyframes pulse-ink {
+				0%,
+				100% {
+					opacity: 1;
+					transform: scale(1);
+				}
+				50% {
+					opacity: 0.25;
+					transform: scale(0.82);
+				}
+			}
+
+			@keyframes ticker-scroll {
+				from {
+					transform: translateX(0);
+				}
+				to {
+					transform: translateX(-50%);
+				}
+			}
+
+			@keyframes spin-cw {
+				from {
+					transform: rotate(0deg);
+				}
+				to {
+					transform: rotate(360deg);
+				}
+			}
+
+			@keyframes spin-ccw {
+				from {
+					transform: rotate(360deg);
+				}
+				to {
+					transform: rotate(0deg);
+				}
+			}
+
+			@keyframes feed-paper {
+				from {
+					transform: translateY(-138px);
+				}
+				to {
+					transform: translateY(0px);
+				}
+			}
+
+			@keyframes stamp-press {
+				0%,
+				100% {
+					transform: translateY(0);
+				}
+				45% {
+					transform: translateY(2.5px);
+				}
+			}
+
+			@keyframes slide-bar {
+				0% {
+					transform: translateX(-100%);
+				}
+				50% {
+					transform: translateX(125%);
+				}
+				100% {
+					transform: translateX(-100%);
+				}
+			}
+
+			@keyframes blink {
+				0%,
+				49% {
+					opacity: 1;
+				}
+				50%,
+				100% {
+					opacity: 0;
+				}
+			}
+
+			@keyframes ink-stamp {
+				0% {
+					transform: scale(0.985) translateY(-2px);
+					box-shadow: 0 0 0 var(--color-ink);
+				}
+				50% {
+					transform: scale(1.005) translate(-2px, -2px);
+					box-shadow: 5px 5px 0 var(--color-ink);
+				}
+				100% {
+					transform: scale(1) translate(0, 0);
+					box-shadow: 0 0 0 var(--color-ink);
+				}
+			}
+
+			@media (max-width: 800px) {
+				.press-stage {
+					grid-template-columns: 1fr;
+				}
+
+				.press-col,
+				.press-col--desk {
+					padding: 22px 0;
+					border-left: 0;
+				}
+
+				.press-col--desk {
+					border-top: 1px solid var(--color-ink);
+				}
+			}
+
+			@media (max-width: 600px) {
+				.dateline-bar,
+				.ticker {
+					padding-inline: 16px;
+				}
+
+				.press-date {
+					order: 3;
+					width: 100%;
+					padding-top: 4px;
+					border-top: 1px solid var(--color-rule);
+				}
+
+				.press-footer {
+					justify-content: center;
+					text-align: center;
+				}
+			}
+
+			@media (prefers-reduced-motion: reduce) {
+				.press-dot,
+				.ticker__track,
+				.roller--left,
+				.roller--right,
+				.paper-feed,
+				.press-bar,
+				.press-progress__bar,
+				.cursor,
+				.proof-card.is-stamped {
+					animation: none !important;
+				}
+			}
+		</style>
+	</body>
+</html>

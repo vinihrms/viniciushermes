@@ -1,0 +1,13 @@
+---
+import NowView from '../../components/NowView.astro';
+import { getLocalizedNows } from '../../lib/content';
+
+const allNows = await getLocalizedNows('pt-br');
+const current = allNows[0];
+
+if (!current) {
+	throw new Error('Nenhum arquivo encontrado em src/content/now/pt-br/.');
+}
+---
+
+<NowView locale="pt-br" current={current} allNows={allNows} isArchiveView={false} />
