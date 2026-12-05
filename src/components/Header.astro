@@ -49,48 +49,46 @@ const initialDate = new Intl.DateTimeFormat(locale === 'pt-br' ? 'pt-BR' : 'en-U
 					</span>
 				</span>
 			) : (
-				<a class="dl-home" href={getSectionUrl(locale, 'home')}>
+				<a class="dl-home dl-home--back" href={getSectionUrl(locale, 'home')}>
 					{t.nav.frontPage}
 				</a>
 			)
 		}
 
-		<div class="dateline__right">
-			<nav
-				class="site-nav"
-				aria-label={locale === 'pt-br' ? 'Navegação principal' : 'Primary navigation'}
+		<nav
+			class="site-nav"
+			aria-label={locale === 'pt-br' ? 'Navegação principal' : 'Primary navigation'}
+		>
+			{
+				navItems.map((item) => (
+					<a
+						href={item.href}
+						aria-current={activeSection === item.key ? 'page' : undefined}
+					>
+						{item.label}
+					</a>
+				))
+			}
+		</nav>
+
+		<span class="dl-divider" aria-hidden="true">|</span>
+
+		<div class="lang-switch" aria-label={locale === 'pt-br' ? 'Idioma' : 'Language'}>
+			<a
+				href={ptHref}
+				class:list={['lang-switch__item', { 'is-active': locale === 'pt-br' }]}
+				aria-current={locale === 'pt-br' ? 'true' : undefined}
 			>
-				{
-					navItems.map((item) => (
-						<a
-							href={item.href}
-							aria-current={activeSection === item.key ? 'page' : undefined}
-						>
-							{item.label}
-						</a>
-					))
-				}
-			</nav>
-
-			<span class="dl-divider" aria-hidden="true">|</span>
-
-			<div class="lang-switch" aria-label={locale === 'pt-br' ? 'Idioma' : 'Language'}>
-				<a
-					href={ptHref}
-					class:list={['lang-switch__item', { 'is-active': locale === 'pt-br' }]}
-					aria-current={locale === 'pt-br' ? 'true' : undefined}
-				>
-					PT
-				</a>
-				<span class="lang-switch__sep" aria-hidden="true">/</span>
-				<a
-					href={enHref}
-					class:list={['lang-switch__item', { 'is-active': locale === 'en' }]}
-					aria-current={locale === 'en' ? 'true' : undefined}
-				>
-					EN
-				</a>
-			</div>
+				PT
+			</a>
+			<span class="lang-switch__sep" aria-hidden="true">/</span>
+			<a
+				href={enHref}
+				class:list={['lang-switch__item', { 'is-active': locale === 'en' }]}
+				aria-current={locale === 'en' ? 'true' : undefined}
+			>
+				EN
+			</a>
 		</div>
 	</div>
 </header>
@@ -124,7 +122,7 @@ const initialDate = new Intl.DateTimeFormat(locale === 'pt-br' ? 'pt-BR' : 'en-U
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
-		gap: 6px 16px;
+		gap: 8px 12px;
 		flex-wrap: wrap;
 		font-family: var(--font-mono);
 		font-size: 0.74rem;
@@ -140,7 +138,7 @@ const initialDate = new Intl.DateTimeFormat(locale === 'pt-br' ? 'pt-BR' : 'en-U
 	.dateline a {
 		color: inherit;
 		text-decoration: none;
-		transition: color var(--duration-fast) ease;
+		transition: color var(--duration-fast) ease, background-color var(--duration-fast) ease;
 	}
 
 	.dateline a:hover,
@@ -151,6 +149,12 @@ const initialDate = new Intl.DateTimeFormat(locale === 'pt-br' ? 'pt-BR' : 'en-U
 	.dl-home {
 		white-space: nowrap;
 		color: var(--color-ink-secondary);
+		order: 1;
+	}
+
+	.dl-home--back {
+		color: var(--color-ink);
+		font-weight: 500;
 	}
 
 	.dl-home--live {
@@ -165,22 +169,16 @@ const initialDate = new Intl.DateTimeFormat(locale === 'pt-br' ? 'pt-BR' : 'en-U
 		border-radius: 50%;
 		background: var(--color-ink);
 		animation: pulse-live 1.8s ease-in-out infinite;
-	}
-
-	.dateline__right {
-		display: flex;
-		align-items: center;
-		flex-wrap: wrap;
-		justify-content: flex-end;
-		margin-left: auto;
-		gap: 4px 12px;
+		flex-shrink: 0;
 	}
 
 	.site-nav {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
+		margin-left: auto;
 		row-gap: 2px;
+		order: 2;
 	}
 
 	.site-nav a {
@@ -225,6 +223,7 @@ const initialDate = new Intl.DateTimeFormat(locale === 'pt-br' ? 'pt-BR' : 'en-U
 
 	.dl-divider {
 		color: var(--color-rule);
+		order: 3;
 	}
 
 	.lang-switch {
@@ -232,6 +231,7 @@ const initialDate = new Intl.DateTimeFormat(locale === 'pt-br' ? 'pt-BR' : 'en-U
 		align-items: center;
 		gap: 4px;
 		white-space: nowrap;
+		order: 4;
 	}
 
 	.lang-switch__item.is-active {
@@ -251,32 +251,76 @@ const initialDate = new Intl.DateTimeFormat(locale === 'pt-br' ? 'pt-BR' : 'en-U
 		}
 	}
 
-	@media (max-width: 680px) {
+	/* Mobile: grade tátil 3x2 com moldura de jornal e alto contraste */
+	@media (max-width: 720px) {
 		.dateline {
-			font-size: 0.69rem;
-			letter-spacing: 0.04em;
+			border-bottom: 0;
+			padding: 8px 0 10px;
+			gap: 10px 8px;
 		}
 
-		.dateline__right {
-			width: 100%;
-			margin-left: 0;
-			justify-content: space-between;
-			padding-top: 4px;
-			border-top: 1px solid var(--color-rule);
-		}
-
-		.site-nav {
-			flex: 1 1 auto;
-			justify-content: space-between;
-			gap: 4px 8px;
-		}
-
-		.site-nav a + a::before {
-			display: none;
+		.dl-home {
+			font-size: 0.7rem;
+			letter-spacing: 0.05em;
+			overflow: hidden;
+			text-overflow: ellipsis;
+			max-width: calc(100% - 76px);
 		}
 
 		.dl-divider {
 			display: none;
+		}
+
+		.lang-switch {
+			order: 2;
+			margin-left: auto;
+			border: 1px solid var(--color-ink);
+			background: var(--color-bg);
+			padding: 2px 7px;
+			font-size: 0.7rem;
+		}
+
+		.site-nav {
+			order: 3;
+			width: 100%;
+			margin-left: 0;
+			display: grid;
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			gap: 1px;
+			background: var(--color-ink);
+			border: 1px solid var(--color-ink);
+			box-shadow: 3px 3px 0 var(--color-ink);
+		}
+
+		.site-nav a {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			min-height: 40px;
+			padding: 8px 6px;
+			background: var(--color-bg);
+			color: var(--color-ink);
+			font-size: 0.75rem;
+			font-weight: 500;
+			letter-spacing: 0.08em;
+			text-align: center;
+		}
+
+		.site-nav a + a::before,
+		.site-nav a::after {
+			display: none;
+		}
+
+		.site-nav a:hover,
+		.site-nav a:focus-visible,
+		.site-nav a:active {
+			background: var(--color-surface);
+			color: var(--color-ink);
+		}
+
+		.site-nav a[aria-current='page'] {
+			background: var(--color-ink);
+			color: var(--color-bg);
 		}
 	}
 </style>
