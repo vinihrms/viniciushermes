@@ -13,4 +13,4 @@ cover: "../../../assets/books/noites-brancas.jpg"
 coverAlt: "Book cover of White Nights by Fyodor Dostoevsky"
 ---
 
-*Archived from personal reading library. Full review and margin notes forthcoming.*
+"Your hand is cold; mine is as hot as fire. How blind you are, Nastienka!… Oh! How unbearable a happy person can be at times! But I cannot be angry with you!…"

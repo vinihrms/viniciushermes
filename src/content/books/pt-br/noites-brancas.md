@@ -13,4 +13,4 @@ cover: "../../../assets/books/noites-brancas.jpg"
 coverAlt: "Capa do livro Noites Brancas, de Fiódor Dostoiévski"
 ---
 
-*Registro importado da biblioteca pessoal no Notion. Resenha e anotações de leitura em elaboração.*
+"Sua mão está fria, a minha está quente como fogo. Que cega você é, Nástienka!... Oh! Como é insuportável uma pessoa feliz em certos momentos! Mas eu não posso me zangar com você!..."
