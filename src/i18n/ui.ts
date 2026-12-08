@@ -5,9 +5,9 @@ export const DEFAULT_LOCALE: Locale = 'pt-br';
 export const ui = {
 	'pt-br': {
 		siteTitle: 'Vinícius Hermes',
-		siteSubtitle: 'Edições, leituras, fotografias e código.',
+		siteSubtitle: 'Literatura, fotogragia, programação e o <em>instante-já</em>',
 		siteLede:
-			'Um arquivo pessoal em formato de jornal: escrevo ensaios e notas nas Edições, registro os livros que leio, guardo fotografias e compartilho projetos no GitHub.',
+			'Porque ninguém me prende mais. Continuo com capacidade de raciocínio — já estudei matemática que é a loucura do raciocínio — mas agora quero o plasma — quero me alimentar diretamente da placenta.',
 		nav: {
 			frontPage: '← Primeira página',
 			home: 'Início',
