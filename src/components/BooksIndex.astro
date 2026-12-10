@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import type { Locale } from '../i18n/ui';
 import { getItemUrl, getTranslations } from '../i18n/utils';
@@ -11,8 +11,28 @@ interface Props {
 
 const { locale } = Astro.props;
 const t = getTranslations(locale);
-const books = await getLocalizedBooks(locale);
+const rawBooks = await getLocalizedBooks(locale);
+const books = await Promise.all(
+	rawBooks.map(async (item) => {
+		const retroCover = await getImage({ src: item.entry.data.cover, width: 480 });
+		return {
+			...item,
+			retroCoverSrc: retroCover.src,
+		};
+	})
+);
 const years = Array.from(new Set(books.map((b) => b.entry.data.yearRead))).sort((a, b) => b - a);
+
+const clientConfig = {
+	locale,
+	countSingular: t.books.countSingular,
+	countPlural: t.books.countPlural,
+	retrospective: {
+		...t.books.retrospective,
+		statusRead: t.books.statusRead,
+		statusReading: t.books.statusReading,
+	},
+};
 ---
 
 <BaseLayout
@@ -21,32 +41,78 @@ const years = Array.from(new Set(books.map((b) => b.entry.data.yearRead))).sort(
 	title={t.books.title}
 	description={t.books.lead}
 >
-	<div class="wrap">
+	<div class="wrap" data-books-root data-books-config={JSON.stringify(clientConfig)}>
 		<header class="mast">
 			<p class="kicker">{t.books.eyebrow} · {books.length}</p>
 			<h1 class="mast__title mast__title--section">{t.books.title}</h1>
 			<p class="mast__aka">{t.books.aka}</p>
 		</header>
 
-		<div class="filter-bar" role="group" aria-label={t.books.title} data-filter-group="books">
-			<button type="button" class="filter-btn" aria-pressed="true" data-filter="all">
-				{t.books.allFilter} ({books.length})
-			</button>
-			<button type="button" class="filter-btn" aria-pressed="false" data-filter="favorite">
-				{t.books.favoritesFilter}
-			</button>
-			{
-				years.map((year) => (
-					<button type="button" class="filter-btn" aria-pressed="false" data-filter={`year-${year}`}>
-						{year}
+		<div class="books-controls">
+			<div class="books-filters">
+				<div class="books-filter-group" role="group" aria-label={t.books.title} data-filter-group="collection">
+					<button type="button" class="filter-btn" aria-pressed="true" data-filter="all">
+						{t.books.allFilter} ({books.length})
 					</button>
-				))
-			}
+					<button type="button" class="filter-btn" aria-pressed="false" data-filter="favorite">
+						{t.books.favoritesFilter}
+					</button>
+					{
+						years.map((year) => (
+							<button type="button" class="filter-btn" aria-pressed="false" data-filter={`year-${year}`}>
+								{year}
+							</button>
+						))
+					}
+				</div>
+
+				<div
+					class="books-filter-group books-filter-group--status"
+					role="group"
+					aria-label={t.books.statusFilterLabel}
+					data-filter-group="status"
+				>
+					<span class="books-filter-group__label">{t.books.statusFilterLabel}:</span>
+					<button type="button" class="filter-btn" aria-pressed="true" data-status-filter="all">
+						{t.books.statusAll}
+					</button>
+					<button type="button" class="filter-btn" aria-pressed="false" data-status-filter="lido">
+						{t.books.statusReadPlural}
+					</button>
+					<button type="button" class="filter-btn" aria-pressed="false" data-status-filter="lendo">
+						{t.books.statusReadingFilter}
+					</button>
+				</div>
+			</div>
+
+			<div class="books-tools">
+				<span class="books-count" data-books-count>
+					{books.length} {books.length === 1 ? t.books.countSingular : t.books.countPlural}
+				</span>
+
+				<div class="books-view-toggle" role="group" aria-label={t.books.viewLabel} data-view-toggle>
+					<button type="button" class="books-view-btn" aria-pressed="true" data-view="standard">
+						{t.books.viewStandard}
+					</button>
+					<button type="button" class="books-view-btn" aria-pressed="false" data-view="compact">
+						{t.books.viewCompact}
+					</button>
+				</div>
+
+				<button type="button" class="btn books-export-btn" data-retro-open>
+					<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+						<rect x="1.5" y="2.5" width="13" height="11" stroke="currentColor" stroke-width="1.3" />
+						<circle cx="5.5" cy="6.2" r="1.2" fill="currentColor" />
+						<path d="M2.5 11.5L6.2 8L9 10.6L11.2 8.7L13.5 11.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="square" />
+					</svg>
+					<span>{t.books.exportImage}</span>
+				</button>
+			</div>
 		</div>
 
 		<div class="books-grid" data-filter-grid="books">
 			{
-				books.map(({ entry, slug }) => {
+				books.map(({ entry, slug, retroCoverSrc }) => {
 					const filterTokens = [
 						`year-${entry.data.yearRead}`,
 						entry.data.favorite ? 'favorite' : '',
@@ -58,9 +124,23 @@ const years = Array.from(new Set(books.map((b) => b.entry.data.yearRead))).sort(
 						entry.data.status === 'lendo' ? t.books.statusReading : t.books.statusRead;
 
 					return (
-						<article class="book-card" data-filter-item={filterTokens} data-reveal>
+						<article
+							class="book-card"
+							data-filter-item={filterTokens}
+							data-year={String(entry.data.yearRead)}
+							data-status={entry.data.status}
+							data-favorite={String(entry.data.favorite)}
+							data-title={entry.data.title}
+							data-author={entry.data.author}
+							data-pages={entry.data.pages ? String(entry.data.pages) : ''}
+							data-cover-src={retroCoverSrc}
+							data-reveal
+						>
 							<a class="book-card__link" href={getItemUrl(locale, 'books', slug)}>
 								<div class="book-card__frame">
+									{entry.data.status === 'lendo' && (
+										<span class="book-card__status">{t.books.statusReading}</span>
+									)}
 									{entry.data.favorite && (
 										<span class="book-card__fav" aria-label={t.books.favoriteBadge}>
 											★
@@ -97,29 +177,368 @@ const years = Array.from(new Set(books.map((b) => b.entry.data.yearRead))).sort(
 				})
 			}
 		</div>
+
+		<div class="empty-state" data-books-empty hidden>
+			<span class="kicker kicker--muted">{t.books.emptyEyebrow}</span>
+			<p class="empty-state__text">{t.books.emptyFilter}</p>
+		</div>
 	</div>
+
+	<dialog class="retro-modal" data-retro-modal aria-label={t.books.retrospective.modalLabel}>
+		<div class="retro-modal__shell">
+			<div class="retro-modal__top">
+				<span class="kicker">{t.books.retrospective.modalEyebrow}</span>
+				<button type="button" class="retro-modal__close" data-retro-close>
+					{t.books.retrospective.close} [ESC]
+				</button>
+			</div>
+
+			<div class="retro-modal__bar">
+				<label class="retro-modal__toggle">
+					<input type="checkbox" checked data-retro-show-titles />
+					<span>{t.books.retrospective.showTitles}</span>
+				</label>
+
+				<div class="retro-modal__actions">
+					<button type="button" class="btn" data-retro-copy>
+						{t.books.retrospective.copy}
+					</button>
+					<a
+						class="btn btn--primary"
+						href="#"
+						download="retrospectiva.png"
+						data-retro-download
+					>
+						{t.books.retrospective.download}
+					</a>
+				</div>
+			</div>
+
+			<div class="retro-modal__stage">
+				<p class="retro-modal__loading" data-retro-loading>
+					{t.books.retrospective.generating}
+				</p>
+				<img
+					class="retro-modal__img"
+					src=""
+					alt={t.books.retrospective.modalLabel}
+					data-retro-preview
+					hidden
+				/>
+			</div>
+		</div>
+	</dialog>
 </BaseLayout>
 
 <script>
-	const group = document.querySelector('[data-filter-group="books"]');
-	const grid = document.querySelector('[data-filter-grid="books"]');
-	if (group && grid) {
-		const buttons = group.querySelectorAll<HTMLButtonElement>('[data-filter]');
-		const items = grid.querySelectorAll<HTMLElement>('[data-filter-item]');
-		buttons.forEach((btn) => {
+	import { generateRetrospectiveImage, type RetrospectiveBook } from '../lib/bookRetrospective';
+
+	const root = document.querySelector<HTMLElement>('[data-books-root]');
+	const collectionGroup = document.querySelector('[data-filter-group="collection"]');
+	const statusGroup = document.querySelector('[data-filter-group="status"]');
+	const grid = document.querySelector<HTMLElement>('[data-filter-grid="books"]');
+	const countEl = document.querySelector<HTMLElement>('[data-books-count]');
+	const emptyEl = document.querySelector<HTMLElement>('[data-books-empty]');
+	const viewToggleGroup = document.querySelector('[data-view-toggle]');
+	const exportBtn = document.querySelector<HTMLButtonElement>('[data-retro-open]');
+
+	const configRaw = root?.dataset.booksConfig;
+	const config = configRaw ? JSON.parse(configRaw) : null;
+
+	let activeCollection = 'all';
+	let activeStatus = 'all';
+
+	if (collectionGroup && statusGroup && grid) {
+		const collectionButtons = collectionGroup.querySelectorAll<HTMLButtonElement>('[data-filter]');
+		const statusButtons = statusGroup.querySelectorAll<HTMLButtonElement>('[data-status-filter]');
+		const items = Array.from(grid.querySelectorAll<HTMLElement>('[data-filter-item]'));
+
+		const applyFilters = (markVisible = false) => {
+			let visibleCount = 0;
+
+			items.forEach((item) => {
+				const tokens = (item.dataset.filterItem ?? '').split(/\s+/).filter(Boolean);
+				const itemStatus = item.dataset.status ?? '';
+				const matchesCollection =
+					activeCollection === 'all' || tokens.includes(activeCollection);
+				const matchesStatus = activeStatus === 'all' || itemStatus === activeStatus;
+				const isMatch = matchesCollection && matchesStatus;
+
+				item.hidden = !isMatch;
+				if (isMatch) {
+					visibleCount += 1;
+					if (markVisible) item.classList.add('is-visible');
+				}
+			});
+
+			if (countEl && config) {
+				const label = visibleCount === 1 ? config.countSingular : config.countPlural;
+				countEl.textContent = `${visibleCount} ${label}`;
+			}
+
+			if (emptyEl) {
+				emptyEl.hidden = visibleCount > 0;
+			}
+
+			if (exportBtn) {
+				exportBtn.disabled = visibleCount === 0;
+			}
+		};
+
+		collectionButtons.forEach((btn) => {
 			btn.addEventListener('click', () => {
-				const selected = btn.dataset.filter ?? 'all';
-				buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-				items.forEach((item) => {
-					const tokens = (item.dataset.filterItem ?? '').split(/\s+/).filter(Boolean);
-					item.hidden = selected !== 'all' && !tokens.includes(selected);
-				});
+				activeCollection = btn.dataset.filter ?? 'all';
+				collectionButtons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+				applyFilters(true);
 			});
 		});
+
+		statusButtons.forEach((btn) => {
+			btn.addEventListener('click', () => {
+				activeStatus = btn.dataset.statusFilter ?? 'all';
+				statusButtons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+				applyFilters(true);
+			});
+		});
+
+		// Alternância de visualização (Grade / Compacta)
+		if (viewToggleGroup) {
+			const viewButtons = viewToggleGroup.querySelectorAll<HTMLButtonElement>('[data-view]');
+			const VIEW_STORAGE_KEY = 'vh_books_view';
+
+			const setView = (view: string) => {
+				const isCompact = view === 'compact';
+				grid.classList.toggle('books-grid--compact', isCompact);
+				viewButtons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === view)));
+				try {
+					localStorage.setItem(VIEW_STORAGE_KEY, view);
+				} catch {
+					// Ignora se localStorage estiver bloqueado
+				}
+			};
+
+			try {
+				const savedView = localStorage.getItem(VIEW_STORAGE_KEY);
+				if (savedView === 'compact' || savedView === 'standard') {
+					setView(savedView);
+				}
+			} catch {
+				// Ignora se localStorage estiver bloqueado
+			}
+
+			viewButtons.forEach((btn) => {
+				btn.addEventListener('click', () => {
+					const nextView = btn.dataset.view ?? 'standard';
+					setView(nextView);
+					items.forEach((item) => {
+						if (!item.hidden) item.classList.add('is-visible');
+					});
+				});
+			});
+		}
+
+		// Modal de geração da retrospectiva em imagem
+		const modal = document.querySelector<HTMLDialogElement>('[data-retro-modal]');
+		const closeBtn = modal?.querySelector<HTMLButtonElement>('[data-retro-close]');
+		const showTitlesCheckbox = modal?.querySelector<HTMLInputElement>('[data-retro-show-titles]');
+		const previewImg = modal?.querySelector<HTMLImageElement>('[data-retro-preview]');
+		const loadingEl = modal?.querySelector<HTMLElement>('[data-retro-loading]');
+		const downloadLink = modal?.querySelector<HTMLAnchorElement>('[data-retro-download]');
+		const copyBtn = modal?.querySelector<HTMLButtonElement>('[data-retro-copy]');
+
+		if (exportBtn && modal && previewImg && loadingEl && downloadLink && config) {
+			let currentBlob: Blob | null = null;
+			let renderSequence = 0;
+
+			const getVisibleBooks = (): RetrospectiveBook[] => {
+				return items
+					.filter((item) => !item.hidden)
+					.map((item) => ({
+						title: item.dataset.title ?? '',
+						author: item.dataset.author ?? '',
+						yearRead: Number(item.dataset.year ?? 0),
+						status: (item.dataset.status === 'lendo' ? 'lendo' : 'lido') as 'lido' | 'lendo',
+						favorite: item.dataset.favorite === 'true',
+						pages: item.dataset.pages ? Number(item.dataset.pages) : undefined,
+						coverSrc: item.dataset.coverSrc ?? '',
+					}));
+			};
+
+			const renderRetrospective = async () => {
+				const booksToRender = getVisibleBooks();
+				if (booksToRender.length === 0) return;
+
+				const seq = ++renderSequence;
+				loadingEl.hidden = false;
+				previewImg.hidden = true;
+				currentBlob = null;
+
+				try {
+					const result = await generateRetrospectiveImage({
+						books: booksToRender,
+						collectionFilter: activeCollection,
+						statusFilter: activeStatus,
+						locale: config.locale,
+						showTitles: showTitlesCheckbox?.checked ?? true,
+						strings: config.retrospective,
+					});
+
+					if (seq !== renderSequence) return;
+
+					previewImg.src = result.dataUrl;
+					previewImg.hidden = false;
+					loadingEl.hidden = true;
+					downloadLink.href = result.dataUrl;
+					downloadLink.download = result.filename;
+					currentBlob = result.blob;
+				} catch {
+					if (seq === renderSequence) {
+						loadingEl.hidden = true;
+					}
+				}
+			};
+
+			exportBtn.addEventListener('click', () => {
+				if (!modal.open) modal.showModal();
+				void renderRetrospective();
+			});
+
+			showTitlesCheckbox?.addEventListener('change', () => {
+				if (modal.open) void renderRetrospective();
+			});
+
+			closeBtn?.addEventListener('click', () => modal.close());
+
+			modal.addEventListener('click', (event) => {
+				if (event.target === modal) modal.close();
+			});
+
+			if (copyBtn) {
+				const defaultCopyLabel = config.retrospective.copy;
+				let resetTimer: number | undefined;
+
+				copyBtn.addEventListener('click', async () => {
+					if (!currentBlob) return;
+					try {
+						if ('ClipboardItem' in window && navigator.clipboard?.write) {
+							await navigator.clipboard.write([
+								new ClipboardItem({ 'image/png': currentBlob }),
+							]);
+							copyBtn.textContent = config.retrospective.copied;
+						} else {
+							copyBtn.textContent = config.retrospective.copyError;
+						}
+					} catch {
+						copyBtn.textContent = config.retrospective.copyError;
+					}
+					window.clearTimeout(resetTimer);
+					resetTimer = window.setTimeout(() => {
+						copyBtn.textContent = defaultCopyLabel;
+					}, 2000);
+				});
+			}
+		}
 	}
 </script>
 
 <style>
+	.books-controls {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: flex-end;
+		justify-content: space-between;
+		gap: 14px 20px;
+		padding: 14px 0;
+		border-bottom: 1px solid var(--color-ink);
+		margin-bottom: 24px;
+	}
+
+	.books-filters {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 10px 22px;
+	}
+
+	.books-filter-group {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 8px 16px;
+	}
+
+	.books-filter-group--status {
+		padding-left: 18px;
+		border-left: 1px solid var(--color-rule);
+	}
+
+	.books-filter-group__label {
+		font-family: var(--font-mono);
+		font-size: var(--text-xs);
+		letter-spacing: 0.11em;
+		text-transform: uppercase;
+		color: var(--color-muted);
+	}
+
+	.books-tools {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 10px 14px;
+		margin-left: auto;
+	}
+
+	.books-count {
+		font-family: var(--font-mono);
+		font-size: var(--text-xs);
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--color-muted);
+	}
+
+	.books-view-toggle {
+		display: inline-flex;
+		border: 1px solid var(--color-ink);
+		background: rgba(255, 255, 255, 0.92);
+	}
+
+	.books-view-btn {
+		font-family: var(--font-mono);
+		font-size: 0.72rem;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		padding: 6px 10px;
+		color: var(--color-muted);
+		transition:
+			background-color var(--duration-fast) ease,
+			color var(--duration-fast) ease;
+	}
+
+	.books-view-btn + .books-view-btn {
+		border-left: 1px solid var(--color-ink);
+	}
+
+	.books-view-btn:hover {
+		color: var(--color-ink);
+	}
+
+	.books-view-btn[aria-pressed='true'] {
+		background: var(--color-ink);
+		color: var(--color-bg);
+	}
+
+	.books-export-btn {
+		padding: 6px 12px;
+		font-size: 0.74rem;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+	}
+
+	.books-export-btn:disabled {
+		opacity: 0.45;
+		pointer-events: none;
+	}
+
 	.book-card {
 		display: flex;
 		flex-direction: column;
@@ -151,6 +570,22 @@ const years = Array.from(new Set(books.map((b) => b.entry.data.yearRead))).sort(
 		display: grid;
 		place-items: center;
 		font-size: 0.72rem;
+		background: var(--color-ink);
+		color: var(--color-bg);
+		border: 1px solid var(--color-bg);
+	}
+
+	.book-card__status {
+		position: absolute;
+		top: 6px;
+		left: 6px;
+		z-index: 2;
+		padding: 2px 6px;
+		font-family: var(--font-mono);
+		font-size: 0.62rem;
+		letter-spacing: 0.09em;
+		text-transform: uppercase;
+		line-height: 1.4;
 		background: var(--color-ink);
 		color: var(--color-bg);
 		border: 1px solid var(--color-bg);
@@ -234,6 +669,167 @@ const years = Array.from(new Set(books.map((b) => b.entry.data.yearRead))).sort(
 		font-style: italic;
 		font-size: 0.95rem;
 		color: var(--color-ink-secondary);
+	}
+
+	/* Ajustes da visualização compacta (capas menores) */
+	.books-grid--compact .book-card__frame {
+		padding: 7px;
+	}
+
+	.books-grid--compact .book-card__fav {
+		width: 20px;
+		height: 20px;
+		font-size: 0.62rem;
+		top: 4px;
+		right: 4px;
+	}
+
+	.books-grid--compact .book-card__status {
+		top: 4px;
+		left: 4px;
+		font-size: 0.56rem;
+		padding: 1px 5px;
+	}
+
+	.books-grid--compact .book-card__body {
+		padding-top: 8px;
+		gap: 2px;
+	}
+
+	.books-grid--compact .book-card__meta {
+		display: none;
+	}
+
+	.books-grid--compact .book-card__title {
+		font-size: 0.96rem;
+		line-height: 1.2;
+	}
+
+	.books-grid--compact .book-card__author {
+		font-size: 0.82rem;
+	}
+
+	/* Modal de retrospectiva */
+	.retro-modal {
+		width: min(940px, calc(100vw - 24px));
+		max-height: calc(100vh - 24px);
+		margin: auto;
+		padding: 0;
+		border: 1px solid var(--color-ink);
+		box-shadow: 6px 6px 0 var(--color-ink);
+		background: var(--color-bg);
+		color: var(--color-ink);
+	}
+
+	.retro-modal::backdrop {
+		background: rgba(10, 10, 10, 0.55);
+	}
+
+	.retro-modal__shell {
+		display: flex;
+		flex-direction: column;
+		max-height: calc(100vh - 26px);
+	}
+
+	.retro-modal__top {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 12px;
+		padding: 14px 20px;
+		border-bottom: 1px solid var(--color-ink);
+	}
+
+	.retro-modal__top .kicker {
+		margin: 0;
+	}
+
+	.retro-modal__close {
+		font-family: var(--font-mono);
+		font-size: var(--text-xs);
+		letter-spacing: 0.11em;
+		text-transform: uppercase;
+	}
+
+	.retro-modal__close:hover {
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+
+	.retro-modal__bar {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 12px 18px;
+		padding: 12px 20px;
+		border-bottom: 1px solid var(--color-rule);
+		background: var(--color-surface);
+	}
+
+	.retro-modal__toggle {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		font-family: var(--font-mono);
+		font-size: var(--text-xs);
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		cursor: pointer;
+	}
+
+	.retro-modal__toggle input {
+		accent-color: var(--color-ink);
+		width: 15px;
+		height: 15px;
+		cursor: pointer;
+	}
+
+	.retro-modal__actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 10px;
+	}
+
+	.retro-modal__stage {
+		overflow: auto;
+		padding: 20px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		min-height: 260px;
+		background: var(--color-surface);
+	}
+
+	.retro-modal__loading {
+		font-family: var(--font-mono);
+		font-size: var(--text-xs);
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+		color: var(--color-muted);
+	}
+
+	.retro-modal__img {
+		max-width: 100%;
+		max-height: 70vh;
+		width: auto;
+		height: auto;
+		border: 1px solid var(--color-ink);
+		box-shadow: 4px 4px 0 rgba(10, 10, 10, 0.18);
+		background: var(--color-bg);
+	}
+
+	@media (max-width: 760px) {
+		.books-filter-group--status {
+			padding-left: 0;
+			border-left: 0;
+		}
+
+		.books-tools {
+			margin-left: 0;
+			width: 100%;
+			justify-content: space-between;
+		}
 	}
 
 	@media (prefers-reduced-motion: reduce) {
