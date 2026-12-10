@@ -25,6 +25,7 @@ const years = Array.from(new Set(books.map((b) => b.entry.data.yearRead))).sort(
 
 const clientConfig = {
 	locale,
+	siteHost: Astro.site?.hostname ?? 'viniciushermes.site',
 	countSingular: t.books.countSingular,
 	countPlural: t.books.countPlural,
 	retrospective: {
@@ -90,15 +91,6 @@ const clientConfig = {
 					{books.length} {books.length === 1 ? t.books.countSingular : t.books.countPlural}
 				</span>
 
-				<div class="books-view-toggle" role="group" aria-label={t.books.viewLabel} data-view-toggle>
-					<button type="button" class="books-view-btn" aria-pressed="true" data-view="standard">
-						{t.books.viewStandard}
-					</button>
-					<button type="button" class="books-view-btn" aria-pressed="false" data-view="compact">
-						{t.books.viewCompact}
-					</button>
-				</div>
-
 				<button type="button" class="btn books-export-btn" data-retro-open>
 					<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
 						<rect x="1.5" y="2.5" width="13" height="11" stroke="currentColor" stroke-width="1.3" />
@@ -133,6 +125,7 @@ const clientConfig = {
 							data-title={entry.data.title}
 							data-author={entry.data.author}
 							data-pages={entry.data.pages ? String(entry.data.pages) : ''}
+							data-rating={entry.data.rating ?? ''}
 							data-cover-src={retroCoverSrc}
 							data-reveal
 						>
@@ -239,7 +232,6 @@ const clientConfig = {
 	const grid = document.querySelector<HTMLElement>('[data-filter-grid="books"]');
 	const countEl = document.querySelector<HTMLElement>('[data-books-count]');
 	const emptyEl = document.querySelector<HTMLElement>('[data-books-empty]');
-	const viewToggleGroup = document.querySelector('[data-view-toggle]');
 	const exportBtn = document.querySelector<HTMLButtonElement>('[data-retro-open]');
 
 	const configRaw = root?.dataset.booksConfig;
@@ -301,42 +293,6 @@ const clientConfig = {
 			});
 		});
 
-		// Alternância de visualização (Grade / Compacta)
-		if (viewToggleGroup) {
-			const viewButtons = viewToggleGroup.querySelectorAll<HTMLButtonElement>('[data-view]');
-			const VIEW_STORAGE_KEY = 'vh_books_view';
-
-			const setView = (view: string) => {
-				const isCompact = view === 'compact';
-				grid.classList.toggle('books-grid--compact', isCompact);
-				viewButtons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === view)));
-				try {
-					localStorage.setItem(VIEW_STORAGE_KEY, view);
-				} catch {
-					// Ignora se localStorage estiver bloqueado
-				}
-			};
-
-			try {
-				const savedView = localStorage.getItem(VIEW_STORAGE_KEY);
-				if (savedView === 'compact' || savedView === 'standard') {
-					setView(savedView);
-				}
-			} catch {
-				// Ignora se localStorage estiver bloqueado
-			}
-
-			viewButtons.forEach((btn) => {
-				btn.addEventListener('click', () => {
-					const nextView = btn.dataset.view ?? 'standard';
-					setView(nextView);
-					items.forEach((item) => {
-						if (!item.hidden) item.classList.add('is-visible');
-					});
-				});
-			});
-		}
-
 		// Modal de geração da retrospectiva em imagem
 		const modal = document.querySelector<HTMLDialogElement>('[data-retro-modal]');
 		const closeBtn = modal?.querySelector<HTMLButtonElement>('[data-retro-close]');
@@ -360,6 +316,7 @@ const clientConfig = {
 						status: (item.dataset.status === 'lendo' ? 'lendo' : 'lido') as 'lido' | 'lendo',
 						favorite: item.dataset.favorite === 'true',
 						pages: item.dataset.pages ? Number(item.dataset.pages) : undefined,
+						rating: item.dataset.rating || undefined,
 						coverSrc: item.dataset.coverSrc ?? '',
 					}));
 			};
@@ -380,6 +337,7 @@ const clientConfig = {
 						statusFilter: activeStatus,
 						locale: config.locale,
 						showTitles: showTitlesCheckbox?.checked ?? true,
+						siteHost: config.siteHost,
 						strings: config.retrospective,
 					});
 
@@ -494,37 +452,6 @@ const clientConfig = {
 		letter-spacing: 0.08em;
 		text-transform: uppercase;
 		color: var(--color-muted);
-	}
-
-	.books-view-toggle {
-		display: inline-flex;
-		border: 1px solid var(--color-ink);
-		background: rgba(255, 255, 255, 0.92);
-	}
-
-	.books-view-btn {
-		font-family: var(--font-mono);
-		font-size: 0.72rem;
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
-		padding: 6px 10px;
-		color: var(--color-muted);
-		transition:
-			background-color var(--duration-fast) ease,
-			color var(--duration-fast) ease;
-	}
-
-	.books-view-btn + .books-view-btn {
-		border-left: 1px solid var(--color-ink);
-	}
-
-	.books-view-btn:hover {
-		color: var(--color-ink);
-	}
-
-	.books-view-btn[aria-pressed='true'] {
-		background: var(--color-ink);
-		color: var(--color-bg);
 	}
 
 	.books-export-btn {
@@ -671,44 +598,6 @@ const clientConfig = {
 		color: var(--color-ink-secondary);
 	}
 
-	/* Ajustes da visualização compacta (capas menores) */
-	.books-grid--compact .book-card__frame {
-		padding: 7px;
-	}
-
-	.books-grid--compact .book-card__fav {
-		width: 20px;
-		height: 20px;
-		font-size: 0.62rem;
-		top: 4px;
-		right: 4px;
-	}
-
-	.books-grid--compact .book-card__status {
-		top: 4px;
-		left: 4px;
-		font-size: 0.56rem;
-		padding: 1px 5px;
-	}
-
-	.books-grid--compact .book-card__body {
-		padding-top: 8px;
-		gap: 2px;
-	}
-
-	.books-grid--compact .book-card__meta {
-		display: none;
-	}
-
-	.books-grid--compact .book-card__title {
-		font-size: 0.96rem;
-		line-height: 1.2;
-	}
-
-	.books-grid--compact .book-card__author {
-		font-size: 0.82rem;
-	}
-
 	/* Modal de retrospectiva */
 	.retro-modal {
 		width: min(940px, calc(100vw - 24px));
@@ -814,6 +703,7 @@ const clientConfig = {
 		max-height: 70vh;
 		width: auto;
 		height: auto;
+		object-fit: contain;
 		border: 1px solid var(--color-ink);
 		box-shadow: 4px 4px 0 rgba(10, 10, 10, 0.18);
 		background: var(--color-bg);
