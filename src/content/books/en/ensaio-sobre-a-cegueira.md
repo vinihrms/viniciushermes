@@ -3,7 +3,7 @@ title: "Blindness"
 author: "José Saramago"
 yearRead: 2026
 completedDate: 2026-12-10
-status: "read"
+status: "lido"
 category: "Novel"
 pages: 312
 favorite: true
