@@ -1,0 +1,4481 @@
+---
+import { Image } from 'astro:assets';
+import chcLogo from '../chc/chc_logo.jpeg';
+
+const ogImageUrl = Astro.site ? new URL(chcLogo.src, Astro.site).href : chcLogo.src;
+
+const marqueeItems = [
+	'CULMINÂNCIA HEDÔNICA DA CONFRARIA',
+	'PORTAL OFICIAL DOS 4 MEMBROS',
+	'DIRETORIA DE TI: TEXANO',
+	'MAGISTRATURA SUPREMA: ÁGUA GELADA',
+	'DEPARTAMENTO DE BIOLOGIA: KOPPA',
+	'MINISTÉRIO DA AGRICULTURA: MIRANDA',
+	'PROCESSO SELETIVO ENCERRADO POR TEMPO INDETERMINADO',
+	'TRANSPARÊNCIA QUASE TOTAL',
+];
+
+const members = [
+	{
+		name: 'Texano',
+		role: 'Diretor Executivo de TI',
+		dept: 'Gabinete da Presidência & Infraestrutura',
+		emoji: '💻',
+		badge: 'ACESSO ROOT',
+		accent: 'cyan',
+		bio: 'Autoridade máxima de tecnologia da Confraria. Mantém este portal no ar, detém a senha do servidor e curiosamente o Wi-Fi cai exatamente 2 segundos antes de ele perder qualquer discussão.',
+		perks: ['Aprova (ou derruba) qualquer sistema na hora', 'Tem permissão sudo sobre o rolê', 'Dono do domínio e do botão de desligar'],
+		status: 'Online (Segurando o Servidor)',
+	},
+	{
+		name: 'Água Gelada',
+		role: 'Juiz da Confraria',
+		dept: 'Supremo Tribunal da Resenha',
+		emoji: '⚖️',
+		badge: 'INSTÂNCIA ÚNICA',
+		accent: 'amber',
+		bio: 'Meritíssimo Magistrado Vitalício. Julga furos de rolê, atrasos e polêmicas aleatórias em menos de 10 segundos — sempre sem direito a recurso e com ameaça de mandado de intimação.',
+		perks: ['Martelo com poder de veto absoluto', 'Arquiva processos contra si mesmo', 'Emite liminar contra quem diz “vou ver e te aviso”'],
+		status: 'Em Plenário (Com a Toga)',
+	},
+	{
+		name: 'Koppa',
+		role: 'Biólogo Chefe',
+		dept: 'Instituto de Pesquisas de Campo & Fauna',
+		emoji: '🧬',
+		badge: 'PERITO AMBIENTAL',
+		accent: 'emerald',
+		bio: 'Cientista oficial do grupo. Trata cada encontro como uma expedição etológica, classifica os outros membros em gênero e espécie e solta curiosidades biológicas do absoluto nada.',
+		perks: ['Cataloga o grupo como fauna rara', 'Emite laudo ecológico sobre o rolê', 'Fiscaliza de perto a lavoura do Miranda'],
+		status: 'Observando o Ecossistema',
+	},
+	{
+		name: 'Miranda',
+		role: 'Ministro da Agricultura (Agrícola)',
+		dept: 'Ministério do Agro, Safra & Meteorologia',
+		emoji: '🚜',
+		badge: 'AGRO É CHC',
+		accent: 'pink',
+		bio: 'Força agrícola oficial da Confraria. Entende de solo, safra e previsão do tempo melhor que qualquer radar, acorda às 5h da manhã para olhar a lavoura e sempre lembra que o Agro carrega o grupo nas costas.',
+		perks: ['Previsão do tempo oficial (quase sempre chove)', 'Vistoria técnica de solo antes do rolê', 'Vaga reservada para estacionar o trator'],
+		status: 'Na Roça (Checando a Safra)',
+	},
+];
+
+const expenses = [
+	{
+		code: 'EMP-2026/001',
+		item: 'Diesel de Trator & Sementes Selecionadas da Safra',
+		responsible: 'Miranda (Ministério da Agricultura)',
+		value: 'R$ 18.420,00',
+		status: 'Fomento ao Agro',
+		tone: 'pink',
+	},
+	{
+		code: 'EMP-2026/009',
+		item: 'Manutenção Emergencial do Servidor & Domínio do Grupo',
+		responsible: 'Texano (Autoaprovado)',
+		value: 'R$ 1.499.999,90',
+		status: 'Aprovado sem Licitação',
+		tone: 'cyan',
+	},
+	{
+		code: 'EMP-2026/014',
+		item: 'Aquisição de Martelo Judicial e Vade Mecum da Zoeira',
+		responsible: 'Juiz Água Gelada',
+		value: 'R$ 49,90',
+		status: 'Essencial à Justiça',
+		tone: 'amber',
+	},
+	{
+		code: 'EMP-2026/022',
+		item: 'Lupa, Prancheta e Catálogo Taxonômico dos Amigos',
+		responsible: 'Biólogo Koppa',
+		value: 'R$ 32,00',
+		status: 'Pesquisa Científica',
+		tone: 'emerald',
+	},
+	{
+		code: 'EMP-2026/038',
+		item: 'Combustível de Resenha (Salgadinho, Pizza e Refrigerante)',
+		responsible: 'Plenário da C.H.C.',
+		value: 'R$ 84,50',
+		status: 'Empenhado',
+		tone: 'purple',
+	},
+	{
+		code: 'EMP-2026/051',
+		item: 'Estacionamento Exclusivo para Trator na Lanchonete',
+		responsible: 'Miranda (Requerimento Agro)',
+		value: 'R$ 15,00',
+		status: 'Glosado pelo Juiz',
+		tone: 'red',
+	},
+];
+
+const rulings = [
+	{
+		proc: 'PROC. Nº 001/2026-CHC',
+		title: 'Conflito Técnico: Expansão da Lavoura × Reserva Ambiental',
+		parties: 'Partes: Agrícola Miranda × Biólogo Koppa • Relator: Juiz Água Gelada',
+		verdict: 'ACORDO HOMOLOGADO',
+		verdictTone: 'amber',
+		summary:
+			'“Após 3 horas de debate acalorado entre monocultura e biodiversidade, fica decidido que a discussão só pode ser retomada após todos comerem um lanche em paz.”',
+	},
+	{
+		proc: 'PROC. Nº 017/2026-CHC',
+		title: 'Inquérito sobre Queda Súbita do Servidor em Meio a Debate',
+		parties: 'Investigado: Texano (Diretor de TI) • Perícia: Ele Mesmo',
+		verdict: 'ARQUIVADO',
+		verdictTone: 'cyan',
+		summary:
+			'“Os logs desapareceram misteriosamente às 22h14, exato instante em que o Diretor perdia a discussão. Perícia oficial concluiu que foi ‘instabilidade cósmica no cabo de rede’.”',
+	},
+	{
+		proc: 'PROC. Nº 029/2026-CHC',
+		title: 'Homologação do Laudo Biológico sobre o Habitat do Grupo',
+		parties: 'Perito Oficial: Biólogo Koppa',
+		verdict: 'HOMOLOGADO',
+		verdictTone: 'emerald',
+		summary:
+			'“Comprovado em campo que os 4 espécimes possuem alta sociabilidade em mesas com lanche, com exceção do espécime agrícola que insiste em dormir cedo porque acorda às 5h.”',
+	},
+	{
+		proc: 'PROC. Nº 044/2026-CHC',
+		title: 'Ação Civil Pública contra a Frase “Vou Ver e Te Aviso”',
+		parties: 'Autor: Conselho Supremo • Juiz: Água Gelada',
+		verdict: 'LIMINAR ATIVA',
+		verdictTone: 'red',
+		summary:
+			'“Fica terminantemente proibida a utilização da expressão evasiva ‘vou ver e te aviso’ no chat oficial, sob pena de intimação imediata e obrigação de pagar a rodada de salgados.”',
+	},
+];
+
+const staffRows = [
+	{
+		name: 'Texano',
+		role: 'Diretor Executivo de TI',
+		regime: 'Mandato Vitalício (Root)',
+		salary: 'Sigiloso (Alto)',
+		vacation: 'Quando quiser',
+		status: 'Imunidade de Sistema',
+		tone: 'cyan',
+	},
+	{
+		name: 'Água Gelada',
+		role: 'Juiz Supremo',
+		regime: 'Magistratura Perpétua',
+		salary: 'Honorários em Respeito',
+		vacation: 'Recesso Forense',
+		status: 'Foro Privilegiado',
+		tone: 'amber',
+	},
+	{
+		name: 'Koppa',
+		role: 'Biólogo Chefe',
+		regime: 'Dedicação Científica',
+		salary: 'Bolsa de Pesquisa C.H.C.',
+		vacation: 'Em Expedição',
+		status: 'Licença Ambiental Ativa',
+		tone: 'emerald',
+	},
+	{
+		name: 'Miranda',
+		role: 'Ministro da Agricultura',
+		regime: 'Safra & Entressafra',
+		salary: 'Pago em Sacas de Soja',
+		vacation: 'Só na Entressafra',
+		status: 'Agro é CHC',
+		tone: 'pink',
+	},
+];
+
+const classifiedDocs = [
+	{
+		id: 'doc-1',
+		code: 'SIGILO-100A/01',
+		title: 'Planilha Real de Quem Mais Atrasa nos Rolês',
+		authority: 'Bloqueado por Liminar do Juiz Água Gelada',
+		reason: 'A divulgação desta planilha causaria colapso diplomático imediato entre os 4 membros. Sigilo prorrogado por mais 100 anos.',
+	},
+	{
+		id: 'doc-2',
+		code: 'SIGILO-100A/02',
+		title: 'Localização Secreta da Fazenda & Lucro Real da Safra do Miranda',
+		authority: 'Bloqueado pelo Ministério da Agricultura + Firewall do Texano',
+		reason: 'Dados estratégicos do agronegócio da Confraria. Qualquer tentativa de consulta resultará em embargo imediato da colheita.',
+	},
+	{
+		id: 'doc-3',
+		code: 'SIGILO-100A/03',
+		title: 'Caderno de Campo do Koppa: Classificação Biológica dos Amigos',
+		authority: 'Restrito ao Comitê de Ética Ambiental',
+		reason: 'Contém nomes científicos ofensivos demais para o público geral e gráficos sobre a migração do grupo até a lanchonete.',
+	},
+	{
+		id: 'doc-4',
+		code: 'SIGILO-100A/04',
+		title: 'Minutas de Sentenças Pré-Prontas do Juiz Água Gelada',
+		authority: 'Segredo de Justiça — Grau Máximo',
+		reason: 'O Meritíssimo já possui 42 sentenças prontas antes mesmo de ouvir os argumentos da defesa. Tentativa de leitura registrada nos autos.',
+	},
+];
+---
+
+<!doctype html>
+<html lang="pt-BR">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<meta name="robots" content="noindex, nofollow" />
+		<title>C.H.C. — Culminância Hedônica da Confraria | Portal Oficial</title>
+		<meta
+			name="description"
+			content="Portal oficial da Culminância Hedônica da Confraria: Texano (Diretor de TI), Água Gelada (Juiz), Koppa (Biólogo) e Miranda (Ministro da Agricultura). Gerador de convocações, roleta oficial e Portal da Transparência."
+		/>
+		<meta property="og:type" content="website" />
+		<meta property="og:title" content="C.H.C. — Culminância Hedônica da Confraria" />
+		<meta
+			property="og:description"
+			content="Portal Oficial da Confraria: Texano, Água Gelada, Koppa e Miranda. Acesse o Portal da Transparência, a Roleta de Decisões e o Sistema de Convocações."
+		/>
+		<meta property="og:image" content={ogImageUrl} />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="theme-color" content="#070414" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap"
+			rel="stylesheet"
+		/>
+	</head>
+	<body>
+		<!-- Ambient Neon Background (matching the emblem palette) -->
+		<div class="bg-canvas" aria-hidden="true">
+			<div class="grid-overlay"></div>
+			<div class="orb orb-cyan"></div>
+			<div class="orb orb-pink"></div>
+			<div class="orb orb-amber"></div>
+		</div>
+
+		<!-- Top Institutional Bar -->
+		<div class="gov-strip">
+			<div class="container gov-strip-inner">
+				<span>🏛️ REPÚBLICA FEDERATIVA DA RESENHA • PORTAL OFICIAL DA C.H.C.</span>
+				<span class="gov-strip-right">QUÓRUM ATUAL: 4/4 • SAFRA DE RESENHA: RECORDE</span>
+			</div>
+		</div>
+
+		<!-- Navbar -->
+		<header class="navbar">
+			<div class="container nav-inner">
+				<a href="#topo" class="brand">
+					<span class="brand-crest">C.H.C.</span>
+					<span class="brand-full">
+						<strong>Confraria</strong>
+						<small>Portal Oficial</small>
+					</span>
+				</a>
+
+				<nav class="nav-links" aria-label="Seções do portal">
+					<a href="#membros">Organograma</a>
+					<a href="#convocacoes">Convocações</a>
+					<a href="#roleta">Roleta</a>
+					<a href="#ouvidoria">Ouvidoria</a>
+					<a href="#carteirinha">Carteirinha</a>
+					<a href="#transparencia">Transparência</a>
+				</nav>
+
+				<div class="nav-actions">
+					<button type="button" class="btn-primary btn-sm js-open-modal">
+						📝 Pedir Vaga
+					</button>
+				</div>
+			</div>
+		</header>
+
+		<main id="topo">
+			<!-- HERO -->
+			<section class="hero">
+				<div class="container hero-grid">
+					<div class="hero-copy">
+						<div class="status-pill">
+							<span class="pulse-dot"></span>
+							<span>INSTITUIÇÃO ATIVA • SEDE EM LOCAL INCERTO</span>
+						</div>
+
+						<h1 class="hero-title">
+							Culminância Hedônica da <span class="gradient-text">Confraria</span>
+						</h1>
+
+						<p class="hero-motto">
+							“Unidos pela resenha, regidos pela burocracia fictícia e sustentados pelo Agro e pela TI.”
+						</p>
+
+						<p class="hero-desc">
+							Bem-vindo ao portal oficial dos 4 amigos que se reúnem exclusivamente para zoar com
+							rigor institucional: um <strong>Diretor Executivo de TI</strong>, um <strong>Juiz</strong>,
+							um <strong>Biólogo</strong> e o <strong>Agrícola da Confraria</strong>.
+						</p>
+
+						<div class="hero-actions">
+							<a href="#convocacoes" class="btn-primary btn-lg">
+								📢 Emitir Convocação Oficial
+							</a>
+							<a href="#transparencia" class="btn-outline btn-lg">
+								🏛️ Portal da Transparência
+							</a>
+							<button type="button" class="btn-subtle btn-lg js-open-modal">
+								📝 Pedir Vaga
+							</button>
+						</div>
+
+						<div class="hero-quick-stats">
+							<div>
+								<strong>04</strong>
+								<span>Ministérios Ativos</span>
+							</div>
+							<div>
+								<strong>420</strong>
+								<span>Sacas de Resenha</span>
+							</div>
+							<div>
+								<strong>100%</strong>
+								<span>Sem Direito a Recurso</span>
+							</div>
+						</div>
+					</div>
+
+					<div class="hero-visual">
+						<figure class="emblem-frame">
+							<div class="emblem-inner">
+								<Image
+									src={chcLogo}
+									alt="Brasão ilustrativo oficial da Culminância Hedônica da Confraria sob céu estrelado e letreiros neon"
+									class="hero-img"
+									loading="eager"
+									decoding="async"
+								/>
+							</div>
+							<figcaption class="emblem-caption">
+								<span>🖼️ Acervo Histórico Oficial da C.H.C.</span>
+								<span class="caption-tag">TOMBADO PELO CONSELHO</span>
+							</figcaption>
+						</figure>
+					</div>
+				</div>
+			</section>
+
+			<!-- MARQUEE -->
+			<div class="marquee-wrap" aria-hidden="true">
+				<div class="marquee-track">
+					{[...marqueeItems, ...marqueeItems].map((item) => (
+						<span class="marquee-item">
+							<span class="marquee-sep">✦</span>
+							{item}
+						</span>
+					))}
+				</div>
+			</div>
+
+			<!-- ORGANOGRAMA / OS 4 MEMBROS -->
+			<section id="membros" class="section">
+				<div class="container">
+					<div class="section-head">
+						<span class="eyebrow">👥 ALTO ESCALÃO &amp; HIERARQUIA</span>
+						<h2 class="section-title">
+							Organograma Oficial da <span class="gradient-text">Confraria</span>
+						</h2>
+						<p class="section-sub">
+							Cada integrante comanda seu próprio ministério no caos organizado do grupo — um manda no
+							servidor, um julga, um estuda a fauna e um toca o agronegócio.
+						</p>
+					</div>
+
+					<div class="members-grid">
+						{members.map((m) => (
+							<article class={`panel member-card accent-${m.accent}`}>
+								<div class="member-top">
+									<div class="member-emoji">{m.emoji}</div>
+									<span class="role-badge">{m.badge}</span>
+								</div>
+
+								<h3 class="member-name">{m.name}</h3>
+								<div class="member-role">{m.role}</div>
+								<div class="member-dept">{m.dept}</div>
+
+								<p class="member-bio">{m.bio}</p>
+
+								<ul class="perk-list">
+									{m.perks.map((perk) => (
+										<li>▸ {perk}</li>
+									))}
+								</ul>
+
+								<div class="member-status">
+									<span class="status-dot"></span>
+									<span>{m.status}</span>
+								</div>
+							</article>
+						))}
+					</div>
+				</div>
+			</section>
+
+			<!-- GERADOR OFICIAL DE CONVOCAÇÕES (APRIMORADO) -->
+			<section id="convocacoes" class="section">
+				<div class="container">
+					<div class="convocacao-shell">
+						<div class="section-head compact">
+							<span class="eyebrow">📢 SICI-CHC • SISTEMA INTEGRADO DE CONVOCAÇÕES</span>
+							<h2 class="section-title">
+								Gerador Oficial de <span class="gradient-text">Convocações &amp; Intimações</span>
+							</h2>
+							<p class="section-sub">
+								Precisa chamar o pessoal pro rolê com o peso de uma repartição pública? Preencha os
+								campos, gere o documento oficial protocolado e mande direto no WhatsApp.
+							</p>
+						</div>
+
+						<div class="convocacao-form">
+							<div class="field">
+								<label for="conv-autor">Autoridade Emissora</label>
+								<select id="conv-autor" class="input-ctrl">
+									<option value="conselho">🏛️ Plenário Completo (Os 4)</option>
+									<option value="texano">💻 Texano — Diretor Executivo de TI</option>
+									<option value="agua">⚖️ Água Gelada — Juiz da Confraria</option>
+									<option value="koppa">🧬 Koppa — Biólogo Chefe</option>
+									<option value="miranda">🚜 Miranda — Ministro da Agricultura</option>
+								</select>
+							</div>
+
+							<div class="field">
+								<label for="conv-tipo">Natureza do Documento</label>
+								<select id="conv-tipo" class="input-ctrl">
+									<option value="intimacao">⚖️ Mandado de Intimação Judicial</option>
+									<option value="chamado">💻 Chamado de TI Prioridade P0</option>
+									<option value="expedicao">🧬 Relatório de Expedição Biológica</option>
+									<option value="safra">🚜 Boletim Agroclimático &amp; Safra</option>
+									<option value="resenha">📢 Convocação Geral de Resenha</option>
+								</select>
+							</div>
+
+							<div class="field">
+								<label for="conv-motivo">Pauta / Tipo de Rolê</label>
+								<select id="conv-motivo" class="input-ctrl">
+									<option value="resenha">Jogar conversa fora e rir de besteira</option>
+									<option value="lanche">Lanche / Pizza / Comer alguma coisa</option>
+									<option value="jogos">Sessão de jogos ou call no Discord</option>
+									<option value="colheita">Inspeção da safra &amp; colheita de resenha</option>
+									<option value="emergencia">Assunto urgentíssimo que não pode esperar</option>
+								</select>
+							</div>
+
+							<div class="field">
+								<label for="conv-quando">Dia / Horário <span class="opt">(opcional)</span></label>
+								<input
+									id="conv-quando"
+									type="text"
+									class="input-ctrl"
+									placeholder="Ex: Hoje às 20h (ou deixe vazio)"
+								/>
+							</div>
+
+							<div class="field">
+								<label for="conv-onde">Local / Ponto de Encontro <span class="opt">(opcional)</span></label>
+								<input
+									id="conv-onde"
+									type="text"
+									class="input-ctrl"
+									placeholder="Ex: Lanchonete, praça, Discord..."
+								/>
+							</div>
+
+							<div class="field field-btn">
+								<button type="button" id="btn-gerar-conv" class="btn-primary btn-block">
+									📜 Emitir Documento Oficial
+								</button>
+							</div>
+						</div>
+
+						<div class="doc-preview">
+							<div class="doc-bar">
+								<span class="mono" id="doc-protocol">PROT. CHC-AGUARDANDO EMISSÃO</span>
+								<span class="doc-stamp-pill" id="doc-stamp">PRONTO</span>
+							</div>
+
+							<div class="doc-body" id="doc-output" aria-live="polite">
+								<p class="doc-placeholder">
+									Escolha a autoridade emissora e clique em <strong>“📜 Emitir Documento Oficial”</strong>
+									para gerar uma convocação formalíssima pronta para colar no grupo.
+								</p>
+							</div>
+
+							<div class="doc-actions">
+								<button type="button" id="btn-copiar-conv" class="btn-outline btn-sm" disabled>
+									📋 Copiar para o WhatsApp
+								</button>
+								<button type="button" id="btn-variacao-conv" class="btn-subtle btn-sm" disabled>
+									🔄 Outra Redação
+								</button>
+								<span id="copy-msg" class="copy-msg" aria-live="polite"></span>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- ROLETA FÍSICA DE GOLPE DA CONFRARIA -->
+			<section id="roleta" class="section">
+				<div class="container">
+					<div class="section-head">
+						<span class="eyebrow">🎰 100% HONESTA • AUDITADA PELO DIRETOR TEXANO</span>
+						<h2 class="section-title">
+							Roleta Oficial <span class="gradient-text">“Sem Manipulação”</span>
+						</h2>
+						<p class="section-sub">
+							Gire nossa roleta física de altíssima precisão e teste sua sorte! Qualquer semelhança
+							com roleta de golpe com peso escondido é mera coincidência estatística.
+						</p>
+					</div>
+
+					<div class="panel roulette-box">
+						<div class="roulette-modes" role="tablist" aria-label="Modos da roleta">
+							<button type="button" class="mode-btn active" data-mode="culpa" role="tab" aria-selected="true">
+								🎯 Quem paga / leva a culpa
+							</button>
+							<button type="button" class="mode-btn" data-mode="clima" role="tab" aria-selected="false">
+								🌦️ Previsão do Agro
+							</button>
+							<button type="button" class="mode-btn" data-mode="tribunal" role="tab" aria-selected="false">
+								⚖️ Recurso no Tribunal
+							</button>
+						</div>
+
+						<div class="roulette-layout">
+							<!-- REAL SPINNING WHEEL -->
+							<div class="wheel-column">
+								<div class="wheel-wrap">
+									<div class="wheel-pointer" id="wheel-pointer" aria-hidden="true">
+										<svg width="36" height="44" viewBox="0 0 36 44" fill="none">
+											<path d="M18 42L4 12C2 7 6 2 11 2H25C30 2 34 7 32 12L18 42Z" fill="#ffb800" stroke="#070414" stroke-width="3" />
+											<circle cx="18" cy="13" r="5" fill="#070414" />
+										</svg>
+									</div>
+
+									<svg id="wheel-svg" class="wheel-svg" viewBox="0 0 440 440" role="img" aria-label="Roleta giratória oficial da Confraria">
+										<!-- Outer Bezel -->
+										<circle cx="220" cy="220" r="214" fill="#120b2e" stroke="url(#bezelGrad)" stroke-width="6" />
+										<defs>
+											<linearGradient id="bezelGrad" x1="0" y1="0" x2="440" y2="440" gradientUnits="userSpaceOnUse">
+												<stop offset="0%" stop-color="#00f0ff" />
+												<stop offset="50%" stop-color="#ff2e93" />
+												<stop offset="100%" stop-color="#ffb800" />
+											</linearGradient>
+										</defs>
+
+										<!-- Rim Lights -->
+										<g id="wheel-lights"></g>
+
+										<!-- Rotating Rotor -->
+										<g id="wheel-rotor" transform="rotate(0 220 220)">
+											<g id="wheel-slices"></g>
+											<g id="wheel-pegs"></g>
+										</g>
+
+										<!-- Center Hub -->
+										<circle cx="220" cy="220" r="38" fill="#090517" stroke="#ffb800" stroke-width="4" />
+										<circle cx="220" cy="220" r="28" fill="url(#bezelGrad)" opacity="0.25" />
+									</svg>
+
+									<button type="button" id="wheel-center-btn" class="wheel-center-btn" aria-label="Girar roleta">
+										GIRAR
+									</button>
+								</div>
+							</div>
+
+							<!-- RESULT & FAKE AUDIT SIDEBAR -->
+							<div class="wheel-info">
+								<div class="roulette-stage">
+									<div class="roulette-label" id="roulette-mode-label">SORTEIO IMPARCIAL DE RESPONSABILIDADE</div>
+									<div class="roulette-display" id="roulette-display">CLIQUE PARA GIRAR</div>
+									<p class="roulette-note" id="roulette-note">
+										8 opções igualmente prováveis*. Gire e torça para cair na fatia verde!
+									</p>
+								</div>
+
+								<div class="roulette-actions">
+									<button type="button" id="btn-spin" class="btn-primary btn-lg btn-block">
+										🎲 Girar Roleta Oficial
+									</button>
+									<button type="button" id="btn-audit-wheel" class="btn-subtle btn-sm btn-block">
+										🔍 Auditar se tem imã na roleta
+									</button>
+								</div>
+
+								<div id="audit-msg" class="audit-msg" hidden></div>
+
+								<div class="coincidence-board">
+									<div class="coinc-item">
+										<span>Giros</span>
+										<strong id="stat-spins" class="mono">0</strong>
+									</div>
+									<div class="coinc-item">
+										<span>Texano / Verde</span>
+										<strong id="stat-good" class="mono green">0</strong>
+									</div>
+									<div class="coinc-item">
+										<span>“Escorregou”</span>
+										<strong id="stat-rigged" class="mono pink">0</strong>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- OUVIDORIA OFICIAL & BOTÃO DE PÂNICO DO TI -->
+			<section id="ouvidoria" class="section">
+				<div class="container">
+					<div class="section-head">
+						<span class="eyebrow">📬 CORREGEDORIA &amp; CONTROLE DE CRISE</span>
+						<h2 class="section-title">
+							Ouvidoria Oficial &amp; <span class="gradient-text">Botão de Pânico</span>
+						</h2>
+						<p class="section-sub">
+							Quer denunciar um integrante por atraso ou sumiço? Protocole aqui — ou acione o protocolo
+							de emergência da Diretoria de TI caso o Texano esteja perdendo no argumento.
+						</p>
+					</div>
+
+					<div class="ouvidoria-grid">
+						<!-- PAINEL 1: OUVIDORIA / DENÚNCIAS -->
+						<div class="panel ouvidoria-card">
+							<div class="card-kicker">⚖️ DENÚNCIA FORMAL AO CONSELHO</div>
+							<h3 class="card-h3">Delate um Integrante da C.H.C.</h3>
+							<p class="card-p">
+								Sua queixa será analisada imediatamente pelos sistemas jurídicos e tecnológicos da Confraria.
+							</p>
+
+							<div class="ouv-form">
+								<div class="field">
+									<label for="ouv-alvo">Quem você quer denunciar?</label>
+									<select id="ouv-alvo" class="input-ctrl">
+										<option value="texano">💻 Texano — Diretor Executivo de TI</option>
+										<option value="agua">⚖️ Água Gelada — Juiz da Confraria</option>
+										<option value="koppa">🧬 Koppa — Biólogo Chefe</option>
+										<option value="miranda">🚜 Miranda — Ministro da Agricultura</option>
+									</select>
+								</div>
+
+								<div class="field">
+									<label for="ouv-crime">Infração Cometida</label>
+									<select id="ouv-crime" class="input-ctrl">
+										<option value="Mandou “vou ver e te aviso” no grupo">Mandou “vou ver e te aviso” no grupo</option>
+										<option value="Chegou 45 minutos atrasado no rolê">Chegou 45 minutos atrasado no rolê</option>
+										<option value="Visualizou o grupo e sumiu por 3 dias">Visualizou o grupo e sumiu por 3 dias</option>
+										<option value="Inventou desculpa esfarrapada para furar">Inventou desculpa esfarrapada para furar</option>
+										<option value="Tentou encerrar a resenha cedo demais">Tentou encerrar a resenha cedo demais</option>
+									</select>
+								</div>
+
+								<div class="field">
+									<label for="ouv-detalhe">Provas / Relato <span class="opt">(opcional)</span></label>
+									<input
+										id="ouv-detalhe"
+										type="text"
+										class="input-ctrl"
+										placeholder="Ex: Prometeu chegar às 20h e nem saiu de casa..."
+										maxlength="120"
+									/>
+								</div>
+
+								<button type="button" id="btn-denunciar" class="btn-primary btn-block">
+									⚖️ Protocolar Denúncia Oficial
+								</button>
+							</div>
+
+							<div id="ouv-result" class="ouv-result" hidden aria-live="polite">
+								<div class="ouv-res-top">
+									<span id="ouv-badge" class="pill tone-red">DESPACHO</span>
+									<span id="ouv-prot" class="mono"></span>
+								</div>
+								<h4 id="ouv-res-title"></h4>
+								<p id="ouv-res-body"></p>
+								<div class="ouv-res-actions">
+									<button type="button" id="btn-copiar-denuncia" class="btn-outline btn-sm">
+										📋 Copiar Despacho pro WhatsApp
+									</button>
+									<span id="ouv-copy-msg" class="copy-msg"></span>
+								</div>
+							</div>
+						</div>
+
+						<!-- PAINEL 2: BOTÃO DE PÂNICO DO DIRETOR DE TI -->
+						<div class="panel panic-card">
+							<div class="card-kicker pink">🚨 USO EXCLUSIVO DA DIRETORIA DE TI</div>
+							<h3 class="card-h3">Botão de Pânico do Texano</h3>
+							<p class="card-p">
+								Acione apenas em caso de emergência extrema: quando o Diretor de TI estiver prestes a
+								perder uma discussão no grupo e precisar “derrubar o sistema por instabilidade técnica”.
+							</p>
+
+							<div class="hazard-box">
+								<button type="button" id="btn-panic" class="panic-btn">
+									<span class="panic-emoji">🚨</span>
+									<span class="panic-label">DERRUBAR SERVIDOR</span>
+									<small>PERDENDO NO ARGUMENTO</small>
+								</button>
+							</div>
+
+							<div class="panic-stats">
+								<div>
+									<span>Quedas “acidentais” hoje</span>
+									<strong id="panic-count" class="mono">0</strong>
+								</div>
+								<div>
+									<span>Logs sobreviventes</span>
+									<strong class="mono pink">0 KB</strong>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- DESCULPÔMETRO DE ATRASO & VOTAÇÃO "DEMOCRÁTICA" -->
+			<section id="desculpometro" class="section">
+				<div class="container">
+					<div class="section-head">
+						<span class="eyebrow">🎭 UTILIDADE PÚBLICA &amp; DEMOCRACIA DIRIGIDA</span>
+						<h2 class="section-title">
+							Desculpômetro &amp; <span class="gradient-text">Urna Eletrônica do TI</span>
+						</h2>
+						<p class="section-sub">
+							Vai atrasar pro rolê? Gere uma desculpa técnica à altura do seu ministério — e aproveite
+							para votar livremente na enquete 100% democrática da Confraria.
+						</p>
+					</div>
+
+					<div class="duo-grid">
+						<!-- DESCULPÔMETRO -->
+						<div class="panel tool-card">
+							<div class="card-kicker">⏱️ SIMULADOR OFICIAL DE ATRASO</div>
+							<h3 class="card-h3">Desculpômetro da C.H.C.</h3>
+							<p class="card-p">
+								Arraste os minutos de atraso e descubra seu nível de perigo perante o Juiz Água Gelada.
+							</p>
+
+							<div class="ouv-form">
+								<div class="field">
+									<label for="desc-quem">Quem está atrasado?</label>
+									<select id="desc-quem" class="input-ctrl">
+										<option value="texano">💻 Texano — Diretor de TI</option>
+										<option value="agua">⚖️ Água Gelada — Juiz</option>
+										<option value="koppa">🧬 Koppa — Biólogo</option>
+										<option value="miranda">🚜 Miranda — Agricultura</option>
+									</select>
+								</div>
+
+								<div class="field">
+									<div class="slider-head">
+										<label for="desc-min">Tempo de atraso estimado</label>
+										<strong id="desc-min-val" class="mono cyan-txt">30 min</strong>
+									</div>
+									<input id="desc-min" type="range" min="0" max="120" step="5" value="30" class="slop-range" />
+									<div id="desc-risk" class="risk-meter risk-mid">
+										🟠 Risco de Intimação Judicial — Água Gelada já está esquentando o martelo.
+									</div>
+								</div>
+
+								<button type="button" id="btn-gerar-desculpa" class="btn-primary btn-block">
+									🎭 Gerar Desculpa Profissional
+								</button>
+							</div>
+
+							<div id="desc-output" class="ouv-result" hidden aria-live="polite">
+								<div class="ouv-res-top">
+									<span class="pill tone-amber">DESCULPA HOMOLOGADA</span>
+									<span id="desc-prob" class="mono">Credibilidade: 12%</span>
+								</div>
+								<p id="desc-text"></p>
+								<div class="ouv-res-actions">
+									<button type="button" id="btn-copiar-desculpa" class="btn-outline btn-sm">
+										📋 Copiar pro WhatsApp
+									</button>
+									<span id="desc-copy-msg" class="copy-msg"></span>
+								</div>
+							</div>
+						</div>
+
+						<!-- VOTAÇÃO "DEMOCRÁTICA" -->
+						<div class="panel tool-card">
+							<div class="card-kicker pink">📊 PLEBISCITO OFICIAL • APURAÇÃO EM TEMPO REAL</div>
+							<h3 class="card-h3">Quem manda de verdade na C.H.C.?</h3>
+							<p class="card-p">
+								Exerça seu direito ao voto! Apuração eletrônica transparente hospedada nos servidores do Texano.
+							</p>
+
+							<div class="poll-list" id="poll-list">
+								<div class="poll-row">
+									<div class="poll-top">
+										<span>💻 Texano (Diretor de TI)</span>
+										<strong id="pct-texano" class="mono cyan-txt">100%</strong>
+									</div>
+									<div class="poll-track">
+										<div id="bar-texano" class="poll-fill cyan" style="width: 100%"></div>
+									</div>
+								</div>
+
+								<div class="poll-row">
+									<div class="poll-top">
+										<span>⚖️ Água Gelada (Juiz)</span>
+										<strong id="pct-agua" class="mono">0%</strong>
+									</div>
+									<div class="poll-track">
+										<div id="bar-agua" class="poll-fill amber" style="width: 0%"></div>
+									</div>
+								</div>
+
+								<div class="poll-row">
+									<div class="poll-top">
+										<span>🧬 Koppa (Biólogo)</span>
+										<strong id="pct-koppa" class="mono">0%</strong>
+									</div>
+									<div class="poll-track">
+										<div id="bar-koppa" class="poll-fill emerald" style="width: 0%"></div>
+									</div>
+								</div>
+
+								<div class="poll-row">
+									<div class="poll-top">
+										<span>🚜 Miranda (Agricultura)</span>
+										<strong id="pct-miranda" class="mono">0%</strong>
+									</div>
+									<div class="poll-track">
+										<div id="bar-miranda" class="poll-fill pink" style="width: 0%"></div>
+									</div>
+								</div>
+							</div>
+
+							<div class="vote-btns">
+								<button type="button" class="btn-outline btn-sm js-vote" data-vote="texano">Votar: Texano</button>
+								<button type="button" class="btn-outline btn-sm js-vote" data-vote="agua">Votar: Água Gelada</button>
+								<button type="button" class="btn-outline btn-sm js-vote" data-vote="koppa">Votar: Koppa</button>
+								<button type="button" class="btn-outline btn-sm js-vote" data-vote="miranda">Votar: Miranda</button>
+							</div>
+
+							<div id="poll-log" class="poll-log">
+								🗳️ Total de votos computados: <strong id="poll-total">1</strong> • Urna 100% auditada pelo Texano.
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- EMITIDOR DE CARTEIRINHA OFICIAL DA C.H.C. (DOWNLOAD PNG) -->
+			<section id="carteirinha" class="section">
+				<div class="container">
+					<div class="section-head">
+						<span class="eyebrow">🪪 CREDENCIAL OFICIAL PLASTIFICADA</span>
+						<h2 class="section-title">
+							Emita sua <span class="gradient-text">Carteirinha da Confraria</span>
+						</h2>
+						<p class="section-sub">
+							Gere a credencial oficial de qualquer um dos 4 Ministros — ou emita uma carteirinha de
+							visitante sem direito a voto e baixe em PNG para mandar no grupo.
+						</p>
+					</div>
+
+					<div class="panel id-shell">
+						<div class="id-controls">
+							<div class="field">
+								<label for="id-preset">Selecionar Titular</label>
+								<select id="id-preset" class="input-ctrl">
+									<option value="texano">💻 Texano — Diretor Executivo de TI</option>
+									<option value="agua">⚖️ Água Gelada — Juiz da Confraria</option>
+									<option value="koppa">🧬 Koppa — Biólogo Chefe</option>
+									<option value="miranda">🚜 Miranda — Ministro da Agricultura</option>
+									<option value="visitante">👀 Visitante (Sem Vaga / Provisório)</option>
+								</select>
+							</div>
+
+							<div class="field" id="id-custom-wrap" hidden>
+								<label for="id-custom-name">Seu Nome (Visitante)</label>
+								<input
+									id="id-custom-name"
+									type="text"
+									class="input-ctrl"
+									placeholder="Digite seu nome..."
+									maxlength="28"
+								/>
+							</div>
+
+							<button type="button" id="btn-download-id" class="btn-primary btn-lg btn-block">
+								⬇️ Baixar Carteirinha (PNG)
+							</button>
+							<p class="id-hint">
+								*Apresente esta credencial na mesa da lanchonete para receber exatamente 0% de desconto.
+							</p>
+						</div>
+
+						<!-- LIVE ID CARD PREVIEW -->
+						<div class="id-preview-wrap">
+							<div id="id-card-preview" class="chc-id-card tone-cyan-card">
+								<div class="id-card-header">
+									<div>
+										<span class="id-org">REPÚBLICA FEDERATIVA DA RESENHA</span>
+										<strong>CULMINÂNCIA HEDÔNICA DA CONFRARIA</strong>
+									</div>
+									<span id="id-reg" class="mono id-reg">REG. CHC-001</span>
+								</div>
+
+								<div class="id-card-body">
+									<div id="id-avatar" class="id-avatar">💻</div>
+									<div class="id-fields">
+										<div class="id-field-label">TITULAR</div>
+										<div id="id-name" class="id-name">Texano</div>
+										<div class="id-field-label">MINISTÉRIO / CARGO</div>
+										<div id="id-role" class="id-role">Diretor Executivo de TI</div>
+										<div class="id-meta-grid">
+											<div>
+												<span class="id-field-label">PODER ESPECIAL</span>
+												<strong id="id-power">Acesso Root &amp; Botão de Pânico</strong>
+											</div>
+											<div>
+												<span class="id-field-label">VALIDADE</span>
+												<strong id="id-valid">Vitalícia</strong>
+											</div>
+										</div>
+									</div>
+								</div>
+
+								<div class="id-card-footer">
+									<div class="fake-barcode" aria-hidden="true"></div>
+									<span id="id-stamp" class="id-stamp">MEMBRO VITALÍCIO</span>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- MURAL DE CONQUISTAS & TROFÉUS -->
+			<section id="conquistas" class="section">
+				<div class="container">
+					<div class="section-head">
+						<span class="eyebrow">🏆 SALA DE TROFÉUS DA C.H.C.</span>
+						<h2 class="section-title">
+							Conquistas &amp; <span class="gradient-text">Feitos Históricos</span>
+						</h2>
+					</div>
+
+					<div class="trophies-grid">
+						<article class="panel trophy-card">
+							<div class="trophy-icon">💻</div>
+							<div>
+								<div class="trophy-top">
+									<h3>Caiu Bem na Hora</h3>
+									<span class="pill tone-cyan">DESBLOQUEADA</span>
+								</div>
+								<p><strong>Texano</strong> — Derrubou o servidor misteriosamente 2 segundos antes de perder no argumento.</p>
+							</div>
+						</article>
+
+						<article class="panel trophy-card">
+							<div class="trophy-icon">⚖️</div>
+							<div>
+								<div class="trophy-top">
+									<h3>Mão Pesada do Martelo</h3>
+									<span class="pill tone-amber">DESBLOQUEADA</span>
+								</div>
+								<p><strong>Água Gelada</strong> — Indeferiu 44 recursos consecutivos sem ler a segunda linha da defesa.</p>
+							</div>
+						</article>
+
+						<article class="panel trophy-card">
+							<div class="trophy-icon">🧬</div>
+							<div>
+								<div class="trophy-top">
+									<h3>Darwin da Lanchonete</h3>
+									<span class="pill tone-emerald">DESBLOQUEADA</span>
+								</div>
+								<p><strong>Koppa</strong> — Catalogou os outros 3 integrantes como espécies exóticas durante um lanche.</p>
+							</div>
+						</article>
+
+						<article class="panel trophy-card">
+							<div class="trophy-icon">🚜</div>
+							<div>
+								<div class="trophy-top">
+									<h3>Oráculo da Safra</h3>
+									<span class="pill tone-pink">DESBLOQUEADA</span>
+								</div>
+								<p><strong>Miranda</strong> — Acordou às 5h da manhã e previu chuva pro rolê pela 12ª vez seguida.</p>
+							</div>
+						</article>
+
+						<article class="panel trophy-card locked">
+							<div class="trophy-icon">🔒</div>
+							<div>
+								<div class="trophy-top">
+									<h3>Texano Pagou na Roleta</h3>
+									<span class="pill tone-red">0.00% OBTIVERAM</span>
+								</div>
+								<p>Conquista estatisticamente impossível. Desbloqueie vencendo o campo magnético da fatia verde.</p>
+							</div>
+						</article>
+
+						<article class="panel trophy-card locked">
+							<div class="trophy-icon">🔒</div>
+							<div>
+								<div class="trophy-top">
+									<h3>Todos Chegaram no Horário</h3>
+									<span class="pill tone-red">0.00% OBTIVERAM</span>
+								</div>
+								<p>Evento mitológico jamais documentado em ata, foto ou relatório de campo do Biólogo Koppa.</p>
+							</div>
+						</article>
+					</div>
+				</div>
+			</section>
+
+			<!-- PORTAL DA TRANSPARÊNCIA -->
+			<section id="transparencia" class="section">
+				<div class="container">
+					<div class="section-head">
+						<span class="eyebrow">🏛️ LEI DE ACESSO À ZOEIRA • LEI Nº 004/CHC</span>
+						<h2 class="section-title">
+							Portal da <span class="gradient-text">Transparência</span>
+						</h2>
+						<p class="section-sub">
+							Acompanhe em tempo real os gastos duvidosos, as sentenças do Juiz Água Gelada, o quadro
+							de ministros e os arquivos protegidos por sigilo de 100 anos.
+						</p>
+					</div>
+
+					<!-- Summary KPIs -->
+					<div class="transp-kpis">
+						<div class="panel kpi-card">
+							<span class="kpi-label">Caixa Atual da Confraria</span>
+							<strong class="kpi-val cyan">R$ 42,50</strong>
+							<small>Auditado em guardanapo</small>
+						</div>
+						<div class="panel kpi-card">
+							<span class="kpi-label">PIB Agrícola da C.H.C.</span>
+							<strong class="kpi-val pink">420 sacas</strong>
+							<small>Safra auditada pelo Miranda</small>
+						</div>
+						<div class="panel kpi-card">
+							<span class="kpi-label">Sentenças Transitadas</span>
+							<strong class="kpi-val amber">44</strong>
+							<small>0 recursos aceitos</small>
+						</div>
+						<div class="panel kpi-card">
+							<span class="kpi-label">Arquivos em Sigilo</span>
+							<strong class="kpi-val emerald">100 anos</strong>
+							<small>Ordem judicial + Firewall</small>
+						</div>
+					</div>
+
+					<!-- Transparency Tabs -->
+					<div class="panel transp-panel">
+						<div class="transp-tabs" role="tablist" aria-label="Abas do Portal da Transparência">
+							<button type="button" class="t-tab active" data-tab="orcamento" role="tab" aria-selected="true">
+								💰 Orçamento &amp; Gastos
+							</button>
+							<button type="button" class="t-tab" data-tab="diario" role="tab" aria-selected="false">
+								⚖️ Diário Oficial &amp; Sentenças
+							</button>
+							<button type="button" class="t-tab" data-tab="servidores" role="tab" aria-selected="false">
+								📋 Quadro de Servidores
+							</button>
+							<button type="button" class="t-tab" data-tab="sigilo" role="tab" aria-selected="false">
+								🔒 Sigilo de 100 Anos
+							</button>
+						</div>
+
+						<!-- TAB 1: ORÇAMENTO -->
+						<div class="t-content active" data-panel="orcamento">
+							<div class="table-scroll">
+								<table class="data-table">
+									<thead>
+										<tr>
+											<th>Empenho</th>
+											<th>Descrição da Despesa</th>
+											<th>Responsável</th>
+											<th>Valor</th>
+											<th>Situação</th>
+										</tr>
+									</thead>
+									<tbody>
+										{expenses.map((row) => (
+											<tr>
+												<td class="mono">{row.code}</td>
+												<td><strong>{row.item}</strong></td>
+												<td>{row.responsible}</td>
+												<td class="mono val-col">{row.value}</td>
+												<td><span class={`pill tone-${row.tone}`}>{row.status}</span></td>
+											</tr>
+										))}
+									</tbody>
+								</table>
+							</div>
+						</div>
+
+						<!-- TAB 2: DIÁRIO OFICIAL & SENTENÇAS -->
+						<div class="t-content" data-panel="diario" hidden>
+							<div class="rulings-grid">
+								{rulings.map((r) => (
+									<article class="ruling-card">
+										<div class="ruling-top">
+											<span class="mono">{r.proc}</span>
+											<span class={`pill tone-${r.verdictTone}`}>{r.verdict}</span>
+										</div>
+										<h3>{r.title}</h3>
+										<div class="ruling-parties">{r.parties}</div>
+										<p>{r.summary}</p>
+									</article>
+								))}
+							</div>
+						</div>
+
+						<!-- TAB 3: QUADRO DE SERVIDORES -->
+						<div class="t-content" data-panel="servidores" hidden>
+							<div class="table-scroll">
+								<table class="data-table">
+									<thead>
+										<tr>
+											<th>Integrante</th>
+											<th>Cargo Oficial</th>
+											<th>Vínculo</th>
+											<th>Remuneração</th>
+											<th>Férias</th>
+											<th>Status</th>
+										</tr>
+									</thead>
+									<tbody>
+										{staffRows.map((s) => (
+											<tr>
+												<td><strong>{s.name}</strong></td>
+												<td>{s.role}</td>
+												<td>{s.regime}</td>
+												<td class="mono">{s.salary}</td>
+												<td>{s.vacation}</td>
+												<td><span class={`pill tone-${s.tone}`}>{s.status}</span></td>
+											</tr>
+										))}
+									</tbody>
+								</table>
+							</div>
+						</div>
+
+						<!-- TAB 4: SIGILO DE 100 ANOS -->
+						<div class="t-content" data-panel="sigilo" hidden>
+							<div class="sigilo-grid">
+								{classifiedDocs.map((doc) => (
+									<article class="sigilo-card">
+										<div class="sigilo-top">
+											<span class="mono">{doc.code}</span>
+											<span class="pill tone-red">🔒 ULTRASECRETO</span>
+										</div>
+										<h3>{doc.title}</h3>
+										<p class="sigilo-auth">{doc.authority}</p>
+										<button
+											type="button"
+											class="btn-outline btn-sm js-break-seal"
+											data-reason={doc.reason}
+											data-target={doc.id}
+										>
+											🔓 Solicitar Quebra de Sigilo
+										</button>
+										<div id={doc.id} class="sigilo-alert" hidden></div>
+									</article>
+								))}
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- CHAMADA FINAL PARA PEDIR VAGA -->
+			<section class="section">
+				<div class="container">
+					<div class="join-banner">
+						<span class="eyebrow-dark">📝 CONCURSO PÚBLICO PERMANENTE (0 VAGAS)</span>
+						<h2>Acha que tem o que é preciso para entrar na C.H.C.?</h2>
+						<p>
+							Protocole seu pedido de ingresso agora mesmo. Sua solicitação passará pelo Miranda, pelo
+							Texano, pelo Koppa e será sumariamente indeferida pelo Juiz Água Gelada.
+						</p>
+						<button type="button" class="btn-white btn-lg js-open-modal">
+							📝 Protocolar Pedido de Vaga
+						</button>
+					</div>
+				</div>
+			</section>
+		</main>
+
+		<!-- FOOTER -->
+		<footer class="footer">
+			<div class="container footer-inner">
+				<div>
+					<div class="footer-brand">C.H.C. — Culminância Hedônica da Confraria</div>
+					<p class="footer-copy">
+						© {new Date().getFullYear()} • Mantido sob supervisão dos 4 Ministérios: TI (Texano), Justiça (Água Gelada), Biologia (Koppa) e Agricultura (Miranda).
+					</p>
+					<p class="footer-copy footer-credit">
+						⚙️ Portal criado a partir da junção de <strong>Inteligência Artificial</strong> e <strong>Burrice Natural</strong>.
+					</p>
+				</div>
+				<div class="footer-tags">
+					<span class="mono-pill">QUÓRUM: 4/4</span>
+					<span class="mono-pill">INSTÂNCIA ÚNICA</span>
+					<span class="mono-pill">LICENÇA AMBIENTAL OK</span>
+					<span class="mono-pill">IA + BURRICE NATURAL</span>
+				</div>
+			</div>
+		</footer>
+
+		<!-- MODAL: PEDIR VAGA (TRAMITAÇÃO BUROCRÁTICA DOS 4 MEMBROS) -->
+		<div id="vaga-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+			<div class="modal-card">
+				<button type="button" class="modal-close js-close-modal" aria-label="Fechar janela">✕</button>
+
+				<!-- STEP 1: FORM -->
+				<div id="modal-form-step">
+					<div class="modal-icon">📝</div>
+					<h3 id="modal-title" class="modal-title">Protocolo de Solicitação de Vaga</h3>
+					<p class="modal-desc">
+						Informe seu nome (ou apelido) para que o processo tramite pelas 4 instâncias oficiais da
+						Culminância Hedônica da Confraria.
+					</p>
+					<div class="modal-input-group">
+						<label for="candidate-name">Nome do Candidato</label>
+						<input
+							id="candidate-name"
+							type="text"
+							class="input-ctrl"
+							placeholder="Ex: Fulano da Silva"
+							maxlength="40"
+						/>
+					</div>
+					<button type="button" id="btn-submit-vaga" class="btn-primary btn-block">
+						📨 Protocolar Processo
+					</button>
+				</div>
+
+				<!-- STEP 2: TRAMITAÇÃO -->
+				<div id="modal-process-step" hidden>
+					<div class="modal-icon spin-soft">🏛️</div>
+					<h3 class="modal-title">Tramitação em Andamento...</h3>
+					<p class="modal-desc" id="tramite-text">Encaminhando ficha para vistoria de campo do Ministro Miranda...</p>
+					<ul class="tramite-log" id="tramite-log"></ul>
+					<div class="progress-track">
+						<div id="tramite-bar" class="progress-bar"></div>
+					</div>
+				</div>
+
+				<!-- STEP 3: SENTENÇA FINAL -->
+				<div id="modal-verdict-step" hidden>
+					<div class="modal-icon reject">⚖️</div>
+					<span class="pill tone-red">SENTENÇA TRANSITADA EM JULGADO</span>
+					<h3 class="modal-title" id="verdict-title">PEDIDO INDEFERIDO</h3>
+					<p class="modal-desc" id="verdict-body"></p>
+					<div class="verdict-stamp">
+						<strong>Despacho Final:</strong> Quórum máximo (4/4) atingido — Texano, Água Gelada, Koppa e Miranda. Sem direito a recurso.
+					</div>
+					<button type="button" class="btn-primary btn-block js-close-modal">
+						Ciente, aceito a decisão do Meritíssimo 😢
+					</button>
+				</div>
+			</div>
+		</div>
+
+		<!-- OVERLAY: QUEDA FAKE DO SERVIDOR (BOTÃO DE PÂNICO DO TEXANO) -->
+		<div id="crash-overlay" class="crash-overlay" hidden role="alertdialog" aria-modal="true" aria-labelledby="crash-title">
+			<div class="crash-box">
+				<div class="crash-code">ERRO 503 • TEXANO_SERVER_PANIC</div>
+				<h2 id="crash-title">⚠️ SERVIDOR FORA DO AR POR MOTIVOS MISTERIOSOS</h2>
+				<p>
+					A conexão com o portal da Confraria foi interrompida no exato segundo em que o
+					<strong>Diretor Executivo de TI (Texano)</strong> estava perdendo uma discussão.
+				</p>
+				<p class="crash-sub">
+					Todos os prints e argumentos contrários dos últimos 15 minutos foram apagados por “falha no cabo de rede”.
+				</p>
+				<div class="crash-timer">
+					Reconectando servidor em <strong id="crash-countdown">5</strong>s...
+				</div>
+				<button type="button" id="btn-close-crash" class="btn-outline btn-sm">
+					Desisto do argumento, pode voltar o site
+				</button>
+			</div>
+		</div>
+
+		<script>
+			// =====================================================
+			// 1. GERADOR OFICIAL DE CONVOCAÇÕES (SICI-CHC)
+			// =====================================================
+			const autorEl = document.getElementById('conv-autor');
+			const tipoEl = document.getElementById('conv-tipo');
+			const motivoEl = document.getElementById('conv-motivo');
+			const quandoEl = document.getElementById('conv-quando');
+			const ondeEl = document.getElementById('conv-onde');
+			const btnGerar = document.getElementById('btn-gerar-conv');
+			const btnCopiar = document.getElementById('btn-copiar-conv');
+			const btnVariacao = document.getElementById('btn-variacao-conv');
+			const docProtocol = document.getElementById('doc-protocol');
+			const docStamp = document.getElementById('doc-stamp');
+			const docOutput = document.getElementById('doc-output');
+			const copyMsg = document.getElementById('copy-msg');
+
+			let currentConvText = '';
+
+			const autorInfo = {
+				conselho: {
+					assinatura: 'Conselho Supremo da C.H.C. (Texano, Água Gelada, Koppa & Miranda)',
+					nota: 'Deliberação unânime das quatro cadeiras vitalícias.',
+				},
+				texano: {
+					assinatura: 'Texano — Diretor Executivo de TI',
+					nota: 'Caso alguém falte, o acesso ao Wi-Fi e ao grupo será revogado sem aviso prévio.',
+				},
+				agua: {
+					assinatura: 'Meritíssimo Água Gelada — Juiz da Confraria',
+					nota: 'O não comparecimento acarretará multa em salgadinhos, sem direito a habeas corpus.',
+				},
+				koppa: {
+					assinatura: 'Koppa — Biólogo Chefe de Campo',
+					nota: 'Presença indispensável para preservação do equilíbrio ecológico da confraria.',
+				},
+				miranda: {
+					assinatura: 'Miranda — Ministro da Agricultura da Confraria',
+					nota: 'Atenção ao horário: amanhã cedo tem lavoura para olhar, não atrasem!',
+				},
+			};
+
+			const motivosTexto = {
+				resenha: 'sessão extraordinária de resenha, conversa fiada e risadas de altíssimo nível',
+				lanche: 'operação estratégica de alimentação (lanche, pizza ou o que o plenário decidir)',
+				jogos: 'rodada oficial de jogos e bate-papo sincronizado',
+				colheita: 'colheita oficial de resenha e inspeção técnica da safra',
+				emergencia: 'deliberação de assunto gravíssimo que certamente poderia ser resolvido em 2 áudios',
+			};
+
+			const templates = {
+				intimacao: [
+					({ motivo, quando, onde, autor }) =>
+						`⚖️ *MANDADO DE INTIMAÇÃO OFICIAL — C.H.C.* ⚖️\n\nPor ordem da Culminância Hedônica da Confraria, ficam *INTIMADOS* Texano, Água Gelada, Koppa e Miranda a comparecerem para: *${motivo}*.\n\n📅 *Quando:* ${quando}\n📍 *Onde:* ${onde}\n\n⚠️ Fica proibida a desculpa “vou ver e te aviso” sob pena de sentença imediata.\n\n✍️ _${autor.assinatura}_\n📌 _${autor.nota}_`,
+					({ motivo, quando, onde, autor }) =>
+						`🏛️ *DIÁRIO OFICIAL DA CONFRARIA — INTIMAÇÃO URGENTE* 🏛️\n\nO Tribunal da Resenha torna pública a convocação obrigatória para *${motivo}*. Recursos, atestados duvidosos e sumiços repentinos serão sumariamente indeferidos.\n\n🗓️ *Data/Hora:* ${quando}\n🗺️ *Local:* ${onde}\n\n✍️ _${autor.assinatura}_\n📌 _${autor.nota}_`,
+				],
+				chamado: [
+					({ motivo, quando, onde, autor }) =>
+						`💻 *CHAMADO DE TI PRIORIDADE P0 — C.H.C.* 💻\n\n🚨 *Incidente Crítico Detectado:* Baixo índice de resenha na infraestrutura do grupo.\n🛠️ *Ação Corretiva:* Reunião presencial/online para *${motivo}*.\n\n⏰ *Janela de Manutenção:* ${quando}\n📍 *Servidor/Local:* ${onde}\n\n✍️ _${autor.assinatura}_\n📌 _${autor.nota}_`,
+					({ motivo, quando, onde, autor }) =>
+						`🖥️ *DEPLOY DE ROLÊ EM PRODUÇÃO — TICKET #CHC* 🖥️\n\nA Diretoria de TI abriu um chamado emergencial convocando Texano, Água Gelada, Koppa e Miranda para *${motivo}*. Não façam rollback dessa presença!\n\n📅 *Horário:* ${quando}\n📍 *Ambiente:* ${onde}\n\n✍️ _${autor.assinatura}_\n📌 _${autor.nota}_`,
+				],
+				expedicao: [
+					({ motivo, quando, onde, autor }) =>
+						`🧬 *BOLETIM DE EXPEDIÇÃO BIOLÓGICA — C.H.C.* 🧬\n\nO Departamento de Biologia informa que os 4 espécimes raros (Texano, Água Gelada, Koppa e Miranda) devem migrar imediatamente para seu habitat natural com foco em *${motivo}*.\n\n🌿 *Horário da Observação:* ${quando}\n🧭 *Bioma / Local:* ${onde}\n\n✍️ _${autor.assinatura}_\n📌 _${autor.nota}_`,
+					({ motivo, quando, onde, autor }) =>
+						`🔬 *LAUDO DE CAMPO — CONVOCAÇÃO ECOLÓGICA* 🔬\n\nPara evitar a extinção da resenha semanal, recomenda-se cientificamente o agrupamento imediato da Confraria para *${motivo}*.\n\n📅 *Quando:* ${quando}\n📍 *Habitat:* ${onde}\n\n✍️ _${autor.assinatura}_\n📌 _${autor.nota}_`,
+				],
+				safra: [
+					({ motivo, quando, onde, autor }) =>
+						`🚜 *BOLETIM AGROCLIMÁTICO & SAFRA — C.H.C.* 🚜\n\nO Ministério da Agricultura atesta solo fértil e janela climática ideal para *${motivo}*. Estacionem os tratores e compareçam!\n\n🌾 *Horário da Colheita:* ${quando}\n📍 *Talhão / Local:* ${onde}\n\n✍️ _${autor.assinatura}_\n📌 _${autor.nota}_`,
+					({ motivo, quando, onde, autor }) =>
+						`🌾 *CONVOCAÇÃO OFICIAL DO AGRO — C.H.C.* 🌾\n\nTexano, Água Gelada, Koppa e Miranda: o Agro não para e a resenha também não! Pauta oficial: *${motivo}*.\n\n📅 *Quando:* ${quando}\n📍 *Local:* ${onde}\n\n✍️ _${autor.assinatura}_\n📌 _${autor.nota}_`,
+				],
+				resenha: [
+					({ motivo, quando, onde, autor }) =>
+						`📢 *CONVOCAÇÃO OFICIAL — CULMINÂNCIA HEDÔNICA DA CONFRARIA* 📢\n\nAtenção, integrantes! Está oficialmente convocada a reunião plenária dos 4 membros para *${motivo}*.\n\n📅 *Quando:* ${quando}\n📍 *Onde:* ${onde}\n\n✅ Confirme respondendo “PRESENTE” no grupo antes que o Juiz Água Gelada abra processo.\n\n✍️ _${autor.assinatura}_\n📌 _${autor.nota}_`,
+					({ motivo, quando, onde, autor }) =>
+						`🌟 *COMUNICADO EXTRAORDINÁRIO DA C.H.C.* 🌟\n\nTexano, Água Gelada, Koppa e Miranda: larguem o que estão fazendo! A pauta oficial de hoje é *${motivo}*.\n\n🗓️ *Horário:* ${quando}\n📍 *Ponto de Encontro:* ${onde}\n\n✍️ _${autor.assinatura}_\n📌 _${autor.nota}_`,
+				],
+			};
+
+			function pickRandom(list) {
+				return list[Math.floor(Math.random() * list.length)];
+			}
+
+			function gerarConvocacao() {
+				if (!docOutput || !docProtocol || !docStamp || !btnCopiar || !btnVariacao) return;
+				const autorKey = autorEl instanceof HTMLSelectElement ? autorEl.value : 'conselho';
+				const tipoKey = tipoEl instanceof HTMLSelectElement ? tipoEl.value : 'intimacao';
+				const motivoKey = motivoEl instanceof HTMLSelectElement ? motivoEl.value : 'resenha';
+				const quandoVal = quandoEl instanceof HTMLInputElement && quandoEl.value.trim()
+					? quandoEl.value.trim()
+					: 'Hoje mesmo (com 35 min de tolerância institucional)';
+				const ondeVal = ondeEl instanceof HTMLInputElement && ondeEl.value.trim()
+					? ondeEl.value.trim()
+					: 'A definir em plenário no grupo';
+
+				const autor = autorInfo[autorKey] || autorInfo.conselho;
+				const motivo = motivosTexto[motivoKey] || motivosTexto.resenha;
+				const tplList = templates[tipoKey] || templates.resenha;
+				const protocolNum = `PROT. CHC-2026/${String(Math.floor(1000 + Math.random() * 9000))}`;
+
+				const rawText = pickRandom(tplList)({ motivo, quando: quandoVal, onde: ondeVal, autor });
+				currentConvText = `${rawText}\n\n🔖 ${protocolNum}`;
+
+				docProtocol.textContent = protocolNum;
+				docStamp.textContent = autorKey === 'miranda' ? 'CARIMBO DO AGRO' : 'PROTOCOLADO';
+				docOutput.innerHTML = '';
+
+				const pre = document.createElement('pre');
+				pre.className = 'doc-text';
+				pre.textContent = currentConvText;
+				docOutput.appendChild(pre);
+
+				btnCopiar.removeAttribute('disabled');
+				btnVariacao.removeAttribute('disabled');
+				if (copyMsg) copyMsg.textContent = '';
+			}
+
+			btnGerar?.addEventListener('click', gerarConvocacao);
+			btnVariacao?.addEventListener('click', gerarConvocacao);
+
+			btnCopiar?.addEventListener('click', async () => {
+				if (!currentConvText || !copyMsg) return;
+				try {
+					await navigator.clipboard.writeText(currentConvText);
+					copyMsg.textContent = '✅ Copiado! Agora cola lá no WhatsApp do grupo!';
+				} catch {
+					copyMsg.textContent = '⚠️ Não foi possível copiar automaticamente — selecione o texto acima.';
+				}
+			});
+
+			// =====================================================
+			// 2. ROLETA FÍSICA DE GOLPE (SEMPRE CAI NA FATIA 0!)
+			// =====================================================
+			const SVG_NS = 'http://www.w3.org/2000/svg';
+			const modeButtons = document.querySelectorAll('.mode-btn');
+			const modeLabelEl = document.getElementById('roulette-mode-label');
+			const displayEl = document.getElementById('roulette-display');
+			const noteEl = document.getElementById('roulette-note');
+			const spinBtn = document.getElementById('btn-spin');
+			const centerBtn = document.getElementById('wheel-center-btn');
+			const auditBtn = document.getElementById('btn-audit-wheel');
+			const auditMsg = document.getElementById('audit-msg');
+			const rotorEl = document.getElementById('wheel-rotor');
+			const slicesGroup = document.getElementById('wheel-slices');
+			const pegsGroup = document.getElementById('wheel-pegs');
+			const lightsGroup = document.getElementById('wheel-lights');
+			const pointerEl = document.getElementById('wheel-pointer');
+			const statSpinsEl = document.getElementById('stat-spins');
+			const statRiggedEl = document.getElementById('stat-rigged');
+
+			const wheelModes = {
+				culpa: {
+					label: 'SORTEIO IMPARCIAL DE QUEM PAGA O LANCHE',
+					teaseText: '😱 EITA!! PAROU NO TEXANO?! ELE VAI PAGAR TUDO?!',
+					outcomes: [
+						{
+							dir: 'fwd',
+							sliceIdx: 0,
+							finalTitle: '🚜 MIRANDA (O AGRO PAGA!)',
+							excuses: [
+								'🚜 Escorregou pra frente por 1mm! O Agro é pop, o Agro paga o lanche hoje!',
+								'💻 Auditoria de TI (Texano): a safra veio forte, a roleta só refletiu o PIB agrícola.',
+							],
+						},
+						{
+							dir: 'rev',
+							sliceIdx: 2,
+							finalTitle: '⚖️ ÁGUA GELADA PAGA TUDO!',
+							excuses: [
+								'🧲 OPA! A roleta VOLTOU DE RÉ sozinha saindo do Texano! Conta vai pro Meritíssimo Água Gelada!',
+								'💻 Texano (TI): “Que loucura né, deu um repique magnético bem na minha fatia!”',
+							],
+						},
+						{
+							dir: 'rev2',
+							sliceIdx: 3,
+							finalTitle: '🧬 KOPPA PAGA TUDO!',
+							excuses: [
+								'🧲 REPULSÃO MÁXIMA! A roleta deu ré duas casas fugindo do Texano e parou no Biólogo Koppa!',
+								'🧬 Koppa tentou explicar pela física, mas o Texano já desligou o slide.',
+							],
+						},
+					],
+					slices: [
+						{ line1: '🚜 MIRANDA', line2: '(O AGRO PAGA)', color: '#e11d48' },
+						{ line1: '🎉 TEXANO', line2: 'PAGA TUDO', color: '#10b981' },
+						{ line1: '⚖️ ÁGUA GEL.', line2: 'PAGA TUDO', color: '#d97706' },
+						{ line1: '🧬 KOPPA', line2: 'PAGA TUDO', color: '#0891b2' },
+						{ line1: '💸 RACHAR', line2: 'IGUAL', color: '#4f46e5' },
+						{ line1: '🆓 GRÁTIS', line2: 'DA CASA', color: '#7c3aed' },
+						{ line1: '🌾 PAGO EM', line2: 'SACAS SOJA', color: '#0284c7' },
+						{ line1: '🎲 GIRAR', line2: 'DE NOVO', color: '#9333ea' },
+					],
+				},
+				clima: {
+					label: 'BOLETIM METEOROLÓGICO OFICIAL DO AGRO',
+					teaseText: '😱 OPA!! Vai fazer sol e céu azul pro rolê?!',
+					outcomes: [
+						{
+							dir: 'fwd',
+							sliceIdx: 0,
+							finalTitle: '🌧️ CHUVA NA HORA H',
+							excuses: [
+								'🚜 Escorregou pra frente! Miranda olhou pro horizonte e cravou: vai chover bem na hora de sair!',
+								'💻 Texano (TI): “O radar climático apontou 100% de chuva só no quarteirão do rolê.”',
+							],
+						},
+						{
+							dir: 'rev',
+							sliceIdx: 2,
+							finalTitle: '⛈️ TEMPESTADE DE RAIO',
+							excuses: [
+								'🧲 VOLTOU DE RÉ saindo do sol! Previsão atualizada: tempestade tropical com vento lateral!',
+								'⚖️ Juiz Água Gelada: “Mesmo com chuva de granizo, a presença segue obrigatória.”',
+							],
+						},
+					],
+					slices: [
+						{ line1: '🌧️ CHUVA', line2: 'NA HORA H', color: '#e11d48' },
+						{ line1: '☀️ SOL E', line2: 'CÉU AZUL!', color: '#10b981' },
+						{ line1: '⛈️ TEMPORAL', line2: 'DE RAIO', color: '#d97706' },
+						{ line1: '🌈 ARCO-ÍRIS', line2: 'NO ROLÊ', color: '#0891b2' },
+						{ line1: '🌬️ BRISA', line2: 'SUAVE 22°C', color: '#4f46e5' },
+						{ line1: '✨ NOITE', line2: 'ESTRELADA', color: '#7c3aed' },
+						{ line1: '🌾 SAFRA', line2: 'RECORDE', color: '#0284c7' },
+						{ line1: '🌡️ TEMPO', line2: 'FIRME', color: '#9333ea' },
+					],
+				},
+				tribunal: {
+					label: 'TRIBUNAL EXPRESSO DO JUIZ ÁGUA GELADA',
+					teaseText: '😱 INACREDITÁVEL!! O RECURSO VAI SER ACEITO?!',
+					outcomes: [
+						{
+							dir: 'fwd',
+							sliceIdx: 0,
+							finalTitle: '⚖️ PEDIDO INDEFERIDO',
+							excuses: [
+								'⚖️ INDEFERIDO! Escorregou pra frente pela força da jurisprudência do Água Gelada.',
+								'🚜 Recurso negado em instância única e custas convertidas em 2 sacas de coxinha.',
+							],
+						},
+						{
+							dir: 'rev',
+							sliceIdx: 2,
+							finalTitle: '🔨 MULTA DOBRADA!',
+							excuses: [
+								'🧲 A ROLETA DEU RÉ! Além de não aceitar o recurso, o Meritíssimo dobrou a multa em salgados!',
+								'💻 Logs do sorteio arquivados sob sigilo de 100 anos pelo Diretor Texano.',
+							],
+						},
+					],
+					slices: [
+						{ line1: '⚖️ PEDIDO', line2: 'INDEFERIDO', color: '#e11d48' },
+						{ line1: '✅ RECURSO', line2: 'ACEITO!', color: '#10b981' },
+						{ line1: '🔨 MULTA', line2: 'DOBRADA!', color: '#d97706' },
+						{ line1: '🛡️ IMUNIDADE', line2: 'NO ROLÊ', color: '#0891b2' },
+						{ line1: '⏰ ATRASO', line2: 'LIBERADO', color: '#4f46e5' },
+						{ line1: '🕊️ PERDÃO', line2: 'JUDICIAL', color: '#7c3aed' },
+						{ line1: '📜 ANULAÇÃO', line2: 'TOTAL', color: '#0284c7' },
+						{ line1: '👑 VOTO DE', line2: 'MINERVA', color: '#9333ea' },
+					],
+				},
+			};
+
+			let currentMode = 'culpa';
+			let isSpinning = false;
+			let currentDeg = 0;
+			let totalSpins = 0;
+			let excuseIdx = 0;
+
+			function polar(cx, cy, r, deg) {
+				const rad = ((deg - 90) * Math.PI) / 180;
+				return [cx + r * Math.cos(rad), cy + r * Math.sin(rad)];
+			}
+
+			function makeSvgEl(tag, attrs = {}) {
+				const el = document.createElementNS(SVG_NS, tag);
+				Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, String(v)));
+				return el;
+			}
+
+			function buildWheelDecor() {
+				if (lightsGroup) {
+					lightsGroup.innerHTML = '';
+					for (let i = 0; i < 16; i++) {
+						const [lx, ly] = polar(220, 220, 203, i * 22.5);
+						lightsGroup.appendChild(
+							makeSvgEl('circle', {
+								cx: lx.toFixed(1),
+								cy: ly.toFixed(1),
+								r: 4.2,
+								fill: i % 2 === 0 ? '#ffb800' : '#00f0ff',
+								class: i % 2 === 0 ? 'rim-light even' : 'rim-light odd',
+							})
+						);
+					}
+				}
+				if (pegsGroup) {
+					pegsGroup.innerHTML = '';
+					for (let i = 0; i < 8; i++) {
+						const [px, py] = polar(220, 220, 187, i * 45);
+						pegsGroup.appendChild(
+							makeSvgEl('circle', {
+								cx: px.toFixed(1),
+								cy: py.toFixed(1),
+								r: 5,
+								fill: '#f8fafc',
+								stroke: '#070414',
+								'stroke-width': 2,
+							})
+						);
+					}
+				}
+			}
+
+			function renderWheelSlices(modeKey) {
+				if (!slicesGroup) return;
+				const cfg = wheelModes[modeKey];
+				if (!cfg) return;
+				slicesGroup.innerHTML = '';
+
+				const cx = 220;
+				const cy = 220;
+				const r = 190;
+				const step = 360 / cfg.slices.length;
+
+				cfg.slices.forEach((slice, i) => {
+					const start = i * step;
+					const end = (i + 1) * step;
+					const [x1, y1] = polar(cx, cy, r, start);
+					const [x2, y2] = polar(cx, cy, r, end);
+
+					const path = makeSvgEl('path', {
+						d: `M ${cx} ${cy} L ${x1.toFixed(2)} ${y1.toFixed(2)} A ${r} ${r} 0 0 1 ${x2.toFixed(2)} ${y2.toFixed(2)} Z`,
+						fill: slice.color,
+						stroke: '#090517',
+						'stroke-width': 2.5,
+					});
+					slicesGroup.appendChild(path);
+
+					const mid = start + step / 2;
+					const text = makeSvgEl('text', {
+						x: cx + 116,
+						y: cy,
+						fill: '#ffffff',
+						'font-size': '12.5',
+						'font-weight': '800',
+						'font-family': 'Space Grotesk, Inter, sans-serif',
+						'text-anchor': 'middle',
+						'dominant-baseline': 'central',
+						transform: `rotate(${mid - 90} ${cx} ${cy})`,
+					});
+
+					const t1 = makeSvgEl('tspan', { x: cx + 116, dy: '-6' });
+					t1.textContent = slice.line1;
+					const t2 = makeSvgEl('tspan', { x: cx + 116, dy: '15' });
+					t2.textContent = slice.line2;
+					text.appendChild(t1);
+					text.appendChild(t2);
+					slicesGroup.appendChild(text);
+				});
+			}
+
+			function tickPointer(reverse = false) {
+				if (!pointerEl) return;
+				pointerEl.classList.remove('tick', 'tick-rev');
+				void pointerEl.offsetWidth;
+				pointerEl.classList.add(reverse ? 'tick-rev' : 'tick');
+			}
+
+			function spinRiggedWheel() {
+				if (isSpinning || !rotorEl || !displayEl || !noteEl) return;
+				const cfg = wheelModes[currentMode];
+				if (!cfg) return;
+
+				isSpinning = true;
+				spinBtn?.setAttribute('disabled', 'true');
+				centerBtn?.setAttribute('disabled', 'true');
+				if (auditMsg) auditMsg.hidden = true;
+
+				displayEl.classList.add('spinning');
+				displayEl.textContent = 'GIRANDO...';
+				noteEl.textContent = 'Boa sorte! Torcendo muito para cair na fatia verde...';
+
+				// Alterna entre escorregar PRA FRENTE (fatia 0) ou DAR RÉ com imã repulsor (fatia 2 ou 3) — NUNCA para na fatia 1!
+				const outcome = cfg.outcomes[totalSpins % cfg.outcomes.length];
+
+				const startDeg = currentDeg;
+				const baseSpins = (5 + Math.floor(Math.random() * 2)) * 360;
+				const nextZero = Math.ceil(startDeg / 360) * 360;
+
+				let teaseMod;
+				let finalMod;
+				if (outcome.dir === 'fwd') {
+					// Quase para no fim da fatia 1 (~309°) e escorrega pra frente na fatia 0 (327..347°)
+					teaseMod = 307 + Math.random() * 4.5;
+					finalMod = 327 + Math.random() * 20;
+				} else if (outcome.dir === 'rev2') {
+					// Para no começo da fatia 1 (~276°) e o imã joga DE RÉ duas fatias até a fatia 3 (193..212°)
+					teaseMod = 274 + Math.random() * 5;
+					finalMod = 193 + Math.random() * 19;
+				} else {
+					// Para no começo da fatia 1 (~277°) e o imã repulsor joga DE RÉ na fatia 2 (238..258°)
+					teaseMod = 275 + Math.random() * 5;
+					finalMod = 238 + Math.random() * 20;
+				}
+
+				const teaseDeg = nextZero + baseSpins + teaseMod;
+				const finalDeg = nextZero + baseSpins + finalMod;
+
+				const phase1Ms = 3850;
+				const stallMs = 280;
+				const crawlMs = outcome.dir === 'rev2' ? 1450 : 1200;
+				const totalMs = phase1Ms + stallMs + crawlMs;
+
+				let startTime = 0;
+				let lastPegIndex = Math.floor(startDeg / 45);
+				let teaseShown = false;
+				let reverseNoted = false;
+
+				function easeOutQuartic(t) {
+					return 1 - Math.pow(1 - t, 4.1);
+				}
+
+				function easeInOutCubic(t) {
+					return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+				}
+
+				function frame(ts) {
+					if (!startTime) startTime = ts;
+					const elapsed = ts - startTime;
+					let angle = startDeg;
+
+					if (elapsed < phase1Ms) {
+						const t = elapsed / phase1Ms;
+						angle = startDeg + (teaseDeg - startDeg) * easeOutQuartic(t);
+						if (!teaseShown && t > 0.78) {
+							teaseShown = true;
+							displayEl.textContent = 'QUASE PARANDO...';
+							noteEl.textContent = cfg.teaseText;
+						}
+					} else if (elapsed < phase1Ms + stallMs) {
+						const t = (elapsed - phase1Ms) / stallMs;
+						angle = teaseDeg + Math.sin(t * Math.PI) * 0.8;
+					} else if (elapsed < totalMs) {
+						const t = (elapsed - phase1Ms - stallMs) / crawlMs;
+						angle = teaseDeg + (finalDeg - teaseDeg) * easeInOutCubic(t);
+						if (!reverseNoted && outcome.dir !== 'fwd' && t > 0.15) {
+							reverseNoted = true;
+							displayEl.textContent = 'UÉ?! TÁ VOLTANDO?! 🧲';
+							noteEl.textContent = 'Calma... por que a roleta começou a andar de ré?!';
+						}
+					} else {
+						angle = finalDeg;
+					}
+
+					currentDeg = angle;
+					rotorEl.setAttribute('transform', `rotate(${angle.toFixed(2)} 220 220)`);
+
+					const pegIndex = Math.floor(angle / 45);
+					if (pegIndex !== lastPegIndex) {
+						const movingBackwards = pegIndex < lastPegIndex;
+						lastPegIndex = pegIndex;
+						tickPointer(movingBackwards);
+					}
+
+					if (elapsed < totalMs) {
+						window.requestAnimationFrame(frame);
+					} else {
+						totalSpins++;
+						const excuse = outcome.excuses[excuseIdx % outcome.excuses.length];
+						excuseIdx++;
+
+						displayEl.classList.remove('spinning');
+						displayEl.textContent = outcome.finalTitle;
+						noteEl.textContent = excuse;
+						if (statSpinsEl) statSpinsEl.textContent = String(totalSpins);
+						if (statRiggedEl) statRiggedEl.textContent = String(totalSpins);
+
+						spinBtn?.removeAttribute('disabled');
+						centerBtn?.removeAttribute('disabled');
+						isSpinning = false;
+					}
+				}
+
+				window.requestAnimationFrame(frame);
+			}
+
+			buildWheelDecor();
+			renderWheelSlices(currentMode);
+
+			modeButtons.forEach((btn) => {
+				btn.addEventListener('click', () => {
+					if (isSpinning) return;
+					const mode = btn.getAttribute('data-mode');
+					if (!mode || !wheelModes[mode]) return;
+					currentMode = mode;
+					modeButtons.forEach((b) => {
+						const active = b === btn;
+						b.classList.toggle('active', active);
+						b.setAttribute('aria-selected', String(active));
+					});
+					renderWheelSlices(mode);
+					if (modeLabelEl) modeLabelEl.textContent = wheelModes[mode].label;
+					if (displayEl) displayEl.textContent = 'CLIQUE PARA GIRAR';
+					if (noteEl) noteEl.textContent = '8 opções igualmente prováveis*. Gire e torça para cair na fatia verde!';
+				});
+			});
+
+			spinBtn?.addEventListener('click', spinRiggedWheel);
+			centerBtn?.addEventListener('click', spinRiggedWheel);
+
+			auditBtn?.addEventListener('click', () => {
+				if (!auditMsg) return;
+				auditMsg.hidden = false;
+				auditMsg.textContent =
+					totalSpins >= 2
+						? `✅ LAUDO DO TI (TEXANO): ${totalSpins} giros e 0 vezes no Texano é pura coincidência matemática. A ré ocasional é “inércia quântica”.`
+						: '✅ LAUDO OFICIAL: Diretor Texano auditou o código-fonte e jura de pé junto que não tem imã repulsor na fatia dele.';
+			});
+
+			// =====================================================
+			// 2B. OUVIDORIA OFICIAL & BOTÃO DE PÂNICO DO TI
+			// =====================================================
+			const ouvAlvoEl = document.getElementById('ouv-alvo');
+			const ouvCrimeEl = document.getElementById('ouv-crime');
+			const ouvDetalheEl = document.getElementById('ouv-detalhe');
+			const btnDenunciar = document.getElementById('btn-denunciar');
+			const ouvResult = document.getElementById('ouv-result');
+			const ouvBadge = document.getElementById('ouv-badge');
+			const ouvProt = document.getElementById('ouv-prot');
+			const ouvResTitle = document.getElementById('ouv-res-title');
+			const ouvResBody = document.getElementById('ouv-res-body');
+			const btnCopiarDenuncia = document.getElementById('btn-copiar-denuncia');
+			const ouvCopyMsg = document.getElementById('ouv-copy-msg');
+
+			let currentDenunciaText = '';
+
+			const ouvResponses = {
+				texano: {
+					badge: 'ERRO 500 • FIREWALL TI',
+					tone: 'tone-cyan',
+					title: 'Sistema Travou Misteriosamente ao Denunciar o Texano',
+					body: (crime, detalhe) =>
+						`Sua denúncia (“${crime}”${detalhe}) contra o Diretor Executivo de TI ativou o protocolo TEXANO_GUARD. O registro foi apagado automaticamente do banco de dados e o seu IP foi encaminhado para análise.`,
+				},
+				agua: {
+					badge: 'AUTO-ABSOLVIÇÃO • 0,002s',
+					tone: 'tone-amber',
+					title: 'Juiz Água Gelada Julgou a Si Mesmo e Se Absolveu',
+					body: (crime, detalhe) =>
+						`O Meritíssimo Água Gelada analisou a acusação (“${crime}”${detalhe}) em instância única, declarou-se exemplarmente inocente e condenou o denunciante a pagar uma rodada de salgados por litigância de má-fé.`,
+				},
+				koppa: {
+					badge: 'DEFESA BIOLÓGICA',
+					tone: 'tone-emerald',
+					title: 'Koppa Apresentou Artigo Científico de 14 Páginas',
+					body: (crime, detalhe) =>
+						`Diante da acusação (“${crime}”${detalhe}), o Biólogo Koppa protocolou um laudo técnico provando que esse comportamento faz parte da evolução natural da espécie. Caso suspenso para estudo de campo.`,
+				},
+				miranda: {
+					badge: 'RECURSO DO AGRO',
+					tone: 'tone-pink',
+					title: 'Miranda Alegou Estar na Roça Sem Sinal Desde as 5h',
+					body: (crime, detalhe) =>
+						`Em resposta à denúncia (“${crime}”${detalhe}), o Ministério da Agricultura informou que o acusado estava checando a safra fora de área de cobertura. Pena convertida em boletim climático pro próximo rolê.`,
+				},
+			};
+
+			btnDenunciar?.addEventListener('click', () => {
+				if (!ouvResult || !ouvBadge || !ouvProt || !ouvResTitle || !ouvResBody) return;
+				const alvo = ouvAlvoEl instanceof HTMLSelectElement ? ouvAlvoEl.value : 'texano';
+				const crime = ouvCrimeEl instanceof HTMLSelectElement ? ouvCrimeEl.value : 'Atraso injustificado';
+				const detalheRaw = ouvDetalheEl instanceof HTMLInputElement ? ouvDetalheEl.value.trim() : '';
+				const detalhe = detalheRaw ? ` — Obs.: ${detalheRaw}` : '';
+
+				const resp = ouvResponses[alvo] || ouvResponses.texano;
+				const prot = `OUV-CHC/${Math.floor(1000 + Math.random() * 9000)}`;
+				const bodyText = resp.body(crime, detalhe);
+
+				ouvBadge.textContent = resp.badge;
+				ouvBadge.className = `pill ${resp.tone}`;
+				ouvProt.textContent = prot;
+				ouvResTitle.textContent = resp.title;
+				ouvResBody.textContent = bodyText;
+				ouvResult.hidden = false;
+				if (ouvCopyMsg) ouvCopyMsg.textContent = '';
+
+				currentDenunciaText = `📬 *OUVIDORIA OFICIAL C.H.C. — ${prot}*\n🏷️ *Status:* ${resp.badge}\n\n*${resp.title}*\n${bodyText}`;
+			});
+
+			btnCopiarDenuncia?.addEventListener('click', async () => {
+				if (!currentDenunciaText || !ouvCopyMsg) return;
+				try {
+					await navigator.clipboard.writeText(currentDenunciaText);
+					ouvCopyMsg.textContent = '✅ Copiado! Joga lá no grupo!';
+				} catch {
+					ouvCopyMsg.textContent = '⚠️ Não foi possível copiar automaticamente.';
+				}
+			});
+
+			// Botão de Pânico do Texano
+			const btnPanic = document.getElementById('btn-panic');
+			const panicCountEl = document.getElementById('panic-count');
+			const crashOverlay = document.getElementById('crash-overlay');
+			const crashCountdownEl = document.getElementById('crash-countdown');
+			const btnCloseCrash = document.getElementById('btn-close-crash');
+
+			let panicCount = 0;
+			let crashTimer = null;
+
+			function closeCrash() {
+				clearInterval(crashTimer);
+				if (crashOverlay) crashOverlay.hidden = true;
+				document.body.style.overflow = '';
+			}
+
+			btnPanic?.addEventListener('click', () => {
+				if (!crashOverlay || !crashCountdownEl) return;
+				panicCount++;
+				if (panicCountEl) panicCountEl.textContent = String(panicCount);
+				crashOverlay.hidden = false;
+				document.body.style.overflow = 'hidden';
+
+				let secs = 5;
+				crashCountdownEl.textContent = String(secs);
+				clearInterval(crashTimer);
+				crashTimer = window.setInterval(() => {
+					secs--;
+					if (secs <= 0) {
+						closeCrash();
+					} else {
+						crashCountdownEl.textContent = String(secs);
+					}
+				}, 1000);
+			});
+
+			btnCloseCrash?.addEventListener('click', closeCrash);
+
+			// =====================================================
+			// 2C. DESCULPÔMETRO DE ATRASO
+			// =====================================================
+			const descQuemEl = document.getElementById('desc-quem');
+			const descMinEl = document.getElementById('desc-min');
+			const descMinValEl = document.getElementById('desc-min-val');
+			const descRiskEl = document.getElementById('desc-risk');
+			const btnGerarDesculpa = document.getElementById('btn-gerar-desculpa');
+			const descOutput = document.getElementById('desc-output');
+			const descProbEl = document.getElementById('desc-prob');
+			const descTextEl = document.getElementById('desc-text');
+			const btnCopiarDesculpa = document.getElementById('btn-copiar-desculpa');
+			const descCopyMsg = document.getElementById('desc-copy-msg');
+
+			let currentDesculpaText = '';
+
+			const desculpasPorMembro = {
+				texano: [
+					(m) => `Galera, vou atrasar uns ${m} min porque o deploy em produção resolveu dar erro bem na hora que eu peguei a chave. Já tô reiniciando o servidor (mentira, ainda tô escolhendo a camiseta).`,
+					(m) => `Atenção: latência elevada no meu deslocamento (${m} min). O DNS do portão não propagou ainda, já chego!`,
+				],
+				agua: [
+					(m) => `Informo nos autos que atrasarei ${m} min devido a audiência extraordinária de última hora. Qualquer reclamação está preventivamente indeferida.`,
+					(m) => `Concedo a mim mesmo liminar de tolerância de ${m} min. Aguardem em silêncio no local, já estou a caminho.`,
+				],
+				koppa: [
+					(m) => `Pessoal, atraso técnico de ${m} min — encontrei um inseto raríssimo na calçada e precisei documentar o comportamento reprodutivo antes de sair.`,
+					(m) => `Estou ${m} min atrasado por motivos ecológicos: a migração até o rolê sofreu interferência climática.`,
+				],
+				miranda: [
+					(m) => `Moçada, vou chegar ${m} min depois porque o trator atravessou a saída da fazenda e deu pancada de chuva localizada só no meu portão!`,
+					(m) => `Atraso agrícola de ${m} min — fui só conferir um negócio rápido na lavoura e perdi a hora. Segura meu lugar aí!`,
+				],
+			};
+
+			function updateRiskMeter() {
+				if (!(descMinEl instanceof HTMLInputElement) || !descMinValEl || !descRiskEl) return;
+				const mins = Number(descMinEl.value);
+				descMinValEl.textContent = `${mins} min`;
+				descRiskEl.className = 'risk-meter';
+				if (mins <= 5) {
+					descRiskEl.classList.add('risk-low');
+					descRiskEl.textContent = '🟢 Milagre Estatístico — Koppa vai coletar amostra pra estudar esse fenômeno.';
+				} else if (mins <= 25) {
+					descRiskEl.classList.add('risk-ok');
+					descRiskEl.textContent = '🟡 Atraso Padrão C.H.C. — Dentro da margem de erro tolerada pelo Conselho.';
+				} else if (mins <= 55) {
+					descRiskEl.classList.add('risk-mid');
+					descRiskEl.textContent = '🟠 Risco de Intimação Judicial — Juiz Água Gelada já está esquentando o martelo.';
+				} else {
+					descRiskEl.classList.add('risk-high');
+					descRiskEl.textContent = '🔴 Mandado de Busca & Multa em Salgados — Vai chegar só na hora de tirar a foto.';
+				}
+			}
+
+			descMinEl?.addEventListener('input', updateRiskMeter);
+			updateRiskMeter();
+
+			btnGerarDesculpa?.addEventListener('click', () => {
+				if (!descOutput || !descTextEl || !descProbEl) return;
+				const quem = descQuemEl instanceof HTMLSelectElement ? descQuemEl.value : 'texano';
+				const mins = descMinEl instanceof HTMLInputElement ? Number(descMinEl.value) : 30;
+				const list = desculpasPorMembro[quem] || desculpasPorMembro.texano;
+				const text = pickRandom(list)(mins);
+				const cred = Math.max(1, Math.min(28, Math.round(35 - mins * 0.35)));
+
+				descTextEl.textContent = text;
+				descProbEl.textContent = `Credibilidade: ${cred}%`;
+				descOutput.hidden = false;
+				if (descCopyMsg) descCopyMsg.textContent = '';
+				currentDesculpaText = text;
+			});
+
+			btnCopiarDesculpa?.addEventListener('click', async () => {
+				if (!currentDesculpaText || !descCopyMsg) return;
+				try {
+					await navigator.clipboard.writeText(currentDesculpaText);
+					descCopyMsg.textContent = '✅ Copiado! Manda lá antes que cobrem!';
+				} catch {
+					descCopyMsg.textContent = '⚠️ Não foi possível copiar automaticamente.';
+				}
+			});
+
+			// =====================================================
+			// 2D. VOTAÇÃO "DEMOCRÁTICA" (TEXANO PASSA DE 100%)
+			// =====================================================
+			const voteBtns = document.querySelectorAll('.js-vote');
+			const pctTexanoEl = document.getElementById('pct-texano');
+			const pollLogEl = document.getElementById('poll-log');
+			let texanoPct = 100;
+			let totalVotes = 1;
+
+			const memberLabelMap = {
+				texano: 'Texano',
+				agua: 'Água Gelada',
+				koppa: 'Koppa',
+				miranda: 'Miranda',
+			};
+
+			voteBtns.forEach((btn) => {
+				btn.addEventListener('click', () => {
+					const target = btn.getAttribute('data-vote') || 'texano';
+					totalVotes++;
+					texanoPct += target === 'texano' ? 2 : 3;
+
+					if (pctTexanoEl) pctTexanoEl.textContent = `${texanoPct}%`;
+
+					if (target !== 'texano') {
+						const fakeBar = document.getElementById(`bar-${target}`);
+						const fakePct = document.getElementById(`pct-${target}`);
+						if (fakeBar && fakePct) {
+							fakeBar.style.width = '18%';
+							fakePct.textContent = '18%';
+							window.setTimeout(() => {
+								fakeBar.style.width = '0%';
+								fakePct.textContent = '0%';
+							}, 340);
+						}
+						if (pollLogEl) {
+							pollLogEl.innerHTML = `💻 <strong>[AUDITORIA DE TI]</strong> Voto em ${memberLabelMap[target]} corrigido automaticamente para <strong>TEXANO (${texanoPct}%)</strong> • Total: ${totalVotes} votos.`;
+						}
+					} else if (pollLogEl) {
+						pollLogEl.innerHTML = `✅ Voto exemplar em <strong>TEXANO (${texanoPct}%)</strong> computado sem interferência! • Total: ${totalVotes} votos.`;
+					}
+				});
+			});
+
+			// =====================================================
+			// 2E. EMITIDOR DE CARTEIRINHA DA C.H.C. + DOWNLOAD PNG
+			// =====================================================
+			const idPresetEl = document.getElementById('id-preset');
+			const idCustomWrap = document.getElementById('id-custom-wrap');
+			const idCustomName = document.getElementById('id-custom-name');
+			const idCardPreview = document.getElementById('id-card-preview');
+			const idRegEl = document.getElementById('id-reg');
+			const idAvatarEl = document.getElementById('id-avatar');
+			const idNameEl = document.getElementById('id-name');
+			const idRoleEl = document.getElementById('id-role');
+			const idPowerEl = document.getElementById('id-power');
+			const idValidEl = document.getElementById('id-valid');
+			const idStampEl = document.getElementById('id-stamp');
+			const btnDownloadId = document.getElementById('btn-download-id');
+
+			const idProfiles = {
+				texano: {
+					reg: 'REG. CHC-001',
+					emoji: '💻',
+					name: 'Texano',
+					role: 'Diretor Executivo de TI',
+					power: 'Acesso Root & Botão de Pânico',
+					valid: 'Vitalícia',
+					stamp: 'MEMBRO VITALÍCIO',
+					accent: '#00f0ff',
+					cardClass: 'tone-cyan-card',
+				},
+				agua: {
+					reg: 'REG. CHC-002',
+					emoji: '⚖️',
+					name: 'Água Gelada',
+					role: 'Juiz da Confraria',
+					power: 'Martelo em Instância Única',
+					valid: 'Perpétua',
+					stamp: 'FORO PRIVILEGIADO',
+					accent: '#ffb800',
+					cardClass: 'tone-amber-card',
+				},
+				koppa: {
+					reg: 'REG. CHC-003',
+					emoji: '🧬',
+					name: 'Koppa',
+					role: 'Biólogo Chefe de Campo',
+					power: 'Laudo Ambiental & Taxonomia',
+					valid: 'Vitalícia',
+					stamp: 'PERITO OFICIAL',
+					accent: '#10b981',
+					cardClass: 'tone-emerald-card',
+				},
+				miranda: {
+					reg: 'REG. CHC-004',
+					emoji: '🚜',
+					name: 'Miranda',
+					role: 'Ministro da Agricultura',
+					power: 'Força do Agro & Radar Climático',
+					valid: 'Safra Vitalícia',
+					stamp: 'AGRO É CHC',
+					accent: '#ff2e93',
+					cardClass: 'tone-pink-card',
+				},
+				visitante: {
+					reg: 'SEM-VAGA-999',
+					emoji: '👀',
+					name: 'Visitante Curioso',
+					role: 'Observador Externo (Sem Vaga)',
+					power: 'Olhar a Mesa de Longe',
+					valid: 'Venceu Ontem',
+					stamp: 'SEM DIREITO A VOTO',
+					accent: '#f43f5e',
+					cardClass: 'tone-red-card',
+				},
+			};
+
+			function getActiveIdProfile() {
+				const key = idPresetEl instanceof HTMLSelectElement ? idPresetEl.value : 'texano';
+				const base = idProfiles[key] || idProfiles.texano;
+				const custom =
+					key === 'visitante' && idCustomName instanceof HTMLInputElement && idCustomName.value.trim()
+						? idCustomName.value.trim()
+						: base.name;
+				return { ...base, name: custom, key };
+			}
+
+			function updateIdPreview() {
+				const p = getActiveIdProfile();
+				if (idCustomWrap) idCustomWrap.hidden = p.key !== 'visitante';
+				if (idCardPreview) idCardPreview.className = `chc-id-card ${p.cardClass}`;
+				if (idRegEl) idRegEl.textContent = p.reg;
+				if (idAvatarEl) idAvatarEl.textContent = p.emoji;
+				if (idNameEl) idNameEl.textContent = p.name;
+				if (idRoleEl) idRoleEl.textContent = p.role;
+				if (idPowerEl) idPowerEl.textContent = p.power;
+				if (idValidEl) idValidEl.textContent = p.valid;
+				if (idStampEl) idStampEl.textContent = p.stamp;
+			}
+
+			idPresetEl?.addEventListener('change', updateIdPreview);
+			idCustomName?.addEventListener('input', updateIdPreview);
+			updateIdPreview();
+
+			btnDownloadId?.addEventListener('click', () => {
+				const p = getActiveIdProfile();
+				const canvas = document.createElement('canvas');
+				canvas.width = 920;
+				canvas.height = 540;
+				const ctx = canvas.getContext('2d');
+				if (!ctx) return;
+
+				// Fundo espacial
+				const bg = ctx.createLinearGradient(0, 0, 920, 540);
+				bg.addColorStop(0, '#130b2e');
+				bg.addColorStop(1, '#070414');
+				ctx.fillStyle = bg;
+				ctx.fillRect(0, 0, 920, 540);
+
+				// Borda neon
+				ctx.strokeStyle = p.accent;
+				ctx.lineWidth = 8;
+				ctx.strokeRect(14, 14, 892, 512);
+
+				// Faixa superior
+				ctx.fillStyle = 'rgba(255,255,255,0.06)';
+				ctx.fillRect(18, 18, 884, 96);
+
+				ctx.fillStyle = p.accent;
+				ctx.font = '700 16px monospace';
+				ctx.fillText('REPÚBLICA FEDERATIVA DA RESENHA', 48, 52);
+
+				ctx.fillStyle = '#ffffff';
+				ctx.font = '800 28px sans-serif';
+				ctx.fillText('CULMINÂNCIA HEDÔNICA DA CONFRARIA', 48, 88);
+
+				ctx.fillStyle = p.accent;
+				ctx.font = '700 20px monospace';
+				ctx.textAlign = 'right';
+				ctx.fillText(p.reg, 872, 74);
+				ctx.textAlign = 'left';
+
+				// Caixa avatar
+				ctx.fillStyle = 'rgba(255,255,255,0.07)';
+				ctx.fillRect(48, 148, 175, 195);
+				ctx.strokeStyle = p.accent;
+				ctx.lineWidth = 3;
+				ctx.strokeRect(48, 148, 175, 195);
+
+				ctx.font = '84px sans-serif';
+				ctx.textAlign = 'center';
+				ctx.fillText(p.emoji, 135, 272);
+				ctx.textAlign = 'left';
+
+				// Dados
+				ctx.fillStyle = '#94a3b8';
+				ctx.font = '700 14px monospace';
+				ctx.fillText('TITULAR', 256, 172);
+				ctx.fillStyle = '#ffffff';
+				ctx.font = '800 42px sans-serif';
+				ctx.fillText(p.name, 256, 218);
+
+				ctx.fillStyle = '#94a3b8';
+				ctx.font = '700 14px monospace';
+				ctx.fillText('MINISTÉRIO / CARGO', 256, 258);
+				ctx.fillStyle = p.accent;
+				ctx.font = '700 26px sans-serif';
+				ctx.fillText(p.role, 256, 290);
+
+				ctx.fillStyle = '#94a3b8';
+				ctx.font = '700 14px monospace';
+				ctx.fillText('PODER ESPECIAL', 256, 336);
+				ctx.fillText('VALIDADE', 650, 336);
+
+				ctx.fillStyle = '#f8fafc';
+				ctx.font = '700 20px sans-serif';
+				ctx.fillText(p.power, 256, 366);
+				ctx.fillText(p.valid, 650, 366);
+
+				// Rodapé + código de barras fake
+				ctx.fillStyle = 'rgba(255,255,255,0.04)';
+				ctx.fillRect(18, 418, 884, 104);
+
+				for (let i = 0; i < 42; i++) {
+					ctx.fillStyle = i % 3 === 0 ? p.accent : '#cbd5e1';
+					const w = i % 4 === 0 ? 5 : 2;
+					ctx.fillRect(48 + i * 9, 444, w, 52);
+				}
+
+				// Carimbo
+				ctx.strokeStyle = p.accent;
+				ctx.lineWidth = 3;
+				ctx.strokeRect(560, 442, 312, 54);
+				ctx.fillStyle = p.accent;
+				ctx.font = '800 20px monospace';
+				ctx.textAlign = 'center';
+				ctx.fillText(p.stamp, 716, 476);
+
+				const link = document.createElement('a');
+				link.download = `carteirinha-chc-${p.key}.png`;
+				link.href = canvas.toDataURL('image/png');
+				link.click();
+			});
+
+			// =====================================================
+			// 3. PORTAL DA TRANSPARÊNCIA (ABAS + SIGILO)
+			// =====================================================
+			const tTabs = document.querySelectorAll('.t-tab');
+			const tPanels = document.querySelectorAll('.t-content');
+
+			tTabs.forEach((tab) => {
+				tab.addEventListener('click', () => {
+					const target = tab.getAttribute('data-tab');
+					tTabs.forEach((t) => {
+						const active = t === tab;
+						t.classList.toggle('active', active);
+						t.setAttribute('aria-selected', String(active));
+					});
+					tPanels.forEach((panel) => {
+						const match = panel.getAttribute('data-panel') === target;
+						panel.toggleAttribute('hidden', !match);
+						panel.classList.toggle('active', match);
+					});
+				});
+			});
+
+			document.querySelectorAll('.js-break-seal').forEach((btn) => {
+				btn.addEventListener('click', () => {
+					const targetId = btn.getAttribute('data-target');
+					const reason = btn.getAttribute('data-reason');
+					if (!targetId || !reason) return;
+					const alertEl = document.getElementById(targetId);
+					if (!alertEl) return;
+					alertEl.hidden = false;
+					alertEl.textContent = `⛔ ACESSO NEGADO — ${reason}`;
+					btn.textContent = '🔒 Sigilo Renovado (+100 anos)';
+				});
+			});
+
+			// =====================================================
+			// 4. MODAL PEDIR VAGA (TRAMITAÇÃO EM 4 INSTÂNCIAS)
+			// =====================================================
+			const modal = document.getElementById('vaga-modal');
+			const formStep = document.getElementById('modal-form-step');
+			const processStep = document.getElementById('modal-process-step');
+			const verdictStep = document.getElementById('modal-verdict-step');
+			const candidateInput = document.getElementById('candidate-name');
+			const btnSubmitVaga = document.getElementById('btn-submit-vaga');
+			const tramiteText = document.getElementById('tramite-text');
+			const tramiteLog = document.getElementById('tramite-log');
+			const tramiteBar = document.getElementById('tramite-bar');
+			const verdictTitle = document.getElementById('verdict-title');
+			const verdictBody = document.getElementById('verdict-body');
+
+			let tramiteTimer = null;
+
+			function openVagaModal() {
+				if (!modal || !formStep || !processStep || !verdictStep) return;
+				clearInterval(tramiteTimer);
+				modal.hidden = false;
+				document.body.style.overflow = 'hidden';
+				formStep.hidden = false;
+				processStep.hidden = true;
+				verdictStep.hidden = true;
+				if (candidateInput instanceof HTMLInputElement) {
+					candidateInput.value = '';
+					window.setTimeout(() => candidateInput.focus(), 60);
+				}
+			}
+
+			function closeVagaModal() {
+				if (!modal) return;
+				clearInterval(tramiteTimer);
+				modal.hidden = true;
+				document.body.style.overflow = '';
+			}
+
+			function runTramite() {
+				if (!formStep || !processStep || !verdictStep || !tramiteText || !tramiteLog || !tramiteBar) return;
+				const nome =
+					candidateInput instanceof HTMLInputElement && candidateInput.value.trim()
+						? candidateInput.value.trim()
+						: 'Candidato Anônimo';
+
+				formStep.hidden = true;
+				processStep.hidden = false;
+				verdictStep.hidden = true;
+				tramiteLog.innerHTML = '';
+				tramiteBar.style.width = '10%';
+
+				const steps = [
+					{
+						pct: 25,
+						msg: '🚜 Vistoria de Campo (Miranda — Agricultura): Avaliou seu perfil e concluiu que esse solo não dá safra.',
+					},
+					{
+						pct: 52,
+						msg: '💻 Infraestrutura (Texano — Diretor de TI): Verificou o servidor. Sem espaço para 5º usuário.',
+					},
+					{
+						pct: 78,
+						msg: '🧬 Perícia Ambiental (Koppa — Biólogo): Um 5º indivíduo desequilibraria a fauna local.',
+					},
+					{
+						pct: 100,
+						msg: '⚖️ Julgamento Final (Água Gelada — Juiz): Martelo batido. Sentença emitida!',
+					},
+				];
+
+				let idx = 0;
+				tramiteText.textContent = `Analisando processo de ${nome}...`;
+
+				tramiteTimer = window.setInterval(() => {
+					const step = steps[idx];
+					if (step) {
+						tramiteBar.style.width = `${step.pct}%`;
+						const li = document.createElement('li');
+						li.textContent = step.msg;
+						tramiteLog.appendChild(li);
+						idx++;
+					} else {
+						clearInterval(tramiteTimer);
+						window.setTimeout(() => {
+							processStep.hidden = true;
+							verdictStep.hidden = false;
+							if (verdictTitle) verdictTitle.textContent = `PEDIDO DE ${nome.toUpperCase()} INDEFERIDO`;
+							if (verdictBody) {
+								verdictBody.textContent = `Após vistoria agrícola do Ministro Miranda, parecer técnico do Diretor Texano e laudo ecológico do Biólogo Koppa, o Meritíssimo Juiz Água Gelada indefere o ingresso de ${nome} na Culminância Hedônica da Confraria.`;
+							}
+						}, 420);
+					}
+				}, 560);
+			}
+
+			document.querySelectorAll('.js-open-modal').forEach((btn) => btn.addEventListener('click', openVagaModal));
+			document.querySelectorAll('.js-close-modal').forEach((btn) => btn.addEventListener('click', closeVagaModal));
+			btnSubmitVaga?.addEventListener('click', runTramite);
+			candidateInput?.addEventListener('keydown', (e) => {
+				if (e.key === 'Enter') runTramite();
+			});
+
+			modal?.addEventListener('click', (e) => {
+				if (e.target === modal) closeVagaModal();
+			});
+
+			document.addEventListener('keydown', (e) => {
+				if (e.key === 'Escape' && modal && !modal.hidden) closeVagaModal();
+			});
+		</script>
+
+		<style>
+			:root {
+				--bg: #070414;
+				--surface: rgba(16, 12, 36, 0.78);
+				--border: rgba(255, 255, 255, 0.12);
+				--text: #f8fafc;
+				--muted: #94a3b8;
+				--cyan: #00f0ff;
+				--pink: #ff2e93;
+				--amber: #ffb800;
+				--emerald: #10b981;
+				--purple: #a855f7;
+				--red: #f43f5e;
+				--radius: 20px;
+			}
+
+			*,
+			*::before,
+			*::after {
+				box-sizing: border-box;
+			}
+
+			html {
+				scroll-behavior: smooth;
+				background: var(--bg);
+				color: var(--text);
+				font-family: 'Inter', system-ui, -apple-system, sans-serif;
+			}
+
+			body {
+				margin: 0;
+				min-height: 100vh;
+				overflow-x: hidden;
+				line-height: 1.6;
+			}
+
+			h1,
+			h2,
+			h3,
+			.brand-crest,
+			.kpi-val {
+				font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+				letter-spacing: -0.025em;
+			}
+
+			.mono {
+				font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+				font-size: 0.82rem;
+			}
+
+			a {
+				color: inherit;
+				text-decoration: none;
+			}
+
+			.container {
+				width: min(1160px, calc(100% - 2rem));
+				margin-inline: auto;
+			}
+
+			/* ===== AMBIENT BG ===== */
+			.bg-canvas {
+				position: fixed;
+				inset: 0;
+				z-index: -1;
+				overflow: hidden;
+				pointer-events: none;
+				background: radial-gradient(circle at 50% 0%, #170d3a 0%, var(--bg) 62%);
+			}
+
+			.grid-overlay {
+				position: absolute;
+				inset: 0;
+				background-image:
+					linear-gradient(rgba(0, 240, 255, 0.04) 1px, transparent 1px),
+					linear-gradient(90deg, rgba(255, 46, 147, 0.04) 1px, transparent 1px);
+				background-size: 46px 46px;
+				mask-image: radial-gradient(circle at 50% 20%, #000 25%, transparent 80%);
+			}
+
+			.orb {
+				position: absolute;
+				border-radius: 50%;
+				filter: blur(115px);
+				opacity: 0.25;
+			}
+
+			.orb-cyan {
+				width: 420px;
+				height: 420px;
+				background: var(--cyan);
+				top: -140px;
+				left: -100px;
+			}
+
+			.orb-pink {
+				width: 440px;
+				height: 440px;
+				background: var(--pink);
+				top: 24%;
+				right: -140px;
+			}
+
+			.orb-amber {
+				width: 340px;
+				height: 340px;
+				background: var(--amber);
+				bottom: -120px;
+				left: 30%;
+				opacity: 0.14;
+			}
+
+			/* ===== GOV STRIP & NAVBAR ===== */
+			.gov-strip {
+				background: linear-gradient(90deg, rgba(0, 240, 255, 0.14), rgba(255, 46, 147, 0.14));
+				border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+				font-family: 'JetBrains Mono', monospace;
+				font-size: 0.72rem;
+				color: #cbd5e1;
+				padding: 0.42rem 0;
+			}
+
+			.gov-strip-inner {
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+				gap: 1rem;
+				flex-wrap: wrap;
+			}
+
+			.gov-strip-right {
+				color: var(--cyan);
+			}
+
+			.navbar {
+				position: sticky;
+				top: 0;
+				z-index: 40;
+				backdrop-filter: blur(16px);
+				background: rgba(7, 4, 20, 0.8);
+				border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+			}
+
+			.nav-inner {
+				height: 68px;
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				gap: 1rem;
+			}
+
+			.brand {
+				display: inline-flex;
+				align-items: center;
+				gap: 0.7rem;
+			}
+
+			.brand-crest {
+				padding: 0.35rem 0.65rem;
+				border-radius: 10px;
+				font-weight: 800;
+				font-size: 1rem;
+				background: linear-gradient(135deg, var(--cyan), var(--pink));
+				color: #070414;
+			}
+
+			.brand-full {
+				display: flex;
+				flex-direction: column;
+				line-height: 1.15;
+			}
+
+			.brand-full strong {
+				font-size: 0.96rem;
+			}
+
+			.brand-full small {
+				font-size: 0.72rem;
+				color: var(--muted);
+			}
+
+			.nav-links {
+				display: flex;
+				gap: 1.5rem;
+				font-size: 0.92rem;
+				font-weight: 500;
+				color: #cbd5e1;
+			}
+
+			.nav-links a:hover {
+				color: var(--cyan);
+			}
+
+			/* ===== BUTTONS & ACCENTS ===== */
+			.gradient-text {
+				background: linear-gradient(90deg, var(--cyan), #c084fc 52%, var(--pink));
+				-webkit-background-clip: text;
+				background-clip: text;
+				color: transparent;
+			}
+
+			.btn-primary,
+			.btn-outline,
+			.btn-subtle,
+			.btn-white {
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				gap: 0.45rem;
+				border-radius: 12px;
+				font-weight: 700;
+				font-family: inherit;
+				cursor: pointer;
+				border: 1px solid transparent;
+				transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+			}
+
+			.btn-sm {
+				padding: 0.55rem 0.95rem;
+				font-size: 0.86rem;
+			}
+
+			.btn-lg {
+				padding: 0.9rem 1.45rem;
+				font-size: 0.98rem;
+			}
+
+			.btn-block {
+				width: 100%;
+				padding: 0.88rem 1.2rem;
+				font-size: 0.96rem;
+			}
+
+			.btn-primary {
+				color: #fff;
+				background: linear-gradient(135deg, #0891b2, #9333ea 55%, #db2777);
+				box-shadow: 0 8px 24px rgba(147, 51, 234, 0.35);
+			}
+
+			.btn-primary:hover:not(:disabled) {
+				transform: translateY(-2px);
+				box-shadow: 0 12px 30px rgba(219, 39, 119, 0.48);
+			}
+
+			.btn-outline {
+				color: var(--text);
+				background: rgba(255, 255, 255, 0.05);
+				border-color: rgba(255, 255, 255, 0.2);
+			}
+
+			.btn-outline:hover:not(:disabled) {
+				border-color: var(--cyan);
+				background: rgba(0, 240, 255, 0.08);
+				transform: translateY(-2px);
+			}
+
+			.btn-subtle {
+				color: #e2e8f0;
+				background: rgba(255, 255, 255, 0.04);
+				border-color: rgba(255, 255, 255, 0.1);
+			}
+
+			.btn-subtle:hover:not(:disabled) {
+				border-color: var(--pink);
+				background: rgba(255, 46, 147, 0.1);
+			}
+
+			.btn-white {
+				background: #fff;
+				color: #090517;
+				box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+			}
+
+			.btn-white:hover {
+				transform: translateY(-2px);
+			}
+
+			button:disabled {
+				opacity: 0.45;
+				cursor: not-allowed;
+			}
+
+			/* ===== HERO ===== */
+			.hero {
+				padding: 4rem 0 3.5rem;
+			}
+
+			.hero-grid {
+				display: grid;
+				grid-template-columns: 1.15fr 0.85fr;
+				gap: 2.8rem;
+				align-items: center;
+			}
+
+			.status-pill {
+				display: inline-flex;
+				align-items: center;
+				gap: 0.55rem;
+				padding: 0.38rem 0.85rem;
+				border-radius: 999px;
+				font-family: 'JetBrains Mono', monospace;
+				font-size: 0.74rem;
+				color: var(--cyan);
+				background: rgba(0, 240, 255, 0.08);
+				border: 1px solid rgba(0, 240, 255, 0.28);
+				margin-bottom: 1.1rem;
+			}
+
+			.pulse-dot {
+				width: 8px;
+				height: 8px;
+				border-radius: 50%;
+				background: #22c55e;
+				box-shadow: 0 0 10px #22c55e;
+			}
+
+			.hero-title {
+				margin: 0 0 0.9rem;
+				font-size: clamp(2.4rem, 5vw, 3.8rem);
+				line-height: 1.07;
+			}
+
+			.hero-motto {
+				margin: 0 0 1rem;
+				font-size: 1.08rem;
+				font-weight: 600;
+				color: var(--amber);
+			}
+
+			.hero-desc {
+				margin: 0 0 1.8rem;
+				color: #cbd5e1;
+				font-size: 1.04rem;
+				max-width: 56ch;
+			}
+
+			.hero-actions {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.75rem;
+				margin-bottom: 2rem;
+			}
+
+			.hero-quick-stats {
+				display: grid;
+				grid-template-columns: repeat(3, minmax(0, 1fr));
+				gap: 1rem;
+				padding-top: 1.35rem;
+				border-top: 1px solid rgba(255, 255, 255, 0.1);
+			}
+
+			.hero-quick-stats strong {
+				display: block;
+				font-family: 'Space Grotesk', sans-serif;
+				font-size: 1.65rem;
+				color: #fff;
+				line-height: 1.1;
+			}
+
+			.hero-quick-stats span {
+				font-size: 0.8rem;
+				color: var(--muted);
+			}
+
+			.emblem-frame {
+				margin: 0;
+				padding: 10px;
+				border-radius: 24px;
+				background: linear-gradient(135deg, rgba(0, 240, 255, 0.35), rgba(255, 46, 147, 0.35), rgba(255, 184, 0, 0.3));
+				box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+			}
+
+			.emblem-inner {
+				border-radius: 16px;
+				overflow: hidden;
+				background: #070414;
+			}
+
+			.hero-img {
+				display: block;
+				width: 100%;
+				height: auto;
+				aspect-ratio: 1 / 1;
+				object-fit: cover;
+			}
+
+			.emblem-caption {
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				gap: 0.5rem;
+				padding: 0.7rem 0.5rem 0.25rem;
+				font-size: 0.78rem;
+				color: #e2e8f0;
+			}
+
+			.caption-tag {
+				font-family: 'JetBrains Mono', monospace;
+				font-size: 0.68rem;
+				padding: 0.18rem 0.5rem;
+				border-radius: 6px;
+				background: rgba(7, 4, 20, 0.75);
+				color: var(--cyan);
+			}
+
+			/* ===== MARQUEE ===== */
+			.marquee-wrap {
+				overflow: hidden;
+				border-block: 1px solid rgba(255, 255, 255, 0.1);
+				background: rgba(255, 255, 255, 0.03);
+				padding: 0.8rem 0;
+			}
+
+			.marquee-track {
+				display: flex;
+				width: max-content;
+				gap: 2rem;
+				animation: marquee 30s linear infinite;
+			}
+
+			.marquee-item {
+				display: inline-flex;
+				align-items: center;
+				gap: 2rem;
+				font-family: 'JetBrains Mono', monospace;
+				font-size: 0.82rem;
+				font-weight: 700;
+				color: #cbd5e1;
+				white-space: nowrap;
+			}
+
+			.marquee-sep {
+				color: var(--pink);
+			}
+
+			@keyframes marquee {
+				from {
+					transform: translateX(0);
+				}
+				to {
+					transform: translateX(-50%);
+				}
+			}
+
+			/* ===== SECTIONS & PANELS ===== */
+			.section {
+				padding: 4.2rem 0;
+			}
+
+			.section-head {
+				text-align: center;
+				max-width: 720px;
+				margin: 0 auto 2.6rem;
+			}
+
+			.section-head.compact {
+				margin-bottom: 1.8rem;
+			}
+
+			.eyebrow {
+				display: inline-block;
+				font-family: 'JetBrains Mono', monospace;
+				font-size: 0.74rem;
+				font-weight: 700;
+				letter-spacing: 0.08em;
+				color: var(--cyan);
+				padding: 0.3rem 0.75rem;
+				border-radius: 999px;
+				background: rgba(0, 240, 255, 0.08);
+				border: 1px solid rgba(0, 240, 255, 0.22);
+				margin-bottom: 0.85rem;
+			}
+
+			.section-title {
+				margin: 0 0 0.75rem;
+				font-size: clamp(1.85rem, 3.6vw, 2.8rem);
+				line-height: 1.12;
+			}
+
+			.section-sub {
+				margin: 0;
+				color: var(--muted);
+				font-size: 1.02rem;
+			}
+
+			.panel {
+				background: var(--surface);
+				border: 1px solid var(--border);
+				border-radius: var(--radius);
+				backdrop-filter: blur(14px);
+			}
+
+			/* ===== MEMBERS ===== */
+			.members-grid {
+				display: grid;
+				grid-template-columns: repeat(4, 1fr);
+				gap: 1.2rem;
+			}
+
+			.member-card {
+				padding: 1.5rem 1.3rem;
+				display: flex;
+				flex-direction: column;
+				transition: transform 0.2s ease, border-color 0.2s ease;
+			}
+
+			.member-card:hover {
+				transform: translateY(-4px);
+			}
+
+			.accent-cyan:hover {
+				border-color: var(--cyan);
+			}
+			.accent-amber:hover {
+				border-color: var(--amber);
+			}
+			.accent-emerald:hover {
+				border-color: var(--emerald);
+			}
+			.accent-pink:hover {
+				border-color: var(--pink);
+			}
+
+			.member-top {
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				margin-bottom: 1rem;
+			}
+
+			.member-emoji {
+				width: 52px;
+				height: 52px;
+				border-radius: 14px;
+				display: grid;
+				place-items: center;
+				font-size: 1.7rem;
+				background: rgba(255, 255, 255, 0.07);
+				border: 1px solid rgba(255, 255, 255, 0.14);
+			}
+
+			.role-badge {
+				font-family: 'JetBrains Mono', monospace;
+				font-size: 0.66rem;
+				font-weight: 700;
+				padding: 0.24rem 0.55rem;
+				border-radius: 999px;
+				background: rgba(255, 255, 255, 0.07);
+				color: #e2e8f0;
+			}
+
+			.accent-cyan .role-badge {
+				color: var(--cyan);
+				border: 1px solid rgba(0, 240, 255, 0.3);
+			}
+			.accent-amber .role-badge {
+				color: var(--amber);
+				border: 1px solid rgba(255, 184, 0, 0.35);
+			}
+			.accent-emerald .role-badge {
+				color: var(--emerald);
+				border: 1px solid rgba(16, 185, 129, 0.35);
+			}
+			.accent-pink .role-badge {
+				color: var(--pink);
+				border: 1px solid rgba(255, 46, 147, 0.35);
+			}
+
+			.member-name {
+				margin: 0;
+				font-size: 1.45rem;
+			}
+
+			.member-role {
+				font-weight: 700;
+				font-size: 0.92rem;
+				color: var(--cyan);
+				margin-top: 0.15rem;
+			}
+
+			.accent-amber .member-role {
+				color: var(--amber);
+			}
+			.accent-emerald .member-role {
+				color: var(--emerald);
+			}
+			.accent-pink .member-role {
+				color: var(--pink);
+			}
+
+			.member-dept {
+				font-size: 0.76rem;
+				color: var(--muted);
+				margin-bottom: 0.9rem;
+			}
+
+			.member-bio {
+				margin: 0 0 1rem;
+				font-size: 0.88rem;
+				color: #cbd5e1;
+			}
+
+			.perk-list {
+				list-style: none;
+				margin: 0 0 1.2rem;
+				padding: 0;
+				display: flex;
+				flex-direction: column;
+				gap: 0.38rem;
+				font-size: 0.81rem;
+				color: var(--muted);
+				flex-grow: 1;
+			}
+
+			.member-status {
+				display: flex;
+				align-items: center;
+				gap: 0.45rem;
+				padding-top: 0.85rem;
+				border-top: 1px solid rgba(255, 255, 255, 0.08);
+				font-size: 0.76rem;
+				color: #e2e8f0;
+			}
+
+			.status-dot {
+				width: 7px;
+				height: 7px;
+				border-radius: 50%;
+				background: #22c55e;
+				flex-shrink: 0;
+			}
+
+			/* ===== GERADOR DE CONVOCAÇÕES ===== */
+			.convocacao-shell {
+				padding: 2.5rem;
+				border-radius: 26px;
+				background: linear-gradient(180deg, rgba(20, 14, 48, 0.92), rgba(10, 7, 26, 0.95));
+				border: 1px solid rgba(0, 240, 255, 0.28);
+				box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+			}
+
+			.convocacao-form {
+				display: grid;
+				grid-template-columns: repeat(3, 1fr);
+				gap: 1rem;
+				margin-bottom: 1.4rem;
+				align-items: end;
+			}
+
+			.field {
+				display: flex;
+				flex-direction: column;
+				gap: 0.4rem;
+			}
+
+			.field label {
+				font-size: 0.82rem;
+				font-weight: 600;
+				color: #e2e8f0;
+			}
+
+			.field .opt {
+				font-weight: 400;
+				color: var(--muted);
+			}
+
+			.input-ctrl {
+				width: 100%;
+				height: 46px;
+				padding: 0 0.9rem;
+				border-radius: 12px;
+				border: 1px solid rgba(255, 255, 255, 0.16);
+				background: rgba(5, 3, 15, 0.8);
+				color: #fff;
+				font-family: inherit;
+				font-size: 0.92rem;
+				outline: none;
+			}
+
+			.input-ctrl:focus {
+				border-color: var(--cyan);
+				box-shadow: 0 0 0 3px rgba(0, 240, 255, 0.16);
+			}
+
+			.input-ctrl option {
+				background: #0d0824;
+				color: #fff;
+			}
+
+			.doc-preview {
+				border-radius: 16px;
+				overflow: hidden;
+				border: 1px solid rgba(255, 255, 255, 0.12);
+				background: rgba(4, 2, 12, 0.9);
+			}
+
+			.doc-bar {
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				padding: 0.7rem 1rem;
+				background: rgba(255, 255, 255, 0.04);
+				border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+				color: var(--cyan);
+			}
+
+			.doc-stamp-pill {
+				font-family: 'JetBrains Mono', monospace;
+				font-size: 0.7rem;
+				font-weight: 700;
+				padding: 0.2rem 0.55rem;
+				border-radius: 6px;
+				background: rgba(16, 185, 129, 0.15);
+				border: 1px solid rgba(16, 185, 129, 0.4);
+				color: #6ee7b7;
+			}
+
+			.doc-body {
+				padding: 1.4rem;
+				min-height: 155px;
+			}
+
+			.doc-placeholder {
+				margin: 0;
+				color: var(--muted);
+			}
+
+			:global(.doc-text) {
+				margin: 0;
+				white-space: pre-wrap;
+				font-family: 'Inter', system-ui, sans-serif;
+				font-size: 0.96rem;
+				line-height: 1.65;
+				color: #f1f5f9;
+			}
+
+			.doc-actions {
+				display: flex;
+				flex-wrap: wrap;
+				align-items: center;
+				gap: 0.75rem;
+				padding: 0.85rem 1.2rem;
+				border-top: 1px solid rgba(255, 255, 255, 0.08);
+				background: rgba(255, 255, 255, 0.02);
+			}
+
+			.copy-msg {
+				font-size: 0.85rem;
+				font-weight: 600;
+				color: #4ade80;
+			}
+
+			/* ===== ROLETA FÍSICA ===== */
+			.roulette-box {
+				padding: 2rem;
+				max-width: 980px;
+				margin-inline: auto;
+			}
+
+			.roulette-modes {
+				display: flex;
+				flex-wrap: wrap;
+				justify-content: center;
+				gap: 0.65rem;
+				margin-bottom: 2rem;
+			}
+
+			.mode-btn {
+				padding: 0.62rem 1.1rem;
+				border-radius: 999px;
+				border: 1px solid rgba(255, 255, 255, 0.15);
+				background: rgba(255, 255, 255, 0.04);
+				color: #cbd5e1;
+				font-family: inherit;
+				font-weight: 600;
+				font-size: 0.9rem;
+				cursor: pointer;
+				transition: all 0.18s ease;
+			}
+
+			.mode-btn.active {
+				background: linear-gradient(135deg, rgba(0, 240, 255, 0.2), rgba(255, 46, 147, 0.22));
+				border-color: var(--cyan);
+				color: #fff;
+			}
+
+			.roulette-layout {
+				display: grid;
+				grid-template-columns: 1.05fr 0.95fr;
+				gap: 2.2rem;
+				align-items: center;
+			}
+
+			.wheel-column {
+				display: flex;
+				justify-content: center;
+			}
+
+			.wheel-wrap {
+				position: relative;
+				width: min(410px, 100%);
+				aspect-ratio: 1 / 1;
+				display: grid;
+				place-items: center;
+			}
+
+			.wheel-pointer {
+				position: absolute;
+				top: -12px;
+				left: 50%;
+				transform: translateX(-50%);
+				transform-origin: 50% 24%;
+				z-index: 5;
+				filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.7));
+				pointer-events: none;
+			}
+
+			.wheel-pointer.tick {
+				animation: pointerTick 0.12s ease-out;
+			}
+
+			.wheel-pointer.tick-rev {
+				animation: pointerTickRev 0.14s ease-out;
+			}
+
+			@keyframes pointerTick {
+				0% {
+					transform: translateX(-50%) rotate(0deg);
+				}
+				40% {
+					transform: translateX(-50%) rotate(-24deg);
+				}
+				100% {
+					transform: translateX(-50%) rotate(0deg);
+				}
+			}
+
+			@keyframes pointerTickRev {
+				0% {
+					transform: translateX(-50%) rotate(0deg);
+				}
+				40% {
+					transform: translateX(-50%) rotate(24deg);
+				}
+				100% {
+					transform: translateX(-50%) rotate(0deg);
+				}
+			}
+
+			.wheel-svg {
+				width: 100%;
+				height: 100%;
+				display: block;
+				filter: drop-shadow(0 18px 40px rgba(0, 0, 0, 0.55));
+			}
+
+			:global(.rim-light.even) {
+				animation: bulbBlink 1.2s ease-in-out infinite;
+			}
+
+			:global(.rim-light.odd) {
+				animation: bulbBlink 1.2s ease-in-out 0.6s infinite;
+			}
+
+			@keyframes bulbBlink {
+				0%,
+				100% {
+					opacity: 1;
+				}
+				50% {
+					opacity: 0.35;
+				}
+			}
+
+			.wheel-center-btn {
+				position: absolute;
+				width: 68px;
+				height: 68px;
+				border-radius: 50%;
+				border: 3px solid var(--amber);
+				background: radial-gradient(circle at 30% 30%, #241754, #090517);
+				color: #fff;
+				font-family: 'Space Grotesk', sans-serif;
+				font-weight: 800;
+				font-size: 0.84rem;
+				letter-spacing: 0.04em;
+				cursor: pointer;
+				box-shadow: 0 0 24px rgba(255, 184, 0, 0.45);
+				transition: transform 0.18s ease, box-shadow 0.18s ease;
+			}
+
+			.wheel-center-btn:hover:not(:disabled) {
+				transform: scale(1.08);
+				box-shadow: 0 0 32px rgba(0, 240, 255, 0.65);
+			}
+
+			.wheel-info {
+				display: flex;
+				flex-direction: column;
+				gap: 1rem;
+			}
+
+			.roulette-stage {
+				padding: 1.6rem 1.4rem;
+				border-radius: 18px;
+				background: rgba(4, 2, 12, 0.85);
+				border: 1px solid rgba(255, 255, 255, 0.1);
+				text-align: center;
+			}
+
+			.roulette-label {
+				font-family: 'JetBrains Mono', monospace;
+				font-size: 0.72rem;
+				letter-spacing: 0.08em;
+				color: var(--amber);
+				margin-bottom: 0.65rem;
+			}
+
+			.roulette-display {
+				font-family: 'Space Grotesk', sans-serif;
+				font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+				font-weight: 800;
+				color: #fff;
+				min-height: 2.5rem;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+			}
+
+			.roulette-display.spinning {
+				color: var(--cyan);
+			}
+
+			.roulette-note {
+				margin: 0.75rem auto 0;
+				font-size: 0.9rem;
+				color: var(--muted);
+			}
+
+			.roulette-actions {
+				display: flex;
+				flex-direction: column;
+				gap: 0.6rem;
+			}
+
+			.audit-msg {
+				padding: 0.75rem 0.9rem;
+				border-radius: 12px;
+				background: rgba(16, 185, 129, 0.12);
+				border: 1px solid rgba(16, 185, 129, 0.35);
+				color: #a7f3d0;
+				font-size: 0.82rem;
+			}
+
+			.coincidence-board {
+				display: grid;
+				grid-template-columns: repeat(3, 1fr);
+				gap: 0.6rem;
+			}
+
+			.coinc-item {
+				padding: 0.75rem 0.6rem;
+				border-radius: 12px;
+				background: rgba(255, 255, 255, 0.04);
+				border: 1px solid rgba(255, 255, 255, 0.09);
+				text-align: center;
+			}
+
+			.coinc-item span {
+				display: block;
+				font-size: 0.72rem;
+				color: var(--muted);
+				margin-bottom: 0.2rem;
+			}
+
+			.coinc-item strong {
+				font-size: 1.15rem;
+			}
+
+			.coinc-item strong.green {
+				color: var(--emerald);
+			}
+
+			.coinc-item strong.pink {
+				color: var(--pink);
+			}
+
+			/* ===== OUVIDORIA & BOTÃO DE PÂNICO ===== */
+			.ouvidoria-grid {
+				display: grid;
+				grid-template-columns: 1.2fr 0.8fr;
+				gap: 1.4rem;
+				align-items: stretch;
+			}
+
+			.ouvidoria-card,
+			.panic-card {
+				padding: 1.85rem;
+				display: flex;
+				flex-direction: column;
+			}
+
+			.card-kicker {
+				font-family: 'JetBrains Mono', monospace;
+				font-size: 0.72rem;
+				font-weight: 700;
+				letter-spacing: 0.08em;
+				color: var(--cyan);
+				margin-bottom: 0.5rem;
+			}
+
+			.card-kicker.pink {
+				color: var(--pink);
+			}
+
+			.card-h3 {
+				margin: 0 0 0.45rem;
+				font-size: 1.45rem;
+			}
+
+			.card-p {
+				margin: 0 0 1.35rem;
+				color: var(--muted);
+				font-size: 0.92rem;
+			}
+
+			.ouv-form {
+				display: flex;
+				flex-direction: column;
+				gap: 0.9rem;
+			}
+
+			.ouv-result {
+				margin-top: 1.25rem;
+				padding: 1.15rem;
+				border-radius: 16px;
+				background: rgba(4, 2, 12, 0.85);
+				border: 1px solid rgba(255, 255, 255, 0.14);
+			}
+
+			.ouv-res-top {
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				gap: 0.5rem;
+				margin-bottom: 0.65rem;
+				color: var(--muted);
+			}
+
+			.ouv-result h4 {
+				margin: 0 0 0.4rem;
+				font-family: 'Space Grotesk', sans-serif;
+				font-size: 1.05rem;
+			}
+
+			.ouv-result p {
+				margin: 0 0 0.9rem;
+				font-size: 0.88rem;
+				color: #cbd5e1;
+			}
+
+			.ouv-res-actions {
+				display: flex;
+				flex-wrap: wrap;
+				align-items: center;
+				gap: 0.75rem;
+			}
+
+			.hazard-box {
+				flex-grow: 1;
+				display: grid;
+				place-items: center;
+				padding: 1.8rem 1rem;
+				border-radius: 18px;
+				background: repeating-linear-gradient(
+					-45deg,
+					rgba(244, 63, 94, 0.08),
+					rgba(244, 63, 94, 0.08) 12px,
+					rgba(255, 184, 0, 0.08) 12px,
+					rgba(255, 184, 0, 0.08) 24px
+				);
+				border: 1px dashed rgba(244, 63, 94, 0.45);
+				margin-bottom: 1.2rem;
+			}
+
+			.panic-btn {
+				width: 196px;
+				height: 196px;
+				border-radius: 50%;
+				border: 6px solid #450a0a;
+				background: radial-gradient(circle at 32% 28%, #fb7185, #e11d48 52%, #9f1239 100%);
+				color: #fff;
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+				justify-content: center;
+				gap: 0.25rem;
+				cursor: pointer;
+				box-shadow:
+					0 14px 35px rgba(225, 29, 72, 0.55),
+					inset 0 4px 12px rgba(255, 255, 255, 0.35);
+				transition: transform 0.14s ease, box-shadow 0.14s ease;
+			}
+
+			.panic-btn:hover {
+				transform: scale(1.04);
+				box-shadow:
+					0 18px 46px rgba(244, 63, 94, 0.7),
+					inset 0 4px 12px rgba(255, 255, 255, 0.45);
+			}
+
+			.panic-btn:active {
+				transform: scale(0.95);
+			}
+
+			.panic-emoji {
+				font-size: 2rem;
+			}
+
+			.panic-label {
+				font-family: 'Space Grotesk', sans-serif;
+				font-weight: 800;
+				font-size: 0.95rem;
+				letter-spacing: 0.04em;
+			}
+
+			.panic-btn small {
+				font-size: 0.66rem;
+				opacity: 0.9;
+				letter-spacing: 0.06em;
+			}
+
+			.panic-stats {
+				display: grid;
+				grid-template-columns: repeat(2, 1fr);
+				gap: 0.75rem;
+			}
+
+			.panic-stats div {
+				padding: 0.75rem;
+				border-radius: 12px;
+				background: rgba(255, 255, 255, 0.04);
+				border: 1px solid rgba(255, 255, 255, 0.08);
+				text-align: center;
+			}
+
+			.panic-stats span {
+				display: block;
+				font-size: 0.72rem;
+				color: var(--muted);
+			}
+
+			.panic-stats strong {
+				font-size: 1.15rem;
+				color: var(--cyan);
+			}
+
+			.panic-stats strong.pink {
+				color: var(--pink);
+			}
+
+			/* Fake Server Crash Overlay */
+			.crash-overlay {
+				position: fixed;
+				inset: 0;
+				z-index: 200;
+				display: grid;
+				place-items: center;
+				padding: 1.5rem;
+				background: #060918;
+				background-image: radial-gradient(circle at 50% 35%, rgba(225, 29, 72, 0.22), #050712 70%);
+			}
+
+			.crash-overlay[hidden] {
+				display: none;
+			}
+
+			.crash-box {
+				width: min(560px, 100%);
+				padding: 2.2rem 2rem;
+				border-radius: 20px;
+				border: 1px solid rgba(244, 63, 94, 0.5);
+				background: rgba(10, 6, 22, 0.95);
+				text-align: center;
+				box-shadow: 0 24px 80px rgba(225, 29, 72, 0.35);
+			}
+
+			.crash-code {
+				font-family: 'JetBrains Mono', monospace;
+				font-size: 0.78rem;
+				font-weight: 700;
+				color: #fda4af;
+				margin-bottom: 0.8rem;
+			}
+
+			.crash-box h2 {
+				margin: 0 0 0.85rem;
+				font-size: 1.5rem;
+			}
+
+			.crash-box p {
+				margin: 0 0 0.75rem;
+				color: #cbd5e1;
+			}
+
+			.crash-sub {
+				font-size: 0.88rem;
+				color: var(--muted);
+			}
+
+			.crash-timer {
+				margin: 1.25rem 0;
+				font-family: 'JetBrains Mono', monospace;
+				font-size: 0.95rem;
+				color: var(--cyan);
+			}
+
+			/* ===== PORTAL DA TRANSPARÊNCIA ===== */
+			.transp-kpis {
+				display: grid;
+				grid-template-columns: repeat(4, 1fr);
+				gap: 1rem;
+				margin-bottom: 1.4rem;
+			}
+
+			.kpi-card {
+				padding: 1.35rem 1.2rem;
+				display: flex;
+				flex-direction: column;
+				gap: 0.2rem;
+			}
+
+			.kpi-label {
+				font-size: 0.78rem;
+				color: var(--muted);
+				font-weight: 600;
+			}
+
+			.kpi-val {
+				font-size: 1.8rem;
+				line-height: 1.15;
+			}
+
+			.kpi-val.cyan {
+				color: var(--cyan);
+			}
+			.kpi-val.pink {
+				color: var(--pink);
+			}
+			.kpi-val.amber {
+				color: var(--amber);
+			}
+			.kpi-val.emerald {
+				color: var(--emerald);
+			}
+
+			.kpi-card small {
+				font-size: 0.75rem;
+				color: #64748b;
+			}
+
+			.transp-panel {
+				overflow: hidden;
+			}
+
+			.transp-tabs {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.5rem;
+				padding: 1rem 1.25rem;
+				border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+				background: rgba(255, 255, 255, 0.025);
+			}
+
+			.t-tab {
+				padding: 0.6rem 1rem;
+				border-radius: 10px;
+				border: 1px solid transparent;
+				background: transparent;
+				color: #94a3b8;
+				font-family: inherit;
+				font-weight: 700;
+				font-size: 0.88rem;
+				cursor: pointer;
+				transition: all 0.18s ease;
+			}
+
+			.t-tab:hover {
+				color: #fff;
+				background: rgba(255, 255, 255, 0.05);
+			}
+
+			.t-tab.active {
+				color: #fff;
+				background: rgba(0, 240, 255, 0.12);
+				border-color: rgba(0, 240, 255, 0.4);
+			}
+
+			.t-content {
+				padding: 1.4rem;
+			}
+
+			.t-content[hidden] {
+				display: none;
+			}
+
+			.table-scroll {
+				overflow-x: auto;
+			}
+
+			.data-table {
+				width: 100%;
+				border-collapse: collapse;
+				min-width: 680px;
+				font-size: 0.9rem;
+			}
+
+			.data-table th {
+				text-align: left;
+				padding: 0.8rem 0.9rem;
+				font-size: 0.74rem;
+				text-transform: uppercase;
+				letter-spacing: 0.08em;
+				color: var(--muted);
+				border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+			}
+
+			.data-table td {
+				padding: 0.95rem 0.9rem;
+				border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+				color: #e2e8f0;
+			}
+
+			.data-table tr:last-child td {
+				border-bottom: none;
+			}
+
+			.val-col {
+				font-weight: 700;
+				color: #fff;
+			}
+
+			.pill {
+				display: inline-block;
+				font-size: 0.72rem;
+				font-weight: 700;
+				padding: 0.24rem 0.6rem;
+				border-radius: 999px;
+				white-space: nowrap;
+			}
+
+			.tone-cyan {
+				background: rgba(0, 240, 255, 0.14);
+				color: var(--cyan);
+				border: 1px solid rgba(0, 240, 255, 0.35);
+			}
+			.tone-pink {
+				background: rgba(255, 46, 147, 0.14);
+				color: #f9a8d4;
+				border: 1px solid rgba(255, 46, 147, 0.35);
+			}
+			.tone-amber {
+				background: rgba(255, 184, 0, 0.14);
+				color: #fcd34d;
+				border: 1px solid rgba(255, 184, 0, 0.35);
+			}
+			.tone-emerald {
+				background: rgba(16, 185, 129, 0.14);
+				color: #6ee7b7;
+				border: 1px solid rgba(16, 185, 129, 0.35);
+			}
+			.tone-purple {
+				background: rgba(168, 85, 247, 0.16);
+				color: #d8b4fe;
+				border: 1px solid rgba(168, 85, 247, 0.35);
+			}
+			.tone-red {
+				background: rgba(244, 63, 94, 0.16);
+				color: #fda4af;
+				border: 1px solid rgba(244, 63, 94, 0.4);
+			}
+
+			.rulings-grid,
+			.sigilo-grid {
+				display: grid;
+				grid-template-columns: repeat(2, 1fr);
+				gap: 1rem;
+			}
+
+			.ruling-card,
+			.sigilo-card {
+				padding: 1.25rem;
+				border-radius: 16px;
+				background: rgba(4, 2, 12, 0.72);
+				border: 1px solid rgba(255, 255, 255, 0.1);
+			}
+
+			.ruling-top,
+			.sigilo-top {
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				gap: 0.5rem;
+				margin-bottom: 0.65rem;
+				color: var(--muted);
+			}
+
+			.ruling-card h3,
+			.sigilo-card h3 {
+				margin: 0 0 0.35rem;
+				font-size: 1.06rem;
+			}
+
+			.ruling-parties,
+			.sigilo-auth {
+				font-size: 0.8rem;
+				color: var(--cyan);
+				margin: 0 0 0.75rem;
+			}
+
+			.ruling-card p {
+				margin: 0;
+				font-size: 0.9rem;
+				color: #cbd5e1;
+			}
+
+			.sigilo-alert {
+				margin-top: 0.85rem;
+				padding: 0.75rem 0.9rem;
+				border-radius: 12px;
+				background: rgba(244, 63, 94, 0.12);
+				border: 1px solid rgba(244, 63, 94, 0.35);
+				color: #fecdd3;
+				font-size: 0.84rem;
+				font-weight: 500;
+			}
+
+			/* ===== JOIN BANNER ===== */
+			.join-banner {
+				text-align: center;
+				padding: 3.4rem 2rem;
+				border-radius: 26px;
+				background: linear-gradient(135deg, #0e7490 0%, #6d28d9 52%, #be185d 100%);
+				box-shadow: 0 24px 60px rgba(109, 40, 217, 0.35);
+			}
+
+			.eyebrow-dark {
+				display: inline-block;
+				font-family: 'JetBrains Mono', monospace;
+				font-size: 0.74rem;
+				font-weight: 700;
+				padding: 0.3rem 0.8rem;
+				border-radius: 999px;
+				background: rgba(0, 0, 0, 0.28);
+				margin-bottom: 0.9rem;
+			}
+
+			.join-banner h2 {
+				margin: 0 auto 0.8rem;
+				max-width: 22ch;
+				font-size: clamp(1.7rem, 3.6vw, 2.5rem);
+				line-height: 1.12;
+			}
+
+			.join-banner p {
+				margin: 0 auto 1.7rem;
+				max-width: 56ch;
+				color: rgba(255, 255, 255, 0.92);
+			}
+
+			/* ===== FOOTER ===== */
+			.footer {
+				border-top: 1px solid rgba(255, 255, 255, 0.08);
+				padding: 2.2rem 0 2.8rem;
+			}
+
+			.footer-inner {
+				display: flex;
+				flex-wrap: wrap;
+				align-items: center;
+				justify-content: space-between;
+				gap: 1.2rem;
+			}
+
+			.footer-brand {
+				font-family: 'Space Grotesk', sans-serif;
+				font-weight: 700;
+				font-size: 1.05rem;
+			}
+
+			.footer-copy {
+				margin: 0.3rem 0 0;
+				font-size: 0.84rem;
+				color: var(--muted);
+			}
+
+			.footer-credit {
+				color: #cbd5e1;
+			}
+
+			.footer-credit strong {
+				color: var(--cyan);
+			}
+
+			.footer-tags {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.5rem;
+			}
+
+			.mono-pill {
+				font-family: 'JetBrains Mono', monospace;
+				font-size: 0.72rem;
+				padding: 0.3rem 0.65rem;
+				border-radius: 8px;
+				background: rgba(255, 255, 255, 0.04);
+				border: 1px solid rgba(255, 255, 255, 0.1);
+				color: var(--muted);
+			}
+
+			/* ===== MODAL ===== */
+			.modal-backdrop {
+				position: fixed;
+				inset: 0;
+				z-index: 100;
+				display: grid;
+				place-items: center;
+				padding: 1rem;
+				background: rgba(3, 1, 10, 0.8);
+				backdrop-filter: blur(8px);
+			}
+
+			.modal-backdrop[hidden] {
+				display: none;
+			}
+
+			.modal-card {
+				position: relative;
+				width: min(490px, 100%);
+				padding: 2rem 1.8rem;
+				border-radius: 24px;
+				background: linear-gradient(180deg, #130d2e 0%, #090517 100%);
+				border: 1px solid rgba(0, 240, 255, 0.35);
+				box-shadow: 0 24px 70px rgba(0, 0, 0, 0.75);
+				text-align: center;
+			}
+
+			.modal-close {
+				position: absolute;
+				top: 14px;
+				right: 14px;
+				width: 34px;
+				height: 34px;
+				border-radius: 50%;
+				border: 1px solid rgba(255, 255, 255, 0.16);
+				background: rgba(255, 255, 255, 0.06);
+				color: #fff;
+				cursor: pointer;
+			}
+
+			.modal-icon {
+				width: 62px;
+				height: 62px;
+				margin: 0 auto 0.9rem;
+				border-radius: 18px;
+				display: grid;
+				place-items: center;
+				font-size: 1.9rem;
+				background: rgba(0, 240, 255, 0.12);
+				border: 1px solid rgba(0, 240, 255, 0.35);
+			}
+
+			.modal-icon.reject {
+				background: rgba(244, 63, 94, 0.15);
+				border-color: rgba(244, 63, 94, 0.5);
+			}
+
+			.modal-title {
+				margin: 0.5rem 0 0.65rem;
+				font-size: 1.35rem;
+			}
+
+			.modal-desc {
+				margin: 0 0 1.2rem;
+				color: #cbd5e1;
+				font-size: 0.93rem;
+			}
+
+			.modal-input-group {
+				text-align: left;
+				display: flex;
+				flex-direction: column;
+				gap: 0.4rem;
+				margin-bottom: 1.15rem;
+			}
+
+			.modal-input-group label {
+				font-size: 0.82rem;
+				font-weight: 600;
+				color: #e2e8f0;
+			}
+
+			.tramite-log {
+				list-style: none;
+				margin: 0 0 1rem;
+				padding: 0;
+				text-align: left;
+				display: flex;
+				flex-direction: column;
+				gap: 0.45rem;
+				font-size: 0.83rem;
+				color: #e2e8f0;
+			}
+
+			.tramite-log :global(li) {
+				padding: 0.55rem 0.75rem;
+				border-radius: 10px;
+				background: rgba(255, 255, 255, 0.05);
+				border: 1px solid rgba(255, 255, 255, 0.08);
+			}
+
+			.progress-track {
+				height: 8px;
+				border-radius: 999px;
+				background: rgba(255, 255, 255, 0.1);
+				overflow: hidden;
+			}
+
+			.progress-bar {
+				height: 100%;
+				width: 10%;
+				background: linear-gradient(90deg, var(--cyan), var(--pink));
+				transition: width 0.35s ease;
+			}
+
+			.verdict-stamp {
+				padding: 0.85rem 1rem;
+				border-radius: 12px;
+				background: rgba(255, 184, 0, 0.09);
+				border: 1px solid rgba(255, 184, 0, 0.3);
+				color: #fde68a;
+				font-size: 0.84rem;
+				margin-bottom: 1.25rem;
+			}
+
+			/* ===== DESCULPÔMETRO & VOTAÇÃO ===== */
+			.duo-grid {
+				display: grid;
+				grid-template-columns: repeat(2, 1fr);
+				gap: 1.4rem;
+				align-items: stretch;
+			}
+
+			.tool-card {
+				padding: 1.85rem;
+				display: flex;
+				flex-direction: column;
+			}
+
+			.slider-head {
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+			}
+
+			.cyan-txt {
+				color: var(--cyan);
+			}
+
+			.slop-range {
+				width: 100%;
+				accent-color: var(--pink);
+				cursor: pointer;
+				margin: 0.35rem 0;
+			}
+
+			.risk-meter {
+				padding: 0.65rem 0.85rem;
+				border-radius: 10px;
+				font-size: 0.82rem;
+				font-weight: 600;
+			}
+
+			.risk-low {
+				background: rgba(16, 185, 129, 0.14);
+				border: 1px solid rgba(16, 185, 129, 0.35);
+				color: #6ee7b7;
+			}
+			.risk-ok {
+				background: rgba(255, 184, 0, 0.12);
+				border: 1px solid rgba(255, 184, 0, 0.35);
+				color: #fde68a;
+			}
+			.risk-mid {
+				background: rgba(249, 115, 22, 0.14);
+				border: 1px solid rgba(249, 115, 22, 0.4);
+				color: #fdba74;
+			}
+			.risk-high {
+				background: rgba(244, 63, 94, 0.16);
+				border: 1px solid rgba(244, 63, 94, 0.45);
+				color: #fda4af;
+			}
+
+			.poll-list {
+				display: flex;
+				flex-direction: column;
+				gap: 0.9rem;
+				margin-bottom: 1.25rem;
+			}
+
+			.poll-top {
+				display: flex;
+				justify-content: space-between;
+				font-size: 0.88rem;
+				margin-bottom: 0.35rem;
+			}
+
+			.poll-track {
+				height: 12px;
+				border-radius: 999px;
+				background: rgba(255, 255, 255, 0.08);
+				overflow: hidden;
+			}
+
+			.poll-fill {
+				height: 100%;
+				border-radius: 999px;
+				transition: width 0.25s ease;
+			}
+
+			.poll-fill.cyan {
+				background: linear-gradient(90deg, var(--cyan), var(--purple));
+			}
+			.poll-fill.amber {
+				background: var(--amber);
+			}
+			.poll-fill.emerald {
+				background: var(--emerald);
+			}
+			.poll-fill.pink {
+				background: var(--pink);
+			}
+
+			.vote-btns {
+				display: grid;
+				grid-template-columns: repeat(2, 1fr);
+				gap: 0.6rem;
+				margin-bottom: 1rem;
+			}
+
+			.poll-log {
+				margin-top: auto;
+				padding: 0.75rem 0.9rem;
+				border-radius: 12px;
+				background: rgba(4, 2, 12, 0.8);
+				border: 1px solid rgba(255, 255, 255, 0.1);
+				font-size: 0.82rem;
+				color: #cbd5e1;
+			}
+
+			/* ===== CARTEIRINHA OFICIAL ===== */
+			.id-shell {
+				padding: 2rem;
+				display: grid;
+				grid-template-columns: 0.82fr 1.18fr;
+				gap: 2rem;
+				align-items: center;
+			}
+
+			.id-controls {
+				display: flex;
+				flex-direction: column;
+				gap: 1rem;
+			}
+
+			.id-hint {
+				margin: 0;
+				font-size: 0.78rem;
+				color: var(--muted);
+			}
+
+			.id-preview-wrap {
+				display: flex;
+				justify-content: center;
+			}
+
+			.chc-id-card {
+				width: min(540px, 100%);
+				border-radius: 20px;
+				overflow: hidden;
+				background: linear-gradient(135deg, #160e38 0%, #080416 100%);
+				border: 2px solid var(--cyan);
+				box-shadow: 0 22px 55px rgba(0, 0, 0, 0.55);
+			}
+
+			.chc-id-card.tone-amber-card {
+				border-color: var(--amber);
+			}
+			.chc-id-card.tone-emerald-card {
+				border-color: var(--emerald);
+			}
+			.chc-id-card.tone-pink-card {
+				border-color: var(--pink);
+			}
+			.chc-id-card.tone-red-card {
+				border-color: var(--red);
+			}
+
+			.id-card-header {
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+				gap: 0.75rem;
+				padding: 1rem 1.25rem;
+				background: rgba(255, 255, 255, 0.05);
+				border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+			}
+
+			.id-org {
+				display: block;
+				font-family: 'JetBrains Mono', monospace;
+				font-size: 0.64rem;
+				color: var(--cyan);
+				letter-spacing: 0.06em;
+			}
+
+			.id-card-header strong {
+				font-family: 'Space Grotesk', sans-serif;
+				font-size: 0.92rem;
+			}
+
+			.id-reg {
+				color: var(--amber);
+				white-space: nowrap;
+			}
+
+			.id-card-body {
+				display: grid;
+				grid-template-columns: 108px 1fr;
+				gap: 1.15rem;
+				padding: 1.25rem;
+				align-items: center;
+			}
+
+			.id-avatar {
+				width: 108px;
+				height: 122px;
+				border-radius: 14px;
+				display: grid;
+				place-items: center;
+				font-size: 3.1rem;
+				background: rgba(255, 255, 255, 0.06);
+				border: 1px solid rgba(255, 255, 255, 0.18);
+			}
+
+			.id-field-label {
+				display: block;
+				font-family: 'JetBrains Mono', monospace;
+				font-size: 0.64rem;
+				color: var(--muted);
+				letter-spacing: 0.08em;
+			}
+
+			.id-name {
+				font-family: 'Space Grotesk', sans-serif;
+				font-size: 1.55rem;
+				font-weight: 800;
+				line-height: 1.1;
+				margin-bottom: 0.55rem;
+			}
+
+			.id-role {
+				font-weight: 700;
+				font-size: 0.95rem;
+				color: var(--cyan);
+				margin-bottom: 0.8rem;
+			}
+
+			.id-meta-grid {
+				display: grid;
+				grid-template-columns: 1.25fr 0.75fr;
+				gap: 0.65rem;
+				font-size: 0.8rem;
+			}
+
+			.id-card-footer {
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				gap: 1rem;
+				padding: 0.85rem 1.25rem;
+				background: rgba(255, 255, 255, 0.03);
+				border-top: 1px solid rgba(255, 255, 255, 0.08);
+			}
+
+			.fake-barcode {
+				height: 28px;
+				width: 170px;
+				background: repeating-linear-gradient(
+					90deg,
+					#e2e8f0 0 2px,
+					transparent 2px 5px,
+					#00f0ff 5px 8px,
+					transparent 8px 11px
+				);
+				opacity: 0.8;
+			}
+
+			.id-stamp {
+				font-family: 'JetBrains Mono', monospace;
+				font-size: 0.72rem;
+				font-weight: 700;
+				padding: 0.32rem 0.7rem;
+				border-radius: 6px;
+				border: 1.5px solid var(--amber);
+				color: var(--amber);
+				white-space: nowrap;
+			}
+
+			/* ===== TROFÉUS ===== */
+			.trophies-grid {
+				display: grid;
+				grid-template-columns: repeat(3, 1fr);
+				gap: 1rem;
+			}
+
+			.trophy-card {
+				padding: 1.25rem;
+				display: flex;
+				gap: 0.95rem;
+				align-items: flex-start;
+			}
+
+			.trophy-card.locked {
+				opacity: 0.72;
+				border-style: dashed;
+			}
+
+			.trophy-icon {
+				width: 48px;
+				height: 48px;
+				flex-shrink: 0;
+				border-radius: 13px;
+				display: grid;
+				place-items: center;
+				font-size: 1.45rem;
+				background: rgba(255, 255, 255, 0.06);
+				border: 1px solid rgba(255, 255, 255, 0.12);
+			}
+
+			.trophy-top {
+				display: flex;
+				flex-wrap: wrap;
+				align-items: center;
+				justify-content: space-between;
+				gap: 0.4rem;
+				margin-bottom: 0.35rem;
+			}
+
+			.trophy-card h3 {
+				margin: 0;
+				font-size: 1rem;
+			}
+
+			.trophy-card p {
+				margin: 0;
+				font-size: 0.84rem;
+				color: #cbd5e1;
+			}
+
+			/* ===== RESPONSIVE ===== */
+			@media (max-width: 1020px) {
+				.nav-links {
+					display: none;
+				}
+
+				.hero-grid {
+					grid-template-columns: 1fr;
+				}
+
+				.members-grid,
+				.transp-kpis {
+					grid-template-columns: repeat(2, 1fr);
+				}
+
+				.convocacao-form {
+					grid-template-columns: repeat(2, 1fr);
+				}
+
+				.rulings-grid,
+				.sigilo-grid,
+				.roulette-layout,
+				.ouvidoria-grid,
+				.duo-grid,
+				.id-shell {
+					grid-template-columns: 1fr;
+				}
+
+				.trophies-grid {
+					grid-template-columns: repeat(2, 1fr);
+				}
+			}
+
+			@media (max-width: 640px) {
+				.gov-strip-right {
+					display: none;
+				}
+
+				.members-grid,
+				.transp-kpis,
+				.convocacao-form,
+				.trophies-grid,
+				.vote-btns {
+					grid-template-columns: 1fr;
+				}
+
+				.id-card-body {
+					grid-template-columns: 1fr;
+					text-align: center;
+				}
+
+				.id-avatar {
+					margin-inline: auto;
+				}
+
+				.id-meta-grid {
+					grid-template-columns: 1fr;
+				}
+
+				.convocacao-shell,
+				.id-shell {
+					padding: 1.5rem 1.15rem;
+				}
+
+				.roulette-box {
+					padding: 1.4rem 1.1rem;
+				}
+
+				.hero-quick-stats {
+					grid-template-columns: 1fr;
+					gap: 0.75rem;
+				}
+			}
+		</style>
+	</body>
+</html>
