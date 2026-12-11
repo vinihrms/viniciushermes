@@ -282,8 +282,8 @@ const classifiedDocs = [
 					<a href="#membros">Organograma</a>
 					<a href="#convocacoes">Convocações</a>
 					<a href="#roleta">Roleta</a>
+					<a href="#koppometro">Koppômetro</a>
 					<a href="#ouvidoria">Ouvidoria</a>
-					<a href="#carteirinha">Carteirinha</a>
 					<a href="#transparencia">Transparência</a>
 				</nav>
 
@@ -293,6 +293,18 @@ const classifiedDocs = [
 					</button>
 				</div>
 			</div>
+
+			<!-- Quick Scrollable Mobile Nav -->
+			<nav class="mobile-quick-nav" aria-label="Atalhos rápidos">
+				<a href="#membros">👥 Membros</a>
+				<a href="#convocacoes">📢 Convocações</a>
+				<a href="#roleta">🎰 Roleta</a>
+				<a href="#koppometro">🚨 Koppômetro</a>
+				<a href="#ouvidoria">📬 Ouvidoria</a>
+				<a href="#desculpometro">🎭 Desculpas</a>
+				<a href="#carteirinha">🪪 Carteirinha</a>
+				<a href="#transparencia">🏛️ Transparência</a>
+			</nav>
 		</header>
 
 		<main id="topo">
@@ -631,6 +643,137 @@ const classifiedDocs = [
 									</div>
 								</div>
 							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- KOPPÔMETRO (ESTILO IMPOSTÔMETRO — ESCULACHO GASTRONÔMICO) -->
+			<section id="koppometro" class="section">
+				<div class="container">
+					<div class="section-head">
+						<span class="eyebrow eyebrow-red">🚨 PAINEL NACIONAL DA SEM-VERGONHICE • MONITORAMENTO 24H</span>
+						<h2 class="section-title">
+							O <span class="gradient-text-fire">Koppômetro</span>
+						</h2>
+						<p class="section-sub">
+							Contador oficial em tempo real de quantas vezes o <strong>Biólogo Koppa</strong> bateu
+							um pratão de arroz e feijão em casa 15 minutos antes do rolê só pra sentar na mesa e
+							dizer <em>“tô sem fome, vim só pela companhia”</em>.
+						</p>
+					</div>
+
+					<div id="koppo-board" class="koppo-billboard">
+						<!-- Top LED Ticker Bar -->
+						<div class="koppo-top-bar">
+							<span class="koppo-live">
+								<span class="red-blink"></span>
+								ESTELIONATO GASTRONÔMICO EM CURSO • DESDE A FUNDAÇÃO DA C.H.C.
+							</span>
+							<span class="mono koppo-tag">INQUÉRITO PERMANENTE Nº 171/CHC</span>
+						</div>
+
+						<!-- Giant Impostômetro-style LED Display -->
+						<div class="led-screen">
+							<div class="led-eyebrow">VEZES QUE O KOPPA COMEU EM CASA ANTES DO ROLÊ PRA NÃO COMER COM A GENTE</div>
+							<div id="koppo-led-count" class="led-digits" aria-live="polite">000.142</div>
+							<div class="led-sub-row">
+								<span class="led-sub-label">💸 ECONOMIA CARA-DE-PAU ACUMULADA (PREJUÍZO DAS LANCHONETES):</span>
+								<strong id="koppo-led-money" class="led-money">R$ 6.035,00</strong>
+							</div>
+							<p class="led-footnote">
+								*Estimativa auditada considerando 1 lanche completo + porção recusados na cara dura por rolê.
+							</p>
+						</div>
+
+						<!-- Action Buttons -->
+						<div class="koppo-actions">
+							<button type="button" id="btn-koppo-flagra" class="btn-fire btn-lg">
+								🚨 REGISTRAR NOVO FLAGRA DO KOPPA (+1)
+							</button>
+							<button type="button" id="btn-koppo-share" class="btn-outline btn-lg">
+								📢 Copiar Esculacho pro WhatsApp
+							</button>
+							<span id="koppo-feedback" class="koppo-feedback" aria-live="polite"></span>
+						</div>
+
+						<!-- 4 Devastating Sub-Stats -->
+						<div class="koppo-stats-grid">
+							<div class="koppo-stat">
+								<span class="k-emoji">🍛</span>
+								<strong id="koppo-pratos" class="mono">142</strong>
+								<span>Pratos de pedreiro às 19h10</span>
+								<small>Enquanto dizia “já tô saindo”</small>
+							</div>
+							<div class="koppo-stat">
+								<span class="k-emoji">🍟</span>
+								<strong id="koppo-batatas" class="mono">568</strong>
+								<span>Batatas filadas “sem fome”</span>
+								<small>“Deixa eu só experimentar uma”</small>
+							</div>
+							<div class="koppo-stat">
+								<span class="k-emoji">🗣️</span>
+								<strong class="mono">99,8%</strong>
+								<span>Taxa de “Já jantei em casa”</span>
+								<small>Fecha o cardápio sem nem abrir</small>
+							</div>
+							<div class="koppo-stat">
+								<span class="k-emoji">🧬</span>
+								<strong class="mono">0 kcal</strong>
+								<span>Vergonha na cara detectada</span>
+								<small>Culpa o “ciclo circadiano”</small>
+							</div>
+						</div>
+
+						<!-- As 5 Fases Clássicas -->
+						<div class="koppo-phases">
+							<div class="phases-title">📋 MODUS OPERANDI COMPROVADO — AS 5 FASES DO KOPPA NO ROLÊ</div>
+							<div class="phases-grid">
+								<div class="phase-step">
+									<span class="mono phase-time">19h10</span>
+									<strong>1. O Crime Premeditado</strong>
+									<p>Amassa um prato de arroz, feijão e bife em casa enquanto manda “bora!” no grupo.</p>
+								</div>
+								<div class="phase-step">
+									<span class="mono phase-time">19h45</span>
+									<strong>2. A Chegada Cínica</strong>
+									<p>Senta na lanchonete, empurra o cardápio pro lado e solta: “Tô de boa, vim só pela resenha”.</p>
+								</div>
+								<div class="phase-step">
+									<span class="mono phase-time">20h05</span>
+									<strong>3. Palestra Biológica</strong>
+									<p>Explica que “cientificamente, comer tarde sobrecarrega o metabolismo basal” pra disfarçar a mão-de-vaquisse.</p>
+								</div>
+								<div class="phase-step">
+									<span class="mono phase-time">20h20</span>
+									<strong>4. O Assalto Silencioso</strong>
+									<p>Chega a porção dos amigos e a mão já desce: “Nossa, parece boa... vou só provar UMA batatinha”.</p>
+								</div>
+								<div class="phase-step">
+									<span class="mono phase-time">21h30</span>
+									<strong>5. A Conta Zerada</strong>
+									<p>Na hora de dividir a conta, recosta na cadeira com o sorriso mais lavado e sem-vergonha da história.</p>
+								</div>
+							</div>
+						</div>
+
+						<!-- Live Feed of Flagras -->
+						<div class="koppo-feed-wrap">
+							<div class="feed-head">
+								<span class="mono">📜 BOLETIM DE OCORRÊNCIAS RECENTES</span>
+								<span class="pill tone-red">REINCIDENTE</span>
+							</div>
+							<ul id="koppo-feed" class="koppo-feed">
+								<li>
+									<span class="mono">[FLAGRA #142]</span> Chegou na pizzaria com cheiro de feijão temperado e jurou que estava “de jejum intermitente”.
+								</li>
+								<li>
+									<span class="mono">[FLAGRA #141]</span> Disse “tô sem fome nenhuma”, mas comeu 7 batatas fritas do Texano e 2 pedaços da borda do Miranda.
+								</li>
+								<li>
+									<span class="mono">[FLAGRA #140]</span> Juiz Água Gelada abriu processo por “Estelionato Gastronômico Continuado”; Koppa alegou instinto de sobrevivência.
+								</li>
+							</ul>
 						</div>
 					</div>
 				</div>
@@ -1838,6 +1981,110 @@ const classifiedDocs = [
 					totalSpins >= 2
 						? `✅ LAUDO DO TI (TEXANO): ${totalSpins} giros e 0 vezes no Texano é pura coincidência matemática. A ré ocasional é “inércia quântica”.`
 						: '✅ LAUDO OFICIAL: Diretor Texano auditou o código-fonte e jura de pé junto que não tem imã repulsor na fatia dele.';
+			});
+
+			// =====================================================
+			// 2A. KOPPÔMETRO (ESTILO IMPOSTÔMETRO)
+			// =====================================================
+			const KOPPO_STORAGE_KEY = 'chc_koppometro_v1';
+			const koppoBoard = document.getElementById('koppo-board');
+			const koppoLedCount = document.getElementById('koppo-led-count');
+			const koppoLedMoney = document.getElementById('koppo-led-money');
+			const koppoPratos = document.getElementById('koppo-pratos');
+			const koppoBatatas = document.getElementById('koppo-batatas');
+			const btnKoppoFlagra = document.getElementById('btn-koppo-flagra');
+			const btnKoppoShare = document.getElementById('btn-koppo-share');
+			const koppoFeedback = document.getElementById('koppo-feedback');
+			const koppoFeed = document.getElementById('koppo-feed');
+
+			const flagraLogs = [
+				'Chegou dizendo “já jantei, vim só ver vocês” e ficou vigiando o prato de todo mundo.',
+				'Recusou pedir lanche alegando “metabolismo lento à noite”, mas roubou 4 batatas fritas em 2 minutos.',
+				'Confirmou presença às 19h enquanto raspava a panela de arroz em casa. Sem-vergonhice em grau máximo.',
+				'Pediu um copo d’água sem gelo pra não gastar e elogiou o cheiro do hambúrguer do Texano.',
+				'Juiz Água Gelada aplicou advertência verbal por “Fingimento de Saciedade em Mesa Coletiva”.',
+				'Miranda ofereceu dividir um lanche e o Koppa respondeu: “Tô cheio, comi um negócio rapidinho antes de sair”.',
+			];
+
+			let koppoCount = 142;
+			try {
+				const saved = Number(window.localStorage.getItem(KOPPO_STORAGE_KEY));
+				if (Number.isFinite(saved) && saved >= 142) koppoCount = saved;
+			} catch {
+				// ignore storage errors
+			}
+
+			let koppoCentsDrift = 0;
+
+			function formatLedCount(n) {
+				const padded = String(n).padStart(6, '0');
+				return `${padded.slice(0, 3)}.${padded.slice(3)}`;
+			}
+
+			function formatBrl(val) {
+				return val.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+			}
+
+			function renderKoppoBoard() {
+				const money = koppoCount * 42.5 + koppoCentsDrift;
+				if (koppoLedCount) koppoLedCount.textContent = formatLedCount(koppoCount);
+				if (koppoLedMoney) koppoLedMoney.textContent = formatBrl(money);
+				if (koppoPratos) koppoPratos.textContent = String(koppoCount);
+				if (koppoBatatas) koppoBatatas.textContent = String(koppoCount * 4);
+			}
+
+			renderKoppoBoard();
+
+			// Tick contínuo estilo Impostômetro (centavos da sem-vergonhice correndo ao vivo!)
+			window.setInterval(() => {
+				koppoCentsDrift += 0.03;
+				if (koppoLedMoney) {
+					koppoLedMoney.textContent = formatBrl(koppoCount * 42.5 + koppoCentsDrift);
+				}
+			}, 1100);
+
+			btnKoppoFlagra?.addEventListener('click', () => {
+				koppoCount++;
+				try {
+					window.localStorage.setItem(KOPPO_STORAGE_KEY, String(koppoCount));
+				} catch {
+					// ignore
+				}
+				renderKoppoBoard();
+
+				if (koppoBoard) {
+					koppoBoard.classList.remove('alarm-flash');
+					void koppoBoard.offsetWidth;
+					koppoBoard.classList.add('alarm-flash');
+				}
+
+				if (koppoFeed) {
+					const li = document.createElement('li');
+					const tag = document.createElement('span');
+					tag.className = 'mono';
+					tag.textContent = `[FLAGRA #${koppoCount}] `;
+					li.appendChild(tag);
+					li.appendChild(document.createTextNode(pickRandom(flagraLogs)));
+					koppoFeed.prepend(li);
+					while (koppoFeed.children.length > 5) {
+						koppoFeed.lastElementChild?.remove();
+					}
+				}
+
+				if (koppoFeedback) {
+					koppoFeedback.textContent = `🚨 FLAGRA #${koppoCount} REGISTRADO! Que sem-vergonhice, Koppa!`;
+				}
+			});
+
+			btnKoppoShare?.addEventListener('click', async () => {
+				const money = formatBrl(koppoCount * 42.5 + koppoCentsDrift);
+				const msg = `🚨 *BOLETIM OFICIAL DO KOPPÔMETRO — C.H.C.* 🚨\n\n🍽️ *Flagras registrados:* ${koppoCount} vezes que o Koppa comeu em casa antes do rolê só pra não comer com a gente!\n💸 *Economia cara-de-pau estimada:* ${money}\n🍟 *Batatas filadas dizendo “tô sem fome”:* ${koppoCount * 4} unidades\n\n⚖️ _Conduta tipificada pelo Juiz Água Gelada como “Estelionato Gastronômico Continuado”._`;
+				try {
+					await navigator.clipboard.writeText(msg);
+					if (koppoFeedback) koppoFeedback.textContent = '✅ Esculacho copiado! Joga lá no grupo agora!';
+				} catch {
+					if (koppoFeedback) koppoFeedback.textContent = '⚠️ Não foi possível copiar automaticamente.';
+				}
 			});
 
 			// =====================================================
@@ -4403,18 +4650,400 @@ const classifiedDocs = [
 				color: #cbd5e1;
 			}
 
+			/* ===== KOPPÔMETRO (ESTILO IMPOSTÔMETRO) ===== */
+			.eyebrow-red {
+				color: #fda4af;
+				background: rgba(244, 63, 94, 0.14);
+				border-color: rgba(244, 63, 94, 0.45);
+			}
+
+			.gradient-text-fire {
+				background: linear-gradient(90deg, #ff2e4c, #ffb800 55%, #ff6b00);
+				-webkit-background-clip: text;
+				background-clip: text;
+				color: transparent;
+			}
+
+			.koppo-billboard {
+				border-radius: 26px;
+				overflow: hidden;
+				background: linear-gradient(180deg, #160918 0%, #090512 100%);
+				border: 2px solid rgba(244, 63, 94, 0.55);
+				box-shadow:
+					0 24px 70px rgba(0, 0, 0, 0.65),
+					0 0 42px rgba(244, 63, 94, 0.18);
+				padding-bottom: 1.8rem;
+				transition: box-shadow 0.25s ease, border-color 0.25s ease;
+			}
+
+			.koppo-billboard.alarm-flash {
+				animation: koppoFlash 0.55s ease;
+			}
+
+			@keyframes koppoFlash {
+				0%,
+				100% {
+					border-color: rgba(244, 63, 94, 0.55);
+					box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65), 0 0 42px rgba(244, 63, 94, 0.18);
+				}
+				35% {
+					border-color: #ffb800;
+					box-shadow: 0 0 70px rgba(244, 63, 94, 0.7), 0 0 30px rgba(255, 184, 0, 0.55);
+				}
+			}
+
+			.koppo-top-bar {
+				display: flex;
+				flex-wrap: wrap;
+				align-items: center;
+				justify-content: space-between;
+				gap: 0.75rem;
+				padding: 0.85rem 1.5rem;
+				background: linear-gradient(90deg, rgba(225, 29, 72, 0.3), rgba(245, 158, 11, 0.22));
+				border-bottom: 1px solid rgba(244, 63, 94, 0.35);
+				font-family: 'JetBrains Mono', monospace;
+				font-size: 0.75rem;
+				font-weight: 700;
+			}
+
+			.koppo-live {
+				display: inline-flex;
+				align-items: center;
+				gap: 0.55rem;
+				color: #fecdd3;
+			}
+
+			.red-blink {
+				width: 10px;
+				height: 10px;
+				border-radius: 50%;
+				background: #ff2e4c;
+				box-shadow: 0 0 12px #ff2e4c;
+				animation: ledBlink 1s ease-in-out infinite;
+			}
+
+			@keyframes ledBlink {
+				0%,
+				100% {
+					opacity: 1;
+				}
+				50% {
+					opacity: 0.25;
+				}
+			}
+
+			.koppo-tag {
+				color: var(--amber);
+			}
+
+			.led-screen {
+				margin: 1.6rem 1.6rem 1.25rem;
+				padding: 2rem 1.4rem 1.5rem;
+				border-radius: 18px;
+				text-align: center;
+				background:
+					radial-gradient(circle at 50% 40%, rgba(225, 29, 72, 0.14), rgba(3, 2, 8, 0.98) 70%),
+					#030208;
+				border: 2px solid rgba(255, 184, 0, 0.35);
+				box-shadow: inset 0 0 36px rgba(0, 0, 0, 0.9);
+			}
+
+			.led-eyebrow {
+				font-family: 'JetBrains Mono', monospace;
+				font-size: 0.76rem;
+				font-weight: 700;
+				letter-spacing: 0.08em;
+				color: #fde68a;
+				margin-bottom: 0.75rem;
+			}
+
+			.led-digits {
+				font-family: 'JetBrains Mono', ui-monospace, monospace;
+				font-size: clamp(3rem, 9vw, 6.2rem);
+				font-weight: 700;
+				line-height: 1;
+				letter-spacing: 0.1em;
+				color: #ff3b5c;
+				text-shadow:
+					0 0 14px rgba(255, 59, 92, 0.85),
+					0 0 38px rgba(255, 59, 92, 0.45);
+				margin-bottom: 1.15rem;
+			}
+
+			.led-sub-row {
+				display: inline-flex;
+				flex-wrap: wrap;
+				align-items: center;
+				justify-content: center;
+				gap: 0.55rem 0.85rem;
+				padding: 0.65rem 1.1rem;
+				border-radius: 12px;
+				background: rgba(255, 184, 0, 0.08);
+				border: 1px solid rgba(255, 184, 0, 0.3);
+			}
+
+			.led-sub-label {
+				font-family: 'JetBrains Mono', monospace;
+				font-size: 0.74rem;
+				color: #e2e8f0;
+			}
+
+			.led-money {
+				font-family: 'JetBrains Mono', monospace;
+				font-size: 1.25rem;
+				color: #ffb800;
+				text-shadow: 0 0 12px rgba(255, 184, 0, 0.6);
+			}
+
+			.led-footnote {
+				margin: 0.85rem 0 0;
+				font-size: 0.76rem;
+				color: #94a3b8;
+			}
+
+			.koppo-actions {
+				display: flex;
+				flex-wrap: wrap;
+				align-items: center;
+				justify-content: center;
+				gap: 0.85rem;
+				padding: 0 1.6rem 1.5rem;
+			}
+
+			.btn-fire {
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				gap: 0.45rem;
+				border-radius: 12px;
+				border: 1px solid rgba(255, 184, 0, 0.5);
+				background: linear-gradient(135deg, #e11d48, #ea580c);
+				color: #fff;
+				font-weight: 800;
+				font-family: inherit;
+				cursor: pointer;
+				box-shadow: 0 10px 28px rgba(225, 29, 72, 0.45);
+				transition: transform 0.18s ease, box-shadow 0.18s ease;
+			}
+
+			.btn-fire:hover {
+				transform: translateY(-2px);
+				box-shadow: 0 14px 34px rgba(234, 88, 12, 0.6);
+			}
+
+			.koppo-feedback {
+				width: 100%;
+				text-align: center;
+				font-size: 0.86rem;
+				font-weight: 700;
+				color: #fde68a;
+				min-height: 1.2rem;
+			}
+
+			.koppo-stats-grid {
+				display: grid;
+				grid-template-columns: repeat(4, 1fr);
+				gap: 0.9rem;
+				padding: 0 1.6rem 1.6rem;
+			}
+
+			.koppo-stat {
+				padding: 1.1rem;
+				border-radius: 14px;
+				background: rgba(255, 255, 255, 0.04);
+				border: 1px solid rgba(255, 255, 255, 0.09);
+				display: flex;
+				flex-direction: column;
+				gap: 0.2rem;
+				text-align: center;
+			}
+
+			.k-emoji {
+				font-size: 1.55rem;
+			}
+
+			.koppo-stat strong {
+				font-size: 1.45rem;
+				color: #ffb800;
+			}
+
+			.koppo-stat span:not(.k-emoji) {
+				font-size: 0.82rem;
+				font-weight: 700;
+				color: #fff;
+			}
+
+			.koppo-stat small {
+				font-size: 0.74rem;
+				color: var(--muted);
+			}
+
+			.koppo-phases {
+				margin: 0 1.6rem 1.5rem;
+				padding: 1.35rem;
+				border-radius: 16px;
+				background: rgba(4, 2, 12, 0.7);
+				border: 1px solid rgba(255, 255, 255, 0.1);
+			}
+
+			.phases-title {
+				font-family: 'JetBrains Mono', monospace;
+				font-size: 0.75rem;
+				font-weight: 700;
+				color: #fda4af;
+				margin-bottom: 1rem;
+			}
+
+			.phases-grid {
+				display: grid;
+				grid-template-columns: repeat(5, 1fr);
+				gap: 0.8rem;
+			}
+
+			.phase-step {
+				padding: 0.9rem;
+				border-radius: 12px;
+				background: rgba(255, 255, 255, 0.035);
+				border: 1px solid rgba(255, 255, 255, 0.08);
+			}
+
+			.phase-time {
+				display: inline-block;
+				color: var(--amber);
+				margin-bottom: 0.35rem;
+			}
+
+			.phase-step strong {
+				display: block;
+				font-size: 0.86rem;
+				margin-bottom: 0.35rem;
+				color: #fff;
+			}
+
+			.phase-step p {
+				margin: 0;
+				font-size: 0.78rem;
+				color: #cbd5e1;
+				line-height: 1.45;
+			}
+
+			.koppo-feed-wrap {
+				margin: 0 1.6rem;
+				padding: 1.2rem 1.35rem;
+				border-radius: 16px;
+				background: rgba(4, 2, 12, 0.8);
+				border: 1px solid rgba(244, 63, 94, 0.28);
+			}
+
+			.feed-head {
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				gap: 0.75rem;
+				margin-bottom: 0.85rem;
+				color: #fda4af;
+			}
+
+			.koppo-feed {
+				list-style: none;
+				margin: 0;
+				padding: 0;
+				display: flex;
+				flex-direction: column;
+				gap: 0.55rem;
+				font-size: 0.85rem;
+				color: #e2e8f0;
+			}
+
+			.koppo-feed :global(li) {
+				padding: 0.6rem 0.85rem;
+				border-radius: 10px;
+				background: rgba(255, 255, 255, 0.04);
+				border-left: 3px solid #f43f5e;
+			}
+
+			.koppo-feed :global(.mono) {
+				color: #ffb800;
+				font-weight: 700;
+			}
+
+			/* ===== MOBILE QUICK NAV & GLOBAL TOUCH POLISH ===== */
+			.mobile-quick-nav {
+				display: none;
+			}
+
+			.section {
+				scroll-margin-top: 84px;
+			}
+
+			button,
+			a {
+				touch-action: manipulation;
+			}
+
+			.table-scroll {
+				-webkit-overflow-scrolling: touch;
+			}
+
+			.modal-card,
+			.crash-box {
+				max-height: 90dvh;
+				overflow-y: auto;
+			}
+
 			/* ===== RESPONSIVE ===== */
 			@media (max-width: 1020px) {
 				.nav-links {
 					display: none;
 				}
 
+				.section {
+					scroll-margin-top: 122px;
+				}
+
+				.mobile-quick-nav {
+					display: flex;
+					gap: 0.45rem;
+					overflow-x: auto;
+					padding: 0.5rem 1rem 0.65rem;
+					border-top: 1px solid rgba(255, 255, 255, 0.06);
+					scrollbar-width: none;
+					-webkit-overflow-scrolling: touch;
+				}
+
+				.mobile-quick-nav::-webkit-scrollbar {
+					display: none;
+				}
+
+				.mobile-quick-nav a {
+					flex-shrink: 0;
+					padding: 0.36rem 0.72rem;
+					border-radius: 999px;
+					font-size: 0.78rem;
+					font-weight: 600;
+					color: #e2e8f0;
+					background: rgba(255, 255, 255, 0.06);
+					border: 1px solid rgba(255, 255, 255, 0.12);
+					white-space: nowrap;
+				}
+
+				.mobile-quick-nav a:active {
+					border-color: var(--cyan);
+					background: rgba(0, 240, 255, 0.14);
+				}
+
 				.hero-grid {
 					grid-template-columns: 1fr;
+					gap: 2rem;
 				}
 
 				.members-grid,
-				.transp-kpis {
+				.transp-kpis,
+				.koppo-stats-grid {
+					grid-template-columns: repeat(2, 1fr);
+				}
+
+				.phases-grid {
 					grid-template-columns: repeat(2, 1fr);
 				}
 
@@ -4437,16 +5066,187 @@ const classifiedDocs = [
 			}
 
 			@media (max-width: 640px) {
+				.container {
+					width: min(1160px, calc(100% - 1.35rem));
+				}
+
+				.gov-strip {
+					font-size: 0.66rem;
+					text-align: center;
+				}
+
+				.gov-strip-inner {
+					justify-content: center;
+				}
+
 				.gov-strip-right {
 					display: none;
 				}
 
+				.nav-inner {
+					height: 58px;
+				}
+
+				.brand-full small {
+					display: none;
+				}
+
+				.hero {
+					padding: 2rem 0 2.4rem;
+				}
+
+				.hero-title {
+					font-size: 2.15rem;
+				}
+
+				.hero-motto {
+					font-size: 0.96rem;
+				}
+
+				.hero-desc {
+					font-size: 0.94rem;
+				}
+
+				.section {
+					padding: 2.75rem 0;
+				}
+
+				.section-head {
+					margin-bottom: 1.8rem;
+				}
+
+				.section-title {
+					font-size: 1.7rem;
+				}
+
+				.section-sub {
+					font-size: 0.92rem;
+				}
+
+				/* Previne auto-zoom do iOS Safari em inputs e selects */
+				.input-ctrl {
+					font-size: 16px;
+				}
+
+				.btn-primary,
+				.btn-outline,
+				.btn-subtle,
+				.btn-fire,
+				.btn-white {
+					white-space: normal;
+					text-align: center;
+				}
+
+				.hero-actions > *,
+				.koppo-actions > button {
+					width: 100%;
+				}
+
+				.hero-quick-stats {
+					grid-template-columns: repeat(3, 1fr);
+					gap: 0.5rem;
+					text-align: center;
+				}
+
+				.hero-quick-stats strong {
+					font-size: 1.35rem;
+				}
+
+				.hero-quick-stats span {
+					font-size: 0.72rem;
+				}
+
+				.emblem-caption {
+					flex-direction: column;
+					align-items: flex-start;
+				}
+
 				.members-grid,
 				.transp-kpis,
+				.koppo-stats-grid,
+				.phases-grid,
 				.convocacao-form,
 				.trophies-grid,
 				.vote-btns {
 					grid-template-columns: 1fr;
+				}
+
+				.ouvidoria-card,
+				.panic-card,
+				.tool-card,
+				.convocacao-shell,
+				.id-shell,
+				.roulette-box {
+					padding: 1.35rem 1.05rem;
+				}
+
+				/* Roleta ajustada para telas menores */
+				.wheel-wrap {
+					width: min(335px, 100%);
+				}
+
+				.wheel-center-btn {
+					width: 56px;
+					height: 56px;
+					font-size: 0.72rem;
+					border-width: 2.5px;
+				}
+
+				.wheel-pointer {
+					top: -10px;
+				}
+
+				.mode-btn {
+					width: 100%;
+					font-size: 0.85rem;
+				}
+
+				/* Koppômetro LED sem estourar largura */
+				.koppo-top-bar {
+					padding: 0.75rem 1rem;
+					font-size: 0.68rem;
+				}
+
+				.led-screen {
+					margin: 1rem 0.9rem;
+					padding: 1.35rem 0.85rem;
+				}
+
+				.led-digits {
+					font-size: clamp(2.15rem, 11.5vw, 3.4rem);
+					letter-spacing: 0.04em;
+				}
+
+				.led-sub-label {
+					font-size: 0.68rem;
+				}
+
+				.led-money {
+					font-size: 1.08rem;
+				}
+
+				.koppo-phases,
+				.koppo-feed-wrap {
+					margin-inline: 0.9rem;
+					padding: 1rem;
+				}
+
+				.koppo-actions,
+				.koppo-stats-grid {
+					padding-inline: 0.9rem;
+				}
+
+				/* Botão de pânico */
+				.panic-btn {
+					width: 168px;
+					height: 168px;
+				}
+
+				/* Carteirinha no celular */
+				.id-card-header,
+				.id-card-footer {
+					flex-direction: column;
+					text-align: center;
 				}
 
 				.id-card-body {
@@ -4456,24 +5256,40 @@ const classifiedDocs = [
 
 				.id-avatar {
 					margin-inline: auto;
+					width: 92px;
+					height: 100px;
+					font-size: 2.6rem;
 				}
 
 				.id-meta-grid {
 					grid-template-columns: 1fr;
 				}
 
-				.convocacao-shell,
-				.id-shell {
-					padding: 1.5rem 1.15rem;
+				/* Abas do Portal da Transparência em grid 2x2 fácil de tocar */
+				.transp-tabs {
+					display: grid;
+					grid-template-columns: repeat(2, 1fr);
+					padding: 0.75rem;
+					gap: 0.45rem;
 				}
 
-				.roulette-box {
-					padding: 1.4rem 1.1rem;
+				.t-tab {
+					font-size: 0.78rem;
+					padding: 0.55rem 0.45rem;
+					text-align: center;
 				}
 
-				.hero-quick-stats {
-					grid-template-columns: 1fr;
-					gap: 0.75rem;
+				.t-content {
+					padding: 1rem 0.85rem;
+				}
+
+				.join-banner {
+					padding: 2.4rem 1.25rem;
+				}
+
+				.modal-card,
+				.crash-box {
+					padding: 1.55rem 1.2rem;
 				}
 			}
 		</style>
